@@ -392,7 +392,7 @@
 .ios-wallpaper{background:linear-gradient(160deg,#0b1026,#1a1033 55%,#2b0f22)!important}
 .ios-icon{border-radius:22%!important}
 input[type=checkbox]{accent-color:#8ab4f8}
-.ig-bottom-nav{bottom:52px!important;margin-bottom:0!important}</style>
+.ig-bottom-nav{bottom:52px!important;margin-bottom:0!important}body{margin:0!important;padding:0!important} .phone-wrap{margin:0!important}</style>
 </head>
 <body class="stage-bg">
 
@@ -3016,11 +3016,12 @@ input[type=checkbox]{accent-color:#8ab4f8}
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2335-r3w8 --></div></div></div><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
+<!-- pd-20270102-2338-a9b4 --></div></div></div><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
 <button style="background:none;border:0;color:#fff;font-size:20px">▢</button>
 <button onclick="if(typeof openApp==='function')openApp('home')" style="background:none;border:0;color:#fff;font-size:20px">○</button>
 <button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button></nav><script>document.addEventListener('click',e=>{const st=e.target.closest&&e.target.closest('button');if(st&&/限時動態|hk_foodie|school_life|prefect_wat/.test(st.textContent)){st.style.filter='grayscale(1)';st.style.opacity='.55'}const t=e.target;if(t.textContent.trim()==='♡'||t.textContent.trim()==='♥'){t.textContent=t.textContent.trim()==='♡'?'♥':'♡';t.style.color=t.textContent==='♥'?'#ff3040':''}
 const h=t.closest&&t.closest('div');if(h&&/投稿須知|失物認領|校規警告|Q&A/.test(h.textContent)&&h.textContent.length<30){alert(h.textContent.trim())}})</script><script>document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('div,button');if(!el)return;if(/student_a|old_admin/.test(el.textContent)&&el.textContent.length<80&&typeof openDmThread==='function')openDmThread();if(el.getAttribute&&el.getAttribute('aria-label')==='首頁'&&typeof igSwitch==='function')igSwitch('feed')})</script><script>let __dmSent=new Set();document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&/你邊位|舊Admin/.test(b.textContent)){if(__dmSent.has(b.textContent))e.stopImmediatePropagation();__dmSent.add(b.textContent)}} ,true);
 document.addEventListener('touchstart',e=>{window.__sx=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-(window.__sx||0);if(Math.abs(dx)>50&&typeof carouselMove==='function')carouselMove(dx<0?1:-1)},{passive:true});</script><script>document.addEventListener('click',e=>{const t=e.target.textContent||'';if(/投稿須知|失物認領|校規警告|Q&A/.test(t))alert(t.trim())});</script></body>
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-(window.__sx||0);if(Math.abs(dx)>50&&typeof carouselMove==='function')carouselMove(dx<0?1:-1)},{passive:true});</script><script>document.addEventListener('click',e=>{const t=e.target.textContent||'';if(/投稿須知|失物認領|校規警告|Q&A/.test(t))alert(t.trim())});</script><script>const HL={'投稿須知':'匿名投稿，唔好人身攻擊，唔好簡體。','失物認領':'遺失物品去校務處登記。','校規警告':'午膳唔准用手機，風紀會巡查。','Q&A':'投稿幾耐出？睇Admin心情。'};document.addEventListener('click',e=>{for(const k in HL)if((e.target.textContent||'').includes(k)){alert(k+'\n'+HL[k]);break}});</script><div id="hlOverlay" style="display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:99999;padding:80px 24px"><button onclick="document.getElementById('hlOverlay').style.display='none'" style="float:right;font-size:28px;background:none;border:none;color:#fff">×</button><h2 id="hlTitle"></h2><p id="hlBody" style="font-size:20px;line-height:1.6"></p></div>
+<script>const HL2={'投稿須知':'匿名投稿，唔好人身攻擊。','失物認領':'遺失物品去校務處。','校規警告':'午膳唔准用手機。','Q&A':'投稿幾耐出？睇Admin。'};document.addEventListener('click',e=>{for(const k in HL2)if((e.target.textContent||'').includes(k)){document.getElementById('hlTitle').textContent=k;document.getElementById('hlBody').textContent=HL2[k];document.getElementById('hlOverlay').style.display='block';break}});</script><script>setInterval(()=>{document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('❤')&&!b.dataset.n){b.dataset.n=1;b.innerHTML+=' <span>194</span>'}})},1000);</script><script>/* final batch: numbers, comment close, android */</script></body>
 </html>
