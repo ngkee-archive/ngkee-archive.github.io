@@ -1,97 +1,3088 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>風紀大人纏上我</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#000;color:#fff}
-.phone{max-width:430px;margin:0 auto;min-height:100dvh;background:linear-gradient(160deg,#1b2340,#3a1f3d 60%,#57243a);padding:16px 16px 96px;position:relative}
-.status{display:flex;justify-content:space-between;font-size:13px}h1{font-size:26px;margin:24px 0 4px}.sub{opacity:.75;font-size:14px}
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;text-align:center;font-size:13px}
-.app button{width:62px;height:62px;border:0;border-radius:16px;font-size:28px;cursor:pointer;position:relative}
-.badge{position:absolute;top:-6px;right:-6px;background:#e0245e;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
-.screen{display:none}.screen.on{display:block}
-.tell{background:#0b0b10;border-radius:18px;padding:16px;margin-top:14px;min-height:560px}
-.tell h2{margin:0 0 6px;font-size:26px}.tabs{display:flex;gap:10px;margin:14px 0}.tabs span{flex:1;text-align:center;padding:10px;border-radius:10px;background:#1c1c24}.tabs .on{background:#3a1626;color:#ff2e63;font-weight:700}
-.tellitem{padding:18px 2px;border-bottom:1px solid #26262f;font-size:18px;line-height:1.5}.age{float:right;color:#888;font-size:13px}
-.hint{display:inline-block;background:#2a1420;color:#ff5c8a;border-radius:6px 14px 14px 14px;padding:4px 10px;font-size:13px;margin-top:12px}
-.row{display:flex;gap:12px;margin-top:14px}.row button{flex:1;padding:14px;border:0;border-radius:12px;font-size:16px;cursor:pointer}
-.del{background:#26262f;color:#fff}.pub{background:#12b76a;color:#fff;font-weight:700}
-.ig{background:#000;border-radius:18px;padding:14px;margin-top:14px;min-height:560px}
-.igbar{display:flex;justify-content:space-between;align-items:center;font-size:18px}.back{border:0;background:none;color:#fff;font-size:24px;cursor:pointer}
-.slidewrap{position:relative;background:#fff;color:#111;min-height:430px;margin-top:12px;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;font-size:20px;line-height:1.55}
-.pageno{position:absolute;top:14px;right:14px;background:#000a;color:#fff;border-radius:999px;padding:5px 12px;font-size:14px}
-.slideage{position:absolute;right:22px;color:#888;font-size:13px}.unlock{color:#e0245e;background:#ffe4ec;border-radius:6px 14px 14px 14px;padding:4px 10px;font-size:13px;width:max-content;margin-top:18px}
-.nav{display:flex;justify-content:space-between;margin-top:10px}.nav button{background:#222;color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
-.meta{font-size:15px;line-height:1.8;margin-top:12px}.dmitem{padding:16px 2px;border-bottom:1px solid #26262f}
-.dom{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(398px,calc(100% - 32px));background:rgba(0,0,0,.82);border:1px solid #ffffff33;border-radius:14px;padding:12px 14px;font-size:14px;z-index:5}
-.bar{height:8px;background:#ffffff2a;border-radius:99px;overflow:hidden;margin-top:8px}.fill{height:100%;background:#e0245e;width:5%;transition:.4s}
-.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;width:min(398px,calc(100% - 32px));background:#111;border:1px solid #333;border-radius:999px;display:none;justify-content:space-around;padding:10px 6px;z-index:6}
-.bottomnav button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:4px 14px;border-radius:999px}.bottomnav button.on{background:#26262f}
-.feedpost{background:#000;border-radius:18px;padding:14px;margin-top:14px;min-height:560px}.storyrow{display:flex;gap:14px;margin:14px 0}.story{width:62px;height:62px;border-radius:50%;border:3px solid #d62976;background:#26262f;display:flex;align-items:center;justify-content:center;font-size:24px}
-.searchgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:12px}.searchgrid div{aspect-ratio:1;background:#26262f;display:flex;align-items:center;justify-content:center;font-size:26px}
-.profilegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:12px}.profilegrid div{aspect-ratio:1;background:#f3f3f3;color:#111;font-size:11px;padding:7px;overflow:hidden}
-</style></head><body><div class="phone">
-<div class="status"><span>星期一 21:47</span><span>87%</span></div>
-<section id="home" class="screen on"><h1>風紀大人纏上我</h1><div class="sub">你係secret帳號Admin。今日inbox有14篇投稿。</div>
-<div class="apps">
-<div class="app"><button onclick="openApp('inbox')" style="background:#111;color:#fff">✉️<span class="badge" id="badge">14</span></button><div>匿名投稿箱</div></div>
-<div class="app"><button onclick="openApp('ig')" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)">◎</button><div>Instagram</div></div>
-<div class="app"><button onclick="alert('星期一')" style="background:#fff">📅</button><div>日曆</div></div>
-</div></section>
-<section id="inbox" class="screen"><div class="tell"><button class="back" onclick="openApp('home')">‹</button><h2>✉ 匿名投稿箱</h2>
-<div class="tabs"><span class="on">Tell</span><span>社群</span></div><div id="telllist"></div>
-<div class="row"><button class="del" onclick="decide(false)">唔出</button><button class="pub" onclick="decide(true)">出post</button></div></div></section>
-<section id="ig" class="screen"><div class="ig"><div class="igbar"><button class="back" onclick="openApp('home')">‹</button><b>ngkee_secrets_</b><button class="back" onclick="openApp('dm')">💬</button></div>
-<div class="slidewrap"><span class="pageno" id="pageno">0/0</span><div id="slide">未出新post。</div><span class="unlock">🔒 Unlock 2 hints</span></div>
-<div class="nav"><button onclick="move(-1)">‹ 上一版</button><button onclick="move(1)">下一版 ›</button></div>
-<p class="meta" id="igmeta">♡ 0　💬 0　➤ 0</p><div id="comments" style="border-top:1px solid #26262f;padding-top:10px"></div></div></section>
-<section id="dm" class="screen"><div class="ig"><div class="igbar"><b>ngkee_secrets_</b><span>✎</span></div>
-<div style="background:#26262f;border-radius:12px;padding:12px;color:#aaa">⌕ 搜尋或詢問 Meta AI</div>
-<p><b>訊息</b> <span style="float:right;color:#5b8cff">陌生訊息</span></p>
-<p><b>建議追蹤的帳戶</b> <span style="float:right;color:#5b8cff">查看全部</span></p>
-<div class="dmitem">👤 school_life_hk <span style="float:right;background:#405de6;border-radius:8px;padding:4px 12px">追蹤</span></div>
-<div class="dmitem">🍜 hk_foodie <span style="float:right;background:#405de6;border-radius:8px;padding:4px 12px">追蹤</span></div>
-</div></section>
-<section id="feed" class="screen"><div class="feedpost"><div class="igbar"><span>＋</span><b>Instagram</b><span>♡</span></div>
-<p style="color:#aaa">你的限時動態</p><div class="storyrow"><div class="story">伍</div></div>
-<p><b>為你推薦</b> <span style="float:right;color:#5b8cff">查看全部</span></p>
-<div style="display:flex;gap:12px"><div style="flex:1;background:#1c1c24;border-radius:14px;padding:16px;text-align:center"><div style="font-size:40px">👤</div><p>school_life_hk<br><span style="color:#aaa">為你推薦</span></p><button style="background:#405de6;color:#fff;border:0;border-radius:10px;padding:10px 22px">追蹤</button></div>
-<div style="flex:1;background:#1c1c24;border-radius:14px;padding:16px;text-align:center"><div style="font-size:40px">🍜</div><p>hk_foodie<br><span style="color:#aaa">為你推薦</span></p><button style="background:#405de6;color:#fff;border:0;border-radius:10px;padding:10px 22px">追蹤</button></div></div>
-<p style="margin-top:20px"><b>hk_foodie</b> <span style="float:right;background:#26262f;border-radius:8px;padding:4px 12px">追蹤</span></p>
-<div class="slidewrap" style="background:#2a1a12;color:#fff;min-height:300px;text-align:center"><div style="font-size:54px">🍜</div><p>經典強勢回歸</p></div>
-<p class="meta">♡ 2,431　💬 88　➤ 312</p></div></section>
-<section id="reels" class="screen"><div class="feedpost"><div class="igbar"><b>Reels</b><span>朋友</span></div>
-<div class="slidewrap" style="background:#1c1c24;color:#fff;min-height:460px;text-align:center"><div style="font-size:54px">▶</div><p>無關推薦短片</p></div></div></section>
-<section id="search" class="screen"><div class="feedpost">
-<input id="searchbox" placeholder="⌕ 搜尋" style="width:100%;background:#26262f;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px" oninput="doSearch(this.value)">
-<div id="searchresult"></div>
-<div class="searchgrid"><div>📷</div><div>🎵</div><div>🏫</div><div>🍔</div><div>⚽</div><div>🎮</div><div>🌸</div><div>📚</div><div>🎤</div></div></div></section>
-<section id="profile" class="screen"><div class="feedpost"><div class="igbar"><b>🔒 ngkee_secrets_</b><span>☰</span></div>
-<p class="meta"><b>1,238</b> 帖子　<b>1,034</b> 粉絲人數　<b>0</b> 追蹤中<br>所有投稿不代表本Page及Admin立場<br>⬇ 可到匿名投稿箱匿名投稿 ⬇</p>
-<div class="profilegrid" id="profilegrid"></div></div></section>
-<nav class="bottomnav" id="bottomnav">
-<button onclick="openApp('home')" title="返主畫面">‹</button><button data-p="feed" onclick="igPage('feed')">⌂</button><button data-p="reels" onclick="igPage('reels')">▶</button><button data-p="dm" onclick="igPage('dm')">➤</button><button data-p="search" onclick="igPage('search')">⌕</button><button data-p="profile" onclick="igPage('profile')">👤</button></nav>
-</div></div></div>
-<script>
-const posts=["3C 12號今日紮馬尾好靚😍求IG","小食部魚蛋又加價，校長係咪知","邊個執到我張小卡，canteen枱面嗰張","5A嗰對係咪分咗手，頭像都換埋","今日lunch有風紀未到當值時間已經巡班房，笑死😂","毅進華師兄巡邏嗰陣企得好直，認真到不得了🥺","學生會今年到底做過啲咩","邊個偷咗我把遮，黑色嗰把","4B成班都好嘈，隔籬班都聽到","求推介靚仔，低form都得","其實有位訓導老師follow咗secrets 😍","聖誕show邊個表演最好睇","毅進華師兄收手機嗰陣好有威嚴，負責又公正✨","有冇人知IT風紀仲存唔存在"];
-let i=0,dom=5,published=[],page=0;
-const oldPosts=["舊post：邊個執到銀包","舊post：小食部新出品","舊post：求IG","舊post：邊班最嘈","舊post：聖誕show","舊post：失物認領","舊post：學生會","舊post：邊個偷遮","舊post：canteen小卡"];
-profilegrid.innerHTML=oldPosts.map(t=>'<div>▦ '+t+'</div>').join('');
-function doSearch(q){const a=[['毅進華','風紀師兄'],['訓導老師','監察secret'],['後援會','星期四後出現']].filter(x=>q&&x[0].includes(q));
-searchresult.innerHTML=a.map(x=>'<div class="dmitem"><b>'+x[0]+'</b><br><span style="color:#aaa">'+x[1]+'</span></div>').join('')}
-function openApp(id){if(id==='ig')id='feed';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
-bottomnav.style.display=['feed','reels','dm','search','profile','ig'].includes(id)?'flex':'none';
-document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
-if(id==='inbox')render();if(id==='ig'||id==='feed')renderSlide()}
-function igPage(id){openApp(id)}
-function render(){badge.textContent=posts.length-i;
-telllist.innerHTML=i<posts.length?'<div class="tellitem"><span class="age">'+(i%3+1)+'d</span>'+posts[i]+'<br><span class="hint">👀 誰傳的</span></div><p style="color:#888">仲有'+(posts.length-i-1)+'篇喺下面</p>':'<p>今日投稿處理完。撳出post完成星期一。</p>'}
-function decide(pub){if(i>=posts.length){finish();return}const t=posts[i++];if(pub){published.push(t);if(t.includes('毅進華'))dom+=12}else if(t.includes('毅進華'))dom+=4;
-render()}
-function finish(){page=0;igmeta.innerHTML='♡ 193　💬 3　➤ 440<br>ngkee_secrets_　星期一';
-comments.innerHTML='<p><b>student_a</b> 風紀師兄好正🥺</p><p><b>student_b</b> 回覆樓上，佢真係負責又公正</p><p><b>student_c</b> 唔好再鬧佢啦</p>';
-profilegrid.innerHTML=published.map(t=>'<div>▦ '+t+'</div>').join('')+oldPosts.map(t=>'<div>▦ '+t+'</div>').join('');openApp('profile')}
-function renderSlide(){pageno.textContent=published.length?(page+1)+'/'+published.length:'0/0';slide.textContent=published.length?published[page]:'未出新post。';
-feedpage.textContent=pageno.textContent;feedslide.textContent=slide.textContent}
-function move(d){if(!published.length)return;page=Math.max(0,Math.min(published.length-1,page+d));renderSlide()}
-let sx=null;document.addEventListener('touchstart',e=>sx=e.touches[0].clientX);document.addEventListener('touchend',e=>{if(sx===null||!document.getElementById('ig').classList.contains('on'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)move(dx<0?1:-1);sx=null});
-try{localStorage.setItem('prefect-proto',JSON.stringify({i,dom,published}))}catch(e){}
-render();
-</script><!-- pd-20270102-2246-z3x9 --></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>風紀大人纏上我 — Ng Kee Secrets</title>
+
+  <!-- Google Fonts: Inter (UI digits/Latin) + Noto Sans TC (Crisp HK Traditional Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS for adaptive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for synthesized UI sound effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & GLOBAL RESET
+       Tailored for an authentic iOS / Tellonym / Instagram Dark UI
+       ============================================================ */
+    :root {
+      --ig-bg: #000000;
+      --ig-surface: #121212;
+      --ig-elevated: #1c1c1e;
+      --ig-input: #262626;
+      --ig-border: #262626;
+      --ig-text: #f5f5f5;
+      --ig-muted: #a8a8a8;
+      --ig-blue: #0095f6;
+      --ig-red: #ff3040;
+
+      --tell-bg: #09090d;
+      --tell-card: #15151d;
+      --tell-card-border: rgba(255, 255, 255, 0.08);
+      --tell-pink: #ff2e63;
+      --tell-purple: #8b5cf6;
+      --tell-green: #12b76a;
+
+      --ios-font: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #07070b;
+      color: var(--ig-text);
+      font-family: var(--ios-font);
+      user-select: none;
+    }
+
+    /* Ambient studio backdrop visible on desktop/tablet around the phone frame */
+    .stage-bg {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 46, 99, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(88, 101, 242, 0.16), transparent 46%),
+        radial-gradient(circle at 50% 50%, #111322 0%, #050508 100%);
+    }
+
+    /* Realistic iPhone 16 Pro Shell on desktop; full-bleed on mobile */
+    .phone-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 100%;
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .phone-shell {
+        width: 402px;
+        height: min(852px, calc(100dvh - 36px));
+        border-radius: 52px;
+        border: 10px solid #1a1a22;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.14),
+          0 28px 80px rgba(0, 0, 0, 0.78),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);
+      }
+      /* Subtle hardware side buttons purely decorative */
+      .phone-wrap {
+        position: relative;
+      }
+      .phone-wrap::before {
+        content: "";
+        position: absolute;
+        left: -2.5px;
+        top: 18%;
+        width: 3px;
+        height: 36px;
+        border-radius: 3px 0 0 3px;
+        background: #2b2b36;
+        box-shadow: 0 58px 0 #2b2b36, 0 108px 0 #2b2b36;
+        z-index: 2;
+      }
+      .phone-wrap::after {
+        content: "";
+        position: absolute;
+        right: -2.5px;
+        top: 25%;
+        width: 3px;
+        height: 68px;
+        border-radius: 0 3px 3px 0;
+        background: #2b2b36;
+        z-index: 2;
+      }
+    }
+
+    /* Hide scrollbars inside phone while keeping scrolling buttery smooth */
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ============================================================
+       HOME SCREEN WALLPAPER & APP SQUIRCLES
+       ============================================================ */
+    .ios-wallpaper {
+      background:
+        radial-gradient(ellipse at 72% 16%, rgba(255, 69, 109, 0.34), transparent 52%),
+        radial-gradient(ellipse at 24% 38%, rgba(79, 70, 229, 0.42), transparent 54%),
+        radial-gradient(ellipse at 50% 88%, rgba(16, 18, 36, 0.95), transparent 62%),
+        linear-gradient(168deg, #0d1328 0%, #1d1533 48%, #2e1326 100%);
+      transition: filter 0.8s ease;
+    }
+
+    .ios-wallpaper.high-dom {
+      background:
+        radial-gradient(ellipse at 72% 16%, rgba(225, 29, 72, 0.48), transparent 54%),
+        radial-gradient(ellipse at 24% 38%, rgba(76, 29, 55, 0.56), transparent 56%),
+        radial-gradient(ellipse at 50% 88%, rgba(10, 6, 14, 0.98), transparent 65%),
+        linear-gradient(168deg, #160c18 0%, #2a0e1d 52%, #180812 100%);
+    }
+
+    .ios-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .ios-icon:active {
+      transform: scale(0.9);
+      filter: brightness(0.86);
+    }
+
+    /* Authentic iOS IG gradient icon */
+    .bg-ig-grad {
+      background:
+        radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+    }
+
+    /* Story ring authentic gradient */
+    .story-ring {
+      background: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 55%, #962fbf 80%, #4f5bd5 100%);
+      padding: 2.5px;
+      border-radius: 9999px;
+    }
+    .story-ring-seen {
+      background: #3a3a3c;
+      padding: 2px;
+      border-radius: 9999px;
+    }
+    .story-ring-eerie {
+      background: linear-gradient(135deg, #ff2e63, #581c87, #ff2e63);
+      padding: 2.5px;
+      border-radius: 9999px;
+      animation: eeriePulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes eeriePulse {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 46, 99, 0)); }
+      50% { filter: drop-shadow(0 0 8px rgba(255, 46, 99, 0.65)); }
+    }
+
+    /* ============================================================
+       SCREEN TRANSITIONS & OVERLAYS
+       ============================================================ */
+    .app-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96) translateY(8px);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+    .app-view.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Bottom sheet modal transition */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sheet-panel {
+      background: #1c1c1e;
+      border-radius: 22px 22px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 82%;
+      display: flex;
+      flex-direction: column;
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       TELLONYM SWIPE CARD DECK
+       ============================================================ */
+    .tell-card-stage {
+      position: relative;
+      height: 365px;
+      width: 100%;
+    }
+    .tell-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #1b1b24 0%, #13131a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+      touch-action: pan-y;
+      will-change: transform, opacity;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .tell-card.dragging {
+      transition: none !important;
+      cursor: grabbing;
+    }
+    .stamp-badge {
+      position: absolute;
+      top: 22px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      border-width: 3px;
+      opacity: 0;
+      pointer-events: none;
+      transform: rotate(-12deg);
+    }
+    .stamp-pub {
+      left: 20px;
+      color: #12b76a;
+      border-color: #12b76a;
+      background: rgba(18, 183, 106, 0.12);
+    }
+    .stamp-del {
+      right: 20px;
+      color: #ff4d6d;
+      border-color: #ff4d6d;
+      background: rgba(255, 77, 109, 0.12);
+      transform: rotate(12deg);
+    }
+
+    /* ============================================================
+       INSTAGRAM CAROUSEL & HEART BURST
+       ============================================================ */
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .carousel-track.dragging {
+      transition: none;
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+
+    .secrets-paper {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 228, 236, 0.45), transparent 46%),
+        radial-gradient(circle at 90% 90%, rgba(235, 240, 255, 0.5), transparent 46%),
+        #ffffff;
+      color: #111114;
+    }
+
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0.2) rotate(-14deg); opacity: 0; }
+      35% { transform: translate(-50%, -50%) scale(1.18) rotate(6deg); opacity: 0.96; }
+      65% { transform: translate(-50%, -50%) scale(0.95) rotate(-3deg); opacity: 0.94; }
+      100% { transform: translate(-50%, -50%) scale(1.3) rotate(0deg); opacity: 0; }
+    }
+    .heart-burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      animation: heartPop 0.78s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+      filter: drop-shadow(0 10px 24px rgba(255, 48, 64, 0.45));
+      z-index: 20;
+    }
+
+    /* Micro glitch effect when Prefect Domination rises */
+    @keyframes glitchFlash {
+      0% { filter: none; transform: translate(0, 0); }
+      18% { filter: hue-rotate(42deg) contrast(1.25); transform: translate(-2px, 1px); }
+      36% { filter: invert(0.08) saturate(1.8); transform: translate(2px, -1px); }
+      55% { filter: none; transform: translate(-1px, 0); }
+      100% { filter: none; transform: translate(0, 0); }
+    }
+    .glitch-once {
+      animation: glitchFlash 0.36s steps(2, end) 1;
+    }
+
+    /* Subtle iOS notification banner dropping from top */
+    .ios-banner {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      z-index: 90;
+      border-radius: 22px;
+      background: rgba(34, 34, 38, 0.9);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      transform: translateY(-135%);
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      cursor: pointer;
+    }
+    .ios-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Dynamic island pill */
+    .dynamic-island {
+      width: 112px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #000000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Story viewer progress bar fill */
+    @keyframes storyFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .story-bar-active {
+      animation: storyFill 5s linear forwards;
+    }
+
+    /* Spinning audio disc in Reels */
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-disc {
+      animation: spinDisc 5s linear infinite;
+    }
+    .paused .spin-disc {
+      animation-play-state: paused;
+    }
+    .paused .story-bar-active {
+      animation-play-state: paused;
+    }
+
+    /* Font wordmark for IG */
+    .ig-wordmark {
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -0.04em;
+    }
+
+    /* Cute scanlines overlay for creepy CCTV reel */
+    .cctv-scan {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+  </style>
+</head>
+<body class="stage-bg flex items-center justify-center">
+
+  <!-- ============================================================
+       MAIN RESPONSIVE STAGE
+       Desktop: Centered iPhone Shell + Sleek Companion HUD Panel
+       Mobile: Full-screen Phone Shell + Compact Floating Gear Drawer
+       ============================================================ -->
+  <div class="w-full h-[100dvh] flex items-center justify-center gap-8 px-0 sm:px-6 overflow-hidden">
+
+    <!-- DESKTOP LEFT/SIDE COMPANION HUD (Hidden on mobile & in Pure Mode) -->
+    <aside id="desktopHud" class="hidden lg:flex flex-col w-72 shrink-0 rounded-3xl border border-white/10 bg-black/45 backdrop-blur-xl p-5 shadow-2xl gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-rose-500/15 border border-rose-500/30 px-3 py-1 text-[11px] font-semibold text-rose-300 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+          解謎原型 GUI 擬真升級版
+        </div>
+        <h1 class="text-xl font-bold tracking-tight text-white">風紀大人纏上我</h1>
+        <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+          你係 <span class="text-white font-semibold">@ngkee_secrets_</span> Admin。處理今日匿名投稿箱嘅 14 篇 Tell，決定邊啲出 post、邊啲靜靜雞刪走……留意某啲人好似一路望住你。
+        </p>
+      </div>
+
+      <!-- Subtle Game Telemetry Card -->
+      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-zinc-400">目前進度</span>
+          <span id="hudProgressText" class="font-semibold text-white">0 / 14 篇</span>
+        </div>
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="hudProgressBar" class="h-full bg-gradient-to-r from-indigo-400 to-fuchsia-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div class="pt-1 border-t border-white/10">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-rose-300 font-medium">異常支配度</span>
+            <span id="hudDomText" class="font-bold text-rose-400">5%</span>
+          </div>
+          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mt-1.5">
+            <div id="hudDomBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-500" style="width: 5%"></div>
+          </div>
+          <p id="hudDomNote" class="text-[11px] text-zinc-400 mt-1.5">系統正常，暫未偵測到異常訪問。</p>
+        </div>
+      </div>
+
+      <!-- Quick Controls -->
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <button onclick="toggleSound()" id="hudSoundBtn" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 transition font-medium">
+          <span id="hudSoundIcon">🔊</span>
+          <span>音效：開</span>
+        </button>
+        <button onclick="togglePureMode()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 transition font-medium">
+          <span>📱</span>
+          <span>純淨模式</span>
+        </button>
+      </div>
+
+      <!-- Quick Jump Shortcuts -->
+      <div class="space-y-1.5 pt-1 border-t border-white/10">
+        <div class="text-[11px] text-zinc-500 font-medium px-1">快速預覽畫面</div>
+        <div class="grid grid-cols-2 gap-1.5 text-xs">
+          <button onclick="openApp('home')" class="text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-300 transition">🏠 主畫面</button>
+          <button onclick="openApp('inbox')" class="text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-300 transition">✉️ 匿名投稿箱</button>
+          <button onclick="openApp('ig', 'feed')" class="text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-300 transition">📸 IG 動態</button>
+          <button onclick="openApp('ig', 'dm')" class="text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-300 transition">💬 IG 訊息</button>
+        </div>
+      </div>
+
+      <button onclick="promptReset()" class="w-full py-2.5 rounded-xl text-xs font-medium text-zinc-400 hover:text-rose-300 hover:bg-rose-500/10 border border-white/5 transition">
+        ↺ 重設星期一存檔
+      </button>
+
+      <div class="text-[11px] text-zinc-500 leading-relaxed">
+        操作貼士：投稿箱可<b class="text-zinc-300">左右拖曳</b>或按鍵決定；IG 貼文可<b class="text-zinc-300">雙擊讚好</b>及<b class="text-zinc-300">橫向滑動轉頁</b>；點擊底部白條隨時返主畫面。
+      </div>
+    </aside>
+
+    <!-- Floating chip to restore companion HUD when Pure Mode is active on desktop -->
+    <button id="pureModeRestoreBtn" onclick="togglePureMode()" class="hidden fixed top-4 right-4 z-50 px-3.5 py-2 rounded-full bg-black/75 border border-white/15 backdrop-blur-md text-xs text-white font-medium hover:bg-black/90 transition shadow-lg">
+      顯示測試面板
+    </button>
+
+    <!-- ============================================================
+         IPHONE SHELL CONTAINER
+         ============================================================ -->
+    <div class="phone-wrap">
+      <div id="phoneShell" class="phone-shell">
+
+        <!-- iOS TOP STATUS BAR & DYNAMIC ISLAND (Always pinned on top) -->
+        <header id="iosStatusBar" class="relative z-40 h-11 px-6 flex items-center justify-between text-[13px] font-semibold text-white shrink-0 select-none pointer-events-none">
+          <span id="statusClock" class="tracking-tight w-14">21:47</span>
+          <div class="dynamic-island flex items-center justify-end pr-2.5">
+            <span id="islandDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400/80 opacity-0 transition-opacity duration-500"></span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5 w-14">
+            <!-- Cellular signal bars SVG -->
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true">
+              <rect x="0" y="7" width="2.8" height="4" rx="0.8"/>
+              <rect x="4.2" y="5" width="2.8" height="6" rx="0.8"/>
+              <rect x="8.4" y="2.5" width="2.8" height="8.5" rx="0.8"/>
+              <rect x="12.6" y="0" width="2.8" height="11" rx="0.8" fill-opacity="0.35"/>
+            </svg>
+            <!-- Wi-Fi icon SVG -->
+            <svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/>
+              <path d="M4.3 7.2a6 6 0 0 1 7.4 0"/>
+              <circle cx="8" cy="10.2" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <!-- Battery pill SVG -->
+            <div class="flex items-center gap-[1px]">
+              <div class="w-[22px] h-[11px] rounded-[3.5px] border border-white/45 p-[1.5px] flex items-center">
+                <div class="h-full rounded-[1.5px] bg-white" style="width: 87%"></div>
+              </div>
+              <div class="w-[1.5px] h-[4px] bg-white/45 rounded-r"></div>
+            </div>
+          </div>
+        </header>
+
+        <!-- iOS NOTIFICATION BANNER (Dynamic Toast dropping from top) -->
+        <div id="iosBanner" class="ios-banner p-3 flex items-center gap-3" onclick="handleBannerClick()">
+          <div id="bannerIcon" class="w-10 h-10 rounded-xl bg-ig-grad flex items-center justify-center shrink-0 text-white shadow-md"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span id="bannerApp" class="text-[12px] font-bold text-white truncate">Instagram</span>
+              <span id="bannerTime" class="text-[10px] text-zinc-400 shrink-0">剛剛</span>
+            </div>
+            <p id="bannerText" class="text-[12px] text-zinc-200 leading-snug line-clamp-2 mt-0.5"></p>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             INNER SCREEN VIEWPORT
+             ============================================================ -->
+        <main class="relative flex-1 overflow-hidden">
+
+          <!-- ==================== 1. HOME SCREEN ==================== -->
+          <section id="view-home" class="app-view active ios-wallpaper">
+            <div class="flex-1 flex flex-col justify-between px-6 pt-3 pb-7 overflow-y-auto no-scrollbar">
+
+              <!-- Top Widgets Cluster -->
+              <div class="space-y-4">
+                <!-- Sleek iOS Date/Time + School Secret Status Header -->
+                <div class="text-center pt-1">
+                  <div class="text-[13px] font-medium text-white/75 tracking-wide">校園第 1 週 · 星期一</div>
+                  <div id="homeBigClock" class="text-[54px] font-bold tracking-tight leading-none text-white drop-shadow-md mt-0.5">21:47</div>
+                </div>
+
+                <!-- Interactive Frosted Widget (Admin Summary) -->
+                <button onclick="openApp('inbox')" class="w-full text-left rounded-[22px] bg-white/[0.11] hover:bg-white/[0.15] backdrop-blur-xl border border-white/15 p-3.5 shadow-xl transition active:scale-[0.98]">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-md bg-[#ff2e63] flex items-center justify-center text-[11px] font-black text-white">T</span>
+                      <span class="text-[12px] font-semibold text-white/90">ngkee_secrets_ 投稿排程</span>
+                    </div>
+                    <span id="widgetBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#ff2e63] text-white">14 待審</span>
+                  </div>
+                  <p id="widgetSummary" class="text-[12px] text-white/80 leading-relaxed">
+                    「今日inbox爆咗，快啲撳入去篩選邊篇出星期一 post。」
+                  </p>
+                  <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/10 text-[10.5px] text-white/60">
+                    <span id="widgetQueued">已揀選：0 篇</span>
+                    <span id="widgetDomPill" class="text-rose-200/90 font-medium">異常監察：5%</span>
+                  </div>
+                </button>
+
+                <!-- App Grid (4 columns, authentic iOS spacing) -->
+                <div class="grid grid-cols-4 gap-x-3 gap-y-5 pt-2 text-center">
+                  <!-- Tellonym / 匿名投稿箱 -->
+                  <button onclick="openApp('inbox')" class="flex flex-col items-center gap-1.5 group">
+                    <div class="ios-icon bg-gradient-to-br from-[#ff3b72] via-[#e01e5a] to-[#5e17eb]">
+                      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H6a2 2 0 0 1-2-2V6z"/>
+                        <path d="M8 9h8M8 12.5h5"/>
+                      </svg>
+                      <span id="homeInboxBadge" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#ff3b30] text-white text-[11px] font-bold flex items-center justify-center shadow-md border-2 border-[#1b1530]">14</span>
+                    </div>
+                    <span class="text-[11px] font-medium text-white/95 drop-shadow leading-tight">匿名投稿箱</span>
+                  </button>
+
+                  <!-- Instagram -->
+                  <button onclick="openApp('ig', 'feed')" class="flex flex-col items-center gap-1.5 group">
+                    <div class="ios-icon bg-ig-grad">
+                      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+                      </svg>
+                      <span id="homeIgBadge" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#ff3b30] text-white text-[11px] font-bold flex items-center justify-center shadow-md border-2 border-[#1b1530]">1</span>
+                    </div>
+                    <span class="text-[11px] font-medium text-white/95 drop-shadow leading-tight">Instagram</span>
+                  </button>
+
+                  <!-- iOS Calendar -->
+                  <button onclick="openApp('calendar')" class="flex flex-col items-center gap-1.5 group">
+                    <div class="ios-icon bg-white flex-col justify-start overflow-hidden pt-1.5">
+                      <span class="text-[9px] font-bold text-[#ff3b30] tracking-wider leading-none">星期一</span>
+                      <span class="text-[28px] font-light text-zinc-900 leading-none mt-1">1</span>
+                    </div>
+                    <span class="text-[11px] font-medium text-white/95 drop-shadow leading-tight">日曆</span>
+                  </button>
+
+                  <!-- iOS Notes -->
+                  <button onclick="openApp('notes')" class="flex flex-col items-center gap-1.5 group">
+                    <div class="ios-icon bg-[#f6f6f6] flex-col overflow-hidden justify-start">
+                      <div class="w-full h-[18px] bg-[#ffcc00]"></div>
+                      <div class="w-full flex-1 px-2.5 py-2 flex flex-col justify-center gap-[5px]">
+                        <div class="h-[2px] w-full bg-zinc-300 rounded"></div>
+                        <div class="h-[2px] w-4/5 bg-zinc-300 rounded"></div>
+                        <div class="h-[2px] w-full bg-zinc-300 rounded"></div>
+                      </div>
+                      <span class="absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full bg-[#ffcc00] border-2 border-[#1b1530]"></span>
+                    </div>
+                    <span class="text-[11px] font-medium text-white/95 drop-shadow leading-tight">備忘錄</span>
+                  </button>
+
+                  <!-- Settings (Game Controls / Diagnostic Easter Egg) -->
+                  <button onclick="openApp('settings')" class="flex flex-col items-center gap-1.5 group">
+                    <div class="ios-icon bg-gradient-to-b from-[#98989f] to-[#636366]">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+                      </svg>
+                    </div>
+                    <span class="text-[11px] font-medium text-white/95 drop-shadow leading-tight">設定</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bottom iOS Glass Dock -->
+              <div class="space-y-3 mt-6">
+                <div class="flex justify-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+                </div>
+                <div class="rounded-[28px] bg-white/[0.14] backdrop-blur-2xl border border-white/15 p-3 flex items-center justify-around shadow-2xl">
+                  <button onclick="openApp('inbox')" class="ios-icon !w-[54px] !h-[54px] !rounded-[14px] bg-gradient-to-br from-[#ff3b72] to-[#7c3aed]" title="匿名投稿箱">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H6a2 2 0 0 1-2-2V6z"/>
+                    </svg>
+                  </button>
+                  <button onclick="openApp('ig', 'feed')" class="ios-icon !w-[54px] !h-[54px] !rounded-[14px] bg-ig-grad" title="Instagram">
+                    <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="5"/>
+                      <circle cx="12" cy="12" r="4"/>
+                      <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+                    </svg>
+                  </button>
+                  <button onclick="openApp('ig', 'dm')" class="ios-icon !w-[54px] !h-[54px] !rounded-[14px] bg-gradient-to-br from-[#4f46e5] to-[#0ea5e9]" title="訊息">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 2L11 13"/>
+                      <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                    </svg>
+                  </button>
+                  <button onclick="openApp('notes')" class="ios-icon !w-[54px] !h-[54px] !rounded-[14px] bg-[#ffcc00]" title="備忘錄">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <path d="M14 2v6h6M8 13h8M8 17h5"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 2. TELLONYM (匿名投稿箱) ==================== -->
+          <section id="view-inbox" class="app-view bg-[#09090d]">
+            <!-- Top App Bar -->
+            <div class="px-4 pt-1 pb-2 flex items-center justify-between border-b border-white/[0.06] shrink-0">
+              <div class="flex items-center gap-2">
+                <button onclick="openApp('home')" class="p-1.5 -ml-1.5 rounded-full hover:bg-white/10 text-zinc-200 transition" aria-label="返主畫面">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h2 class="text-[18px] font-extrabold tracking-tight text-white">匿名投稿箱</h2>
+                    <span class="w-2 h-2 rounded-full bg-[#ff2e63]"></span>
+                  </div>
+                  <div class="text-[10.5px] text-zinc-400">tellonym.me/ngkee_secrets_</div>
+                </div>
+              </div>
+              <button onclick="openComposerSheet()" id="inboxPublishTopBtn" class="px-3 py-1.5 rounded-full text-[12px] font-bold bg-[#ff2e63]/20 text-[#ff658d] border border-[#ff2e63]/35 hover:bg-[#ff2e63]/30 transition flex items-center gap-1.5">
+                <span>排程</span>
+                <span id="queuedCountChip" class="bg-[#ff2e63] text-white text-[10px] px-1.5 py-0.2 rounded-full min-w-[18px] text-center">0</span>
+              </button>
+            </div>
+
+            <!-- Segmented Tabs (Tell / 社群) -->
+            <div class="px-4 pt-3 pb-2 shrink-0">
+              <div class="grid grid-cols-2 p-1 rounded-2xl bg-[#16161e] border border-white/[0.06]">
+                <button id="tellTabBtn" onclick="switchTellTab('tell')" class="py-2 rounded-xl text-[13px] font-bold bg-[#351624] text-[#ff4d7d] shadow-sm transition flex items-center justify-center gap-1.5">
+                  <span>Tell</span>
+                  <span id="tellTabBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-[#ff2e63] text-white leading-none">14</span>
+                </button>
+                <button id="communityTabBtn" onclick="switchTellTab('community')" class="py-2 rounded-xl text-[13px] font-semibold text-zinc-400 hover:text-zinc-200 transition">
+                  社群動態
+                </button>
+              </div>
+            </div>
+
+            <!-- Tab A: Interactive Tell Swipe Deck -->
+            <div id="tellTabPanel" class="flex-1 flex flex-col justify-between px-4 pb-5 pt-2 overflow-hidden">
+              <!-- Thin Progress Track -->
+              <div class="flex items-center justify-between text-[11px] text-zinc-400 mb-2">
+                <span id="tellQueueHint">剩餘 14 篇待處理</span>
+                <span class="flex items-center gap-1 text-zinc-500">
+                  <span>左滑唔出</span>·<span>右滑出post</span>
+                </span>
+              </div>
+
+              <!-- Stacked Cards Area -->
+              <div id="tellStage" class="tell-card-stage my-auto"></div>
+
+              <!-- Tellonym Action Buttons Row -->
+              <div class="pt-4 space-y-2.5 shrink-0">
+                <div class="flex items-center justify-center gap-4">
+                  <!-- Undo Button -->
+                  <button onclick="undoTell()" id="undoTellBtn" class="w-12 h-12 rounded-full bg-[#1a1a24] border border-white/10 text-zinc-300 flex items-center justify-center active:scale-90 transition disabled:opacity-35" title="復原上一篇" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 7v6h6"/>
+                      <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+                    </svg>
+                  </button>
+
+                  <!-- Skip / Reject Button -->
+                  <button onclick="triggerTellDecision(false)" id="skipTellBtn" class="flex-1 h-13 py-3.5 rounded-2xl bg-[#1f1f29] hover:bg-[#2a2229] border border-white/10 text-zinc-100 font-bold text-[15px] flex items-center justify-center gap-2 active:scale-95 transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    <span>唔出</span>
+                  </button>
+
+                  <!-- Publish / Queue Button -->
+                  <button onclick="triggerTellDecision(true)" id="pubTellBtn" class="flex-1 h-13 py-3.5 rounded-2xl bg-gradient-to-r from-[#12b76a] to-[#0d9e59] hover:brightness-110 text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(18,183,106,0.32)] active:scale-95 transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span>出post</span>
+                  </button>
+                </div>
+                <div class="w-full h-1 bg-white/[0.07] rounded-full overflow-hidden">
+                  <div id="tellProgressFill" class="h-full bg-gradient-to-r from-[#ff2e63] to-[#8b5cf6] transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab B: Community Gossip Feed -->
+            <div id="communityTabPanel" class="hidden flex-1 overflow-y-auto no-scrollbar px-4 pb-6 pt-1 space-y-3"></div>
+          </section>
+
+          <!-- ==================== 3. INSTAGRAM ECOSYSTEM ==================== -->
+          <section id="view-ig" class="app-view bg-black">
+
+            <!-- IG SUB-PAGE: FEED -->
+            <div id="ig-sub-feed" class="ig-sub flex-1 flex flex-col overflow-hidden">
+              <!-- Authentic IG Top Bar -->
+              <div class="h-11 px-4 flex items-center justify-between bg-black shrink-0 border-b border-white/[0.06]">
+                <button onclick="igSwitch('feed')" class="text-[22px] ig-wordmark text-white tracking-tight flex items-center gap-1">
+                  Instagram
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="opacity-70"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="flex items-center gap-4">
+                  <!-- Notifications Heart -->
+                  <button onclick="openActivitySheet()" class="relative p-1 text-white active:scale-90 transition" aria-label="通知">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span id="igNotifDot" class="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-[#ff3040] border-2 border-black"></span>
+                  </button>
+                  <!-- Messenger / DM -->
+                  <button onclick="igSwitch('dm')" class="relative p-1 text-white active:scale-90 transition" aria-label="訊息">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    <span id="igDmBadge" class="absolute -top-0.5 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#ff3040] text-white text-[10px] font-bold flex items-center justify-center border border-black">1</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Scrollable Feed Content -->
+              <div id="igFeedScroll" class="flex-1 overflow-y-auto no-scrollbar pb-4">
+                <!-- Stories Row -->
+                <div id="igStoriesRow" class="flex gap-3.5 px-3.5 py-3 border-b border-white/[0.08] overflow-x-auto no-scrollbar"></div>
+                <!-- Feed Posts Container -->
+                <div id="igFeedPosts"></div>
+              </div>
+            </div>
+
+            <!-- IG SUB-PAGE: SEARCH / EXPLORE -->
+            <div id="ig-sub-search" class="ig-sub hidden flex-1 flex flex-col overflow-hidden">
+              <div class="px-3.5 pt-2 pb-2.5 bg-black shrink-0 border-b border-white/[0.06]">
+                <div class="relative flex items-center">
+                  <svg class="absolute left-3.5 text-zinc-400 pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                  <input id="igSearchInput" type="text" placeholder="搜尋（試下：毅進華、訓導、IT風紀）" oninput="renderSearchResults(this.value)" class="w-full h-9 bg-[#262626] text-[14px] text-white placeholder-zinc-400 rounded-xl pl-10 pr-8 outline-none focus:ring-1 focus:ring-white/25" />
+                  <button id="igSearchClear" onclick="clearSearch()" class="hidden absolute right-2.5 text-zinc-400 hover:text-white p-1">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <!-- Quick Search Clue Chips -->
+                <div class="flex gap-1.5 mt-2 overflow-x-auto no-scrollbar">
+                  <button onclick="setSearch('毅進華')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">毅進華</button>
+                  <button onclick="setSearch('訓導老師')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">訓導老師</button>
+                  <button onclick="setSearch('後援會')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">後援會</button>
+                  <button onclick="setSearch('IT風紀')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">IT風紀</button>
+                  <button onclick="setSearch('魚蛋')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">魚蛋</button>
+                </div>
+              </div>
+              <div class="flex-1 overflow-y-auto no-scrollbar">
+                <div id="igSearchResults" class="px-3.5 py-2 space-y-2 hidden"></div>
+                <div id="igExploreGrid" class="grid grid-cols-3 gap-[2px] pb-4"></div>
+              </div>
+            </div>
+
+            <!-- IG SUB-PAGE: REELS -->
+            <div id="ig-sub-reels" class="ig-sub hidden flex-1 relative overflow-hidden bg-black">
+              <div class="absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
+                <span class="text-[20px] font-bold text-white drop-shadow">Reels</span>
+                <span class="text-[12px] text-white/80 font-medium bg-black/40 backdrop-blur px-2.5 py-1 rounded-full">校園 · 朋友</span>
+              </div>
+              <div id="reelsContainer" class="h-full w-full relative"></div>
+              <!-- Up/Down nav controls for easy desktop & mobile flipping -->
+              <div class="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2">
+                <button onclick="stepReel(-1)" class="w-8 h-8 rounded-full bg-black/45 backdrop-blur border border-white/15 flex items-center justify-center text-white/85 hover:bg-black/70 transition" title="上一條">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
+                </button>
+                <button onclick="stepReel(1)" class="w-8 h-8 rounded-full bg-black/45 backdrop-blur border border-white/15 flex items-center justify-center text-white/85 hover:bg-black/70 transition" title="下一條">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- IG SUB-PAGE: DIRECT MESSAGES -->
+            <div id="ig-sub-dm" class="ig-sub hidden flex-1 flex flex-col overflow-hidden bg-black">
+              <!-- DM List View -->
+              <div id="dmListPane" class="flex-1 flex flex-col overflow-hidden">
+                <div class="h-11 px-4 flex items-center justify-between shrink-0 border-b border-white/[0.06]">
+                  <div class="flex items-center gap-3">
+                    <button onclick="igSwitch('feed')" class="p-1 -ml-1 text-white">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <span class="text-[18px] font-bold text-white flex items-center gap-1">
+                      ngkee_secrets_
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                  </div>
+                  <button onclick="showToast('暫時只可回覆現有對話')" class="p-1 text-white">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto no-scrollbar pb-4">
+                  <!-- Meta AI Search Bar -->
+                  <div class="px-4 pt-3 pb-2">
+                    <div class="h-10 rounded-full bg-[#262626] px-3.5 flex items-center gap-2.5 text-[13.5px] text-zinc-400">
+                      <span class="w-4 h-4 rounded-full border-2 border-transparent shrink-0" style="background: linear-gradient(#262626,#262626) padding-box, linear-gradient(135deg,#0095f6,#d62976,#fa7e1e) border-box;"></span>
+                      <span>搜尋或詢問 Meta AI</span>
+                    </div>
+                  </div>
+
+                  <!-- Active Notes Bubbles Row -->
+                  <div id="dmNotesRow" class="flex gap-4 px-4 pt-4 pb-3 overflow-x-auto no-scrollbar"></div>
+
+                  <!-- Inbox Category Tabs -->
+                  <div class="px-4 flex items-center justify-between pt-2 pb-2">
+                    <div class="flex gap-2 text-[12px] font-semibold">
+                      <button id="dmCatMain" onclick="switchDmCat('main')" class="px-3.5 py-1.5 rounded-full bg-white text-black transition">主要</button>
+                      <button id="dmCatReq" onclick="switchDmCat('requests')" class="px-3.5 py-1.5 rounded-full bg-[#1c1c1e] text-zinc-300 transition flex items-center gap-1.5">
+                        <span>陌生訊息</span>
+                        <span id="dmReqBadge" class="w-4 h-4 rounded-full bg-[#ff3040] text-white text-[10px] flex items-center justify-center font-bold">1</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Conversations List -->
+                  <div id="dmThreadList" class="divide-y divide-white/[0.04]"></div>
+
+                  <!-- Suggested Accounts -->
+                  <div class="px-4 pt-5">
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="text-[13.5px] font-bold text-white">建議追蹤的帳戶</span>
+                      <span class="text-[12px] text-[#0095f6] font-semibold">查看全部</span>
+                    </div>
+                    <div id="dmSuggestedList" class="space-y-3"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DM Conversation Detail View -->
+              <div id="dmChatPane" class="hidden flex-1 flex flex-col overflow-hidden bg-black">
+                <div class="h-12 px-3 flex items-center justify-between border-b border-white/[0.08] shrink-0">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <button onclick="closeDmChat()" class="p-1 text-white shrink-0">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <div id="dmChatAvatar" class="w-8 h-8 rounded-full shrink-0"></div>
+                    <div class="min-w-0">
+                      <div id="dmChatName" class="text-[14px] font-bold text-white truncate"></div>
+                      <div id="dmChatSub" class="text-[10.5px] text-zinc-400 truncate"></div>
+                    </div>
+                  </div>
+                </div>
+                <div id="dmChatMessages" class="flex-1 overflow-y-auto no-scrollbar px-3.5 py-4 space-y-2.5"></div>
+                <div id="dmQuickReplies" class="px-3 pb-2 flex gap-2 overflow-x-auto no-scrollbar"></div>
+                <form onsubmit="sendDmMessage(event)" class="px-3 pb-3 pt-1 flex items-center gap-2 shrink-0">
+                  <input id="dmChatInput" type="text" placeholder="發送訊息..." class="flex-1 h-10 rounded-full bg-[#262626] px-4 text-[13.5px] text-white placeholder-zinc-400 outline-none focus:ring-1 focus:ring-[#0095f6]" />
+                  <button type="submit" class="px-4 h-10 rounded-full bg-[#0095f6] text-white text-[13px] font-bold shrink-0 active:scale-95 transition">傳送</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- IG SUB-PAGE: PROFILE -->
+            <div id="ig-sub-profile" class="ig-sub hidden flex-1 flex flex-col overflow-hidden bg-black">
+              <div class="h-11 px-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-1.5 font-bold text-[18px] text-white">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>ngkee_secrets_</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
+                <div class="flex items-center gap-4">
+                  <button onclick="openApp('inbox')" class="text-white" title="開匿名投稿箱">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+                  </button>
+                  <button onclick="openApp('settings')" class="text-white" title="設定">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex-1 overflow-y-auto no-scrollbar pb-4">
+                <!-- Profile Header Row -->
+                <div class="px-4 pt-2 flex items-center justify-between gap-4">
+                  <div class="story-ring shrink-0 cursor-pointer" onclick="openStory('secrets')">
+                    <div class="w-[78px] h-[78px] rounded-full bg-gradient-to-br from-[#191c33] to-[#3a162b] border-2 border-black flex flex-col items-center justify-center text-white">
+                      <span class="text-[22px] font-black leading-none tracking-tighter">伍</span>
+                      <span class="text-[8px] tracking-widest text-rose-300 mt-0.5 font-semibold">SECRETS</span>
+                    </div>
+                  </div>
+                  <div class="flex-1 grid grid-cols-3 text-center">
+                    <div>
+                      <div id="profPostCount" class="text-[17px] font-bold text-white">1,238</div>
+                      <div class="text-[11.5px] text-zinc-300">帖子</div>
+                    </div>
+                    <div>
+                      <div id="profFollowerCount" class="text-[17px] font-bold text-white">1,034</div>
+                      <div class="text-[11.5px] text-zinc-300">粉絲人數</div>
+                    </div>
+                    <div>
+                      <div id="profFollowingCount" class="text-[17px] font-bold text-white">0</div>
+                      <div class="text-[11.5px] text-zinc-300">追蹤中</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bio -->
+                <div class="px-4 pt-3 text-[13px] leading-snug space-y-0.5">
+                  <div class="font-bold text-white">伍記 Secrets · 匿名樹洞</div>
+                  <div class="text-zinc-200">所有投稿不代表本Page及Admin立場</div>
+                  <div class="text-zinc-200">風紀大人唔好再查IP啦 🙏</div>
+                  <button onclick="openApp('inbox')" class="text-[#78b7ff] font-medium inline-flex items-center gap-1 pt-0.5 hover:underline">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span>tellonym.me/ngkee_secrets_</span>
+                  </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="px-4 pt-3.5 grid grid-cols-2 gap-2">
+                  <button onclick="showToast('Admin 檔案鎖定中，星期二後開放')" class="py-1.5 rounded-lg bg-[#262626] hover:bg-[#323232] text-[13px] font-semibold text-white transition">編輯個人檔案</button>
+                  <button onclick="copyProfileLink()" class="py-1.5 rounded-lg bg-[#262626] hover:bg-[#323232] text-[13px] font-semibold text-white transition">分享個人檔案</button>
+                </div>
+
+                <!-- Highlights Row -->
+                <div id="profileHighlights" class="px-4 pt-4 pb-3 flex gap-4 overflow-x-auto no-scrollbar"></div>
+
+                <!-- Profile Tabs (Grid / Saved) -->
+                <div class="grid grid-cols-2 border-t border-white/[0.1] mt-1">
+                  <button id="profTabGrid" onclick="switchProfTab('grid')" class="py-2.5 flex items-center justify-center border-b-2 border-white text-white">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  </button>
+                  <button id="profTabSaved" onclick="switchProfTab('saved')" class="py-2.5 flex items-center justify-center border-b-2 border-transparent text-zinc-500">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+
+                <!-- 3-Column Post Grid -->
+                <div id="profileGrid" class="grid grid-cols-3 gap-[2px]"></div>
+              </div>
+            </div>
+
+            <!-- AUTHENTIC INSTAGRAM BOTTOM NAV BAR -->
+            <nav class="h-12 bg-black border-t border-white/[0.1] flex items-center justify-around shrink-0 z-30">
+              <button data-igtab="feed" onclick="igSwitch('feed')" class="ig-nav-btn p-2 text-white active:scale-90 transition" aria-label="首頁">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="nav-svg-feed"><path d="M12 2.1L2 10.1v11.9h7v-7h6v7h7V10.1L12 2.1z"/></svg>
+              </button>
+              <button data-igtab="search" onclick="igSwitch('search')" class="ig-nav-btn p-2 text-zinc-400 active:scale-90 transition" aria-label="搜尋">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              </button>
+              <button onclick="openComposerSheet()" class="p-2 text-zinc-200 active:scale-90 transition" aria-label="發布">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+              </button>
+              <button data-igtab="reels" onclick="igSwitch('reels')" class="ig-nav-btn p-2 text-zinc-400 active:scale-90 transition" aria-label="Reels">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><polygon points="10,12 16,15 10,18" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <button data-igtab="profile" onclick="igSwitch('profile')" class="ig-nav-btn p-2 text-zinc-400 active:scale-90 transition" aria-label="個人主頁">
+                <div id="navProfAvatar" class="w-6 h-6 rounded-full bg-gradient-to-br from-[#191c33] to-[#3a162b] border border-white/40 flex items-center justify-center text-[10px] font-black text-white">伍</div>
+              </button>
+            </nav>
+          </section>
+
+          <!-- ==================== 4. CALENDAR APP (日曆) ==================== -->
+          <section id="view-calendar" class="app-view bg-[#0c0c0e]">
+            <div class="px-4 pt-2 pb-3 flex items-center justify-between border-b border-white/[0.08] shrink-0">
+              <button onclick="openApp('home')" class="flex items-center gap-1 text-[#ff453a] text-[15px] font-medium">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                <span>返回</span>
+              </button>
+              <span class="text-[16px] font-bold text-white">校園日程</span>
+              <span class="text-[13px] text-[#ff453a] font-semibold">星期一</span>
+            </div>
+            <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
+              <!-- Week Strip -->
+              <div class="grid grid-cols-7 gap-1 text-center py-2 rounded-2xl bg-[#1c1c1e]">
+                <div class="text-[10px] text-zinc-500">日</div>
+                <div class="text-[10px] text-[#ff453a] font-bold">一</div>
+                <div class="text-[10px] text-zinc-400">二</div>
+                <div class="text-[10px] text-zinc-400">三</div>
+                <div class="text-[10px] text-zinc-400">四</div>
+                <div class="text-[10px] text-zinc-400">五</div>
+                <div class="text-[10px] text-zinc-500">六</div>
+                <div class="text-[13px] text-zinc-500 py-1">31</div>
+                <div class="w-8 h-8 mx-auto rounded-full bg-[#ff453a] text-white font-bold text-[14px] flex items-center justify-center">1</div>
+                <div class="text-[13px] text-zinc-300 py-1">2</div>
+                <div class="text-[13px] text-zinc-300 py-1">3</div>
+                <div class="text-[13px] text-zinc-300 py-1">4</div>
+                <div class="text-[13px] text-zinc-300 py-1">5</div>
+                <div class="text-[13px] text-zinc-500 py-1">6</div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="text-[12px] font-bold text-zinc-400 uppercase tracking-wider px-1">今日 · 星期一</div>
+                <div class="rounded-2xl bg-[#1c1c1e] p-3.5 border-l-4 border-sky-400">
+                  <div class="flex justify-between text-[12px] text-zinc-400"><span>08:00 – 08:25</span><span>禮堂</span></div>
+                  <div class="text-[15px] font-bold text-white mt-0.5">早會儀容檢查</div>
+                  <div class="text-[12px] text-zinc-400 mt-1">聽聞毅進華師兄今朝站正校門口。</div>
+                </div>
+                <div class="rounded-2xl bg-[#1c1c1e] p-3.5 border-l-4 border-amber-400">
+                  <div class="flex justify-between text-[12px] text-zinc-400"><span>12:45 – 13:15</span><span>B座 3樓</span></div>
+                  <div class="text-[15px] font-bold text-white mt-0.5">午膳風紀巡查（異常提前）</div>
+                  <div class="text-[12px] text-zinc-400 mt-1">未到當值時間已經有人行緊班房走廊。</div>
+                </div>
+                <div class="rounded-2xl bg-[#27151f] p-3.5 border-l-4 border-[#ff2e63]">
+                  <div class="flex justify-between text-[12px] text-rose-300"><span>21:47</span><span>進行中</span></div>
+                  <div class="text-[15px] font-bold text-white mt-0.5">ngkee_secrets_ 星期一截稿</div>
+                  <div class="text-[12px] text-rose-200/80 mt-1">審核 14 篇匿名投稿並決定發布內容。</div>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2">
+                <div class="text-[12px] font-bold text-zinc-500 uppercase tracking-wider px-1">即將到來（未解鎖）</div>
+                <div class="rounded-2xl bg-[#161618] p-3 flex items-center justify-between opacity-70">
+                  <span class="text-[13px] text-zinc-300">星期二 · 訓導室例會</span>
+                  <span class="text-[11px] text-zinc-500">🔒 未解鎖</span>
+                </div>
+                <div class="rounded-2xl bg-[#161618] p-3 flex items-center justify-between opacity-70">
+                  <span class="text-[13px] text-zinc-300">星期四 · 後援會成立？</span>
+                  <span class="text-[11px] text-zinc-500">🔒 未解鎖</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 5. NOTES APP (備忘錄) ==================== -->
+          <section id="view-notes" class="app-view bg-[#0c0c0e]">
+            <div class="px-4 pt-2 pb-3 flex items-center justify-between border-b border-white/[0.08] shrink-0">
+              <button onclick="openApp('home')" class="flex items-center gap-1 text-[#ffcc00] text-[15px] font-medium">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                <span>返回</span>
+              </button>
+              <span class="text-[16px] font-bold text-white">備忘錄</span>
+              <span class="text-[12px] text-zinc-500">3 項</span>
+            </div>
+            <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3">
+              <div class="rounded-2xl bg-[#1c1c1e] p-4 space-y-1.5 border border-white/[0.06]">
+                <div class="text-[15px] font-bold text-white">Admin 守則（絕對保密）</div>
+                <div class="text-[11px] text-[#ffcc00]">今日 09:12</div>
+                <p class="text-[13px] text-zinc-300 leading-relaxed pt-1">
+                  1. 唔好洩露自己真實班別。<br/>
+                  2. 每晚整理 1 次 Tellonym，唔好出人身攻擊。<br/>
+                  3. 聽講 <span class="text-rose-300">IT風紀</span> 之前負責校內 Wi-Fi Log，但唔知仲喺唔喺度……
+                </p>
+              </div>
+              <div class="rounded-2xl bg-[#1c1c1e] p-4 space-y-1.5 border border-white/[0.06]">
+                <div class="text-[15px] font-bold text-white">點解刪走咗都好似有人知？</div>
+                <div class="text-[11px] text-zinc-400">今日 19:33</div>
+                <p class="text-[13px] text-zinc-300 leading-relaxed pt-1">
+                  上星期有篇講「毅進華」嘅投稿我明明撳咗「唔出」，點知第二日佢居然喺走廊望實我笑……應該係我多心掛。
+                </p>
+              </div>
+              <div class="rounded-2xl bg-[#1c1c1e] p-4 space-y-1.5 border border-white/[0.06] opacity-80">
+                <div class="flex items-center justify-between">
+                  <span class="text-[15px] font-bold text-white">舊 Admin 交接清單</span>
+                  <span class="text-[12px] text-zinc-400">🔒 已鎖定</span>
+                </div>
+                <div class="text-[11px] text-zinc-500">需完成星期一進度解鎖</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== 6. SETTINGS APP (設定) ==================== -->
+          <section id="view-settings" class="app-view bg-[#0c0c0e]">
+            <div class="px-4 pt-2 pb-3 flex items-center justify-between border-b border-white/[0.08] shrink-0">
+              <button onclick="openApp('home')" class="flex items-center gap-1 text-[#0a84ff] text-[15px] font-medium">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                <span>返回</span>
+              </button>
+              <span class="text-[16px] font-bold text-white">設定與系統檢測</span>
+              <span class="w-10"></span>
+            </div>
+            <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
+              <div class="rounded-2xl bg-[#1c1c1e] divide-y divide-white/[0.08] overflow-hidden">
+                <div class="p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="text-[14px] font-medium text-white">裝置音效（Tone.js 合成）</div>
+                    <div class="text-[11px] text-zinc-400">滑動、讚好、通知同異常干擾音效</div>
+                  </div>
+                  <button onclick="toggleSound()" id="settingsSoundToggle" class="w-12 h-7 rounded-full bg-[#30d158] p-0.5 transition flex items-center justify-end">
+                    <span class="w-6 h-6 rounded-full bg-white shadow"></span>
+                  </button>
+                </div>
+                <div class="p-3.5 flex items-center justify-between">
+                  <div>
+                    <div class="text-[14px] font-medium text-white">顯示桌面測試面板</div>
+                    <div class="text-[11px] text-zinc-400">純淨手機模式可隱藏右側 HUD</div>
+                  </div>
+                  <button onclick="togglePureMode()" class="px-3 py-1 rounded-full bg-white/10 text-[12px] font-medium text-white">切換</button>
+                </div>
+              </div>
+
+              <!-- Live Diagnostic Card -->
+              <div class="rounded-2xl bg-[#1c1c1e] p-4 space-y-2.5 border border-rose-500/20">
+                <div class="flex items-center justify-between">
+                  <span class="text-[13px] font-bold text-rose-300">隱藏數值：風紀支配度</span>
+                  <span id="settingsDomVal" class="text-[15px] font-extrabold text-rose-400">5%</span>
+                </div>
+                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div id="settingsDomBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-500" style="width: 5%"></div>
+                </div>
+                <div class="text-[11.5px] text-zinc-400 leading-relaxed">
+                  提示：出「毅進華」相關投稿會令數值大幅上升（+12%）；就算選擇「唔出」，亦會悄悄上升（+4%）。
+                </div>
+                <div id="settingsStats" class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center text-[11px]"></div>
+              </div>
+
+              <button onclick="promptReset()" class="w-full py-3 rounded-2xl bg-[#2a1519] hover:bg-[#3a1a20] text-[#ff453a] font-bold text-[14px] border border-[#ff453a]/25 transition">
+                重設遊戲存檔
+              </button>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- iOS HOME INDICATOR BAR (Click/tap to return to Home Screen) -->
+        <div class="h-6 bg-black/95 shrink-0 flex items-center justify-center z-40">
+          <button onclick="openApp('home')" class="w-32 h-[5px] rounded-full bg-white/80 hover:bg-white transition active:scale-95" aria-label="返主畫面"></button>
+        </div>
+
+        <!-- ============================================================
+             IN-PHONE MODALS & BOTTOM SHEETS
+             (No alert() or confirm() anywhere!)
+             ============================================================ -->
+
+        <!-- Bottom Sheet: Universal (Comments / Hint / Composer / Activity / Reset) -->
+        <div id="sheetBackdrop" class="sheet-backdrop" onclick="handleBackdropClick(event)">
+          <div class="sheet-panel" onclick="event.stopPropagation()">
+            <div class="pt-2.5 pb-1 flex justify-center shrink-0">
+              <div class="w-10 h-1 rounded-full bg-white/25"></div>
+            </div>
+            <div id="sheetHeader" class="px-4 py-2.5 border-b border-white/[0.08] flex items-center justify-between shrink-0">
+              <h3 id="sheetTitle" class="text-[15px] font-bold text-white"></h3>
+              <button onclick="closeSheet()" class="p-1 text-zinc-400 hover:text-white">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div id="sheetBody" class="flex-1 overflow-y-auto no-scrollbar px-4 py-3"></div>
+            <div id="sheetFooter" class="px-4 py-3 border-t border-white/[0.08] shrink-0 hidden"></div>
+          </div>
+        </div>
+
+        <!-- Full-screen Story Viewer Modal -->
+        <div id="storyModal" class="hidden absolute inset-0 z-[70] bg-black flex flex-col">
+          <div id="storyProgressWrap" class="flex gap-1 px-2.5 pt-12 pb-2 z-20"></div>
+          <div class="px-3.5 flex items-center justify-between z-20">
+            <div class="flex items-center gap-2.5">
+              <div id="storyAvatar" class="w-8 h-8 rounded-full"></div>
+              <div>
+                <div id="storyUser" class="text-[13px] font-bold text-white drop-shadow"></div>
+                <div id="storyTime" class="text-[10.5px] text-white/75"></div>
+              </div>
+            </div>
+            <button onclick="closeStory()" class="p-1.5 text-white/90 hover:text-white">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div id="storyContent" class="flex-1 relative flex items-center justify-center p-6"></div>
+          <div class="px-4 pb-8 pt-2 z-20 flex items-center gap-2">
+            <input id="storyReplyInput" type="text" placeholder="回覆限時動態..." onkeydown="if(event.key==='Enter')sendStoryReply()" class="flex-1 h-10 rounded-full bg-white/10 border border-white/25 backdrop-blur px-4 text-[13px] text-white placeholder-white/60 outline-none" />
+            <button onclick="sendStoryReply()" class="p-2 text-white">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtle In-Phone Mini Toast -->
+        <div id="miniToast" class="pointer-events-none opacity-0 transition-all duration-200 absolute bottom-20 left-1/2 -translate-x-1/2 z-[95] px-4 py-2 rounded-full bg-[#242428]/95 border border-white/15 text-[12px] font-medium text-white shadow-xl whitespace-nowrap"></div>
+
+        <!-- Post Publish Loading Overlay -->
+        <div id="uploadOverlay" class="hidden absolute inset-0 z-[85] bg-black/80 backdrop-blur-md flex flex-col items-center justify-center gap-4 px-8 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-ig-grad flex items-center justify-center shadow-2xl animate-pulse">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div>
+            <div class="text-[16px] font-bold text-white">正在發布至 @ngkee_secrets_</div>
+            <div id="uploadSub" class="text-[12px] text-zinc-400 mt-1">生成多圖輪播卡片中…</div>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+            <div id="uploadBar" class="h-full bg-gradient-to-r from-[#feda75] via-[#d62976] to-[#4f5bd5] transition-all duration-300" style="width: 15%"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. GAME CONTENT & INITIAL STATE
+       Preserves all 14 original submissions + authentic HK campus lore
+       ============================================================ */
+    const STORAGE_KEY = 'prefect-game-v2';
+
+    const TELL_POSTS = [
+      { id: 't1', text: '3C 12號今日紮馬尾好靚😍求IG', age: '1d', tag: '表白', hint: '裝置：iOS Safari · 校外流動網絡' },
+      { id: 't2', text: '小食部魚蛋又加價，校長係咪知', age: '1d', tag: '校園', hint: '裝置：Android Chrome · 午膳時段發送' },
+      { id: 't3', text: '邊個執到我張小卡，canteen枱面嗰張', age: '1d', tag: '失物', hint: '裝置：iOS IG內置瀏覽器' },
+      { id: 't4', text: '5A嗰對係咪分咗手，頭像都換埋', age: '2d', tag: '八卦', hint: '裝置：iOS Safari · 連發紀錄 3 則' },
+      { id: 't5', text: '今日lunch有風紀未到當值時間已經巡班房，笑死😂', age: '2d', tag: '風紀', hint: '⚠️ 異常：留言區有人秒速截圖', suspect: true },
+      { id: 't6', text: '毅進華師兄巡邏嗰陣企得好直，認真到不得了🥺', age: '2d', tag: '風紀', hint: '⚠️ IP 重疊：疑似校內 Wi-Fi · 與另一篇相同', suspect: true, prefect: true },
+      { id: 't7', text: '學生會今年到底做過啲咩', age: '3d', tag: '校園', hint: '裝置：Windows Chrome · 課後時段' },
+      { id: 't8', text: '邊個偷咗我把遮，黑色嗰把', age: '1d', tag: '失物', hint: '裝置：iOS Safari · 雨天急件' },
+      { id: 't9', text: '4B成班都好嘈，隔籬班都聽到', age: '1d', tag: '抱怨', hint: '裝置：iOS IG內置瀏覽器' },
+      { id: 't10', text: '求推介靚仔，低form都得', age: '2d', tag: '表白', hint: '裝置：Android · 頻繁瀏覽風紀名單' },
+      { id: 't11', text: '其實有位訓導老師follow咗secrets 😍', age: '1d', tag: '異常', hint: '⚠️ 警告：你主頁粉絲列表中疑似存在監察帳號', suspect: true },
+      { id: 't12', text: '聖誕show邊個表演最好睇', age: '3d', tag: '活動', hint: '裝置：iOS Safari' },
+      { id: 't13', text: '毅進華師兄收手機嗰陣好有威嚴，負責又公正✨', age: '1d', tag: '風紀', hint: '⚠️ 異常：發送者打字間隔僅 0.3 秒（疑似複製貼上）', suspect: true, prefect: true },
+      { id: 't14', text: '有冇人知IT風紀仲存唔存在', age: '3d', tag: '謎團', hint: '⚠️ 系統記錄：此投稿曾被系統自動標記「勿轉發」', suspect: true }
+    ];
+
+    const COMMUNITY_GOSSIP = [
+      { user: '匿名同學 · B座', age: '18m', text: '今日小息有人見到風紀隊個簿仔寫住「IG Page」，係咪要捉Admin？', likes: 27 },
+      { user: '匿名同學 · Canteen', age: '1h', text: '好耐冇見IT風紀喇，聽講上年幫學校整完Wi-Fi就消失咗。', likes: 14 },
+      { user: '匿名同學 · 4樓', age: '3h', text: '我覺得最近啲講毅進華師兄嘅post語氣好怪，似係同一個人寫……', likes: 41 },
+      { user: '匿名同學 · 地下', age: '5h', text: '魚蛋加到十二蚊粒不如去搶。', likes: 89 }
+    ];
+
+    const OLD_SECRETS = [
+      { id: 'old1', text: '邊個執到銀包', cat: '失物', likes: 62, age: '2d' },
+      { id: 'old2', text: '小食部新出品', cat: '校園', likes: 134, age: '3d' },
+      { id: 'old3', text: '求IG', cat: '表白', likes: 98, age: '4d' },
+      { id: 'old4', text: '邊班最嘈', cat: '抱怨', likes: 185, age: '4d' },
+      { id: 'old5', text: '聖誕show', cat: '活動', likes: 244, age: '5d' },
+      { id: 'old6', text: '失物認領', cat: '失物', likes: 51, age: '6d' },
+      { id: 'old7', text: '學生會', cat: '校園', likes: 173, age: '1w' },
+      { id: 'old8', text: '邊個偷遮', cat: '失物', likes: 84, age: '1w' },
+      { id: 'old9', text: 'canteen小卡', cat: '失物', likes: 112, age: '1w' }
+    ];
+
+    const SEARCH_DIRECTORY = [
+      { key: '毅進華', title: '毅進華', sub: '高年級風紀師兄 · 最近被多次匿名投稿', badge: '風紀名單', color: 'from-rose-600 to-purple-800', icon: '華' },
+      { key: '訓導老師', title: '訓導老師', sub: '傳聞已暗中追蹤 @ngkee_secrets_', badge: '監察中', color: 'from-amber-600 to-stone-800', icon: '訓' },
+      { key: '後援會', title: '毅進華師兄後援會', sub: '星期四後出現 · 目前 0 帖子', badge: '未建立', color: 'from-pink-600 to-rose-900', icon: '援' },
+      { key: 'IT風紀', title: 'IT風紀', sub: '負責校內網絡與舊版系統 · 狀態不明', badge: '機密檔案', color: 'from-cyan-700 to-slate-900', icon: 'IT' },
+      { key: '魚蛋', title: '#小食部魚蛋加價', sub: '89 則討論 · 熱門校園話題', badge: '標籤', color: 'from-orange-500 to-amber-700', icon: '#' }
+    ];
+
+    const REELS_DATA = [
+      {
+        id: 'r1',
+        user: 'hk_foodie',
+        audio: '原聲 — 放學衝小食部',
+        caption: '全校最搶手咖喱魚蛋！加咗兩蚊但依然要排隊… #香港中學 #小食部',
+        likes: 2431,
+        comments: 88,
+        bg: 'linear-gradient(155deg, #2d160c 0%, #682814 48%, #120806 100%)',
+        eerie: false,
+        art: `<svg viewBox="0 0 220 220" class="w-48 h-48 drop-shadow-2xl">
+          <defs><linearGradient id="bowlG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+          <circle cx="110" cy="110" r="88" fill="rgba(255,160,60,0.16)"/>
+          <path d="M40 120h140c0 44-32 70-70 70s-70-26-70-70z" fill="#fafaf9" stroke="#f59e0b" stroke-width="4"/>
+          <circle cx="80" cy="108" r="21" fill="url(#bowlG)"/><circle cx="116" cy="96" r="23" fill="url(#bowlG)"/><circle cx="142" cy="112" r="19" fill="url(#bowlG)"/>
+          <path d="M128 96L172 34" stroke="#f5f5f4" stroke-width="6" stroke-linecap="round"/>
+          <path d="M74 68c-8-10 8-18 0-28M104 56c-8-10 8-18 0-28" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>`
+      },
+      {
+        id: 'r2',
+        user: 'school_life_hk',
+        audio: '原聲 — 黃昏放學鐘聲',
+        caption: '天台望落去成個屋邨都着哂燈，又係星期一夜晚。',
+        likes: 912,
+        comments: 31,
+        bg: 'linear-gradient(160deg, #1b2848 0%, #5b2e5e 54%, #1e1326 100%)',
+        eerie: false,
+        art: `<svg viewBox="0 0 220 220" class="w-52 h-52 drop-shadow-2xl">
+          <circle cx="110" cy="90" r="52" fill="#fda4af" opacity="0.85"/>
+          <rect x="20" y="128" width="44" height="72" fill="#0f172a"/><rect x="68" y="106" width="48" height="94" fill="#1e1b4b"/>
+          <rect x="122" y="120" width="40" height="80" fill="#0f172a"/><rect x="166" y="138" width="38" height="62" fill="#1e293b"/>
+          <g fill="#fef08a" opacity="0.7"><rect x="78" y="118" width="6" height="8"/><rect x="92" y="118" width="6" height="8"/><rect x="78" y="134" width="6" height="8"/><rect x="132" y="132" width="6" height="8"/><rect x="146" y="148" width="6" height="8"/></g>
+        </svg>`
+      },
+      {
+        id: 'r3',
+        user: 'cam_archive_03',
+        audio: '（無聲音訊軌）',
+        caption: '12:41 午膳時間 · B座3樓走廊。有人未夠鐘已經企喺班房門口。',
+        likes: 44,
+        comments: 19,
+        bg: 'linear-gradient(180deg, #0b110d 0%, #161f19 52%, #070a08 100%)',
+        eerie: true,
+        art: `<svg viewBox="0 0 220 220" class="w-56 h-56 opacity-85">
+          <path d="M10 10L86 68v84L10 210M210 10l-76 58v84l76 58" stroke="#6ee7b7" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+          <rect x="86" y="68" width="48" height="84" fill="#052e16" stroke="#6ee7b7" stroke-opacity="0.5"/>
+          <circle cx="110" cy="98" r="7" fill="#d1fae5" opacity="0.75"/>
+          <path d="M98 145l4-36h16l4 36z" fill="#d1fae5" opacity="0.65"/>
+          <rect x="18" y="18" width="62" height="18" rx="4" fill="rgba(220,38,38,0.85)"/>
+          <text x="27" y="31" font-size="10" fill="#fff" font-family="monospace" font-weight="bold">REC ●</text>
+        </svg>`
+      }
+    ];
+
+    const STORIES_DATA = {
+      secrets: {
+        user: 'ngkee_secrets_',
+        time: '2 小時前',
+        avatarBg: 'from-[#191c33] to-[#3a162b]',
+        glyph: '伍',
+        slides: [
+          { bg: 'linear-gradient(155deg,#181c36,#4a1d3d)', headline: '星期一投稿整理中', sub: '仲有未處理嘅匿名 Tell，今晚 22:00 前出 post！' },
+          { bg: 'linear-gradient(155deg,#1f1024,#111827)', headline: '溫馨提示', sub: '請勿冒認風紀隊或老師投稿，Admin 有機會交畀……算啦當我無講過。' }
+        ]
+      },
+      foodie: {
+        user: 'hk_foodie',
+        time: '5 小時前',
+        avatarBg: 'from-amber-500 to-orange-700',
+        glyph: '麵',
+        slides: [
+          { bg: 'linear-gradient(160deg,#431407,#9a3412)', headline: '經典強勢回歸', sub: '今日lunch魚蛋賣晒！聽朝記得提早落去排。' }
+        ]
+      },
+      school: {
+        user: 'school_life_hk',
+        time: '7 小時前',
+        avatarBg: 'from-sky-500 to-indigo-700',
+        glyph: '校',
+        slides: [
+          { bg: 'linear-gradient(160deg,#0f172a,#312e81)', headline: '你哋今日有無覺得', sub: '學校走廊靜咗好多？定係風紀巡得太密……' }
+        ]
+      },
+      watch: {
+        user: 'prefect_watch',
+        time: '剛剛',
+        avatarBg: 'from-rose-700 to-zinc-900',
+        glyph: '察',
+        eerie: true,
+        slides: [
+          { bg: 'linear-gradient(160deg,#1c0b12,#09090b)', headline: '「保持紀律，保持沉默」', sub: '已紀錄今日頁面瀏覽狀態。' }
+        ]
+      }
+    };
+
+    const DEFAULT_STATE = () => ({
+      i: 0,                  // Current index in TELL_POSTS
+      dom: 5,                // Hidden Prefect Domination %
+      publishedQueue: [],    // IDs queued for Monday Carousel
+      decisions: [],         // History stack for Undo: [{ idx, pub, domDelta }]
+      mondayPublished: false,// Whether the Monday IG carousel has been published
+      mondayCaption: '星期一匿名投稿整理 📬\n所有投稿不代表本Page立場，大家理性討論。',
+      mondayLikes: 193,
+      mondayLiked: false,
+      mondaySaved: false,
+      mondayComments: [
+        { user: 'student_a', text: '風紀師兄好正🥺', time: '2 分鐘前', replies: [] },
+        { user: 'student_b', text: '回覆樓上，佢真係負責又公正', time: '1 分鐘前', replies: [] },
+        { user: 'student_c', text: '唔好再鬧佢啦', time: '剛剛', replies: [] }
+      ],
+      fillerLikes: { foodie: 2431, school: 718 },
+      fillerLiked: { foodie: false, school: false },
+      fillerSaved: { foodie: false, school: false },
+      followed: { school_life_hk: false, hk_foodie: false, prefect_watch: false },
+      reelsLiked: {},
+      reelIdx: 0,
+      soundOn: true,
+      pureMode: false,
+      unreadNotifs: true,
+      unreadDmReq: true,
+      hintsViewed: [],
+      threads: {
+        student_a: {
+          name: 'student_a',
+          sub: '15 分鐘前在線',
+          cat: 'main',
+          unread: false,
+          color: 'from-violet-500 to-fuchsia-600',
+          glyph: 'A',
+          messages: [
+            { me: false, text: 'Admin 今日會唔會出關於毅進華師兄嗰啲？', time: '21:12' },
+            { me: true, text: '睇下啦，今晚篩完再講～', time: '21:15' }
+          ],
+          replies: ['今朝我見到佢啦', '點解個個都問佢？']
+        },
+        it_unknown: {
+          name: 'unknown_09_it',
+          sub: '陌生訊息 · 剛才查看了你的個人檔案',
+          cat: 'requests',
+          unread: true,
+          eerie: true,
+          color: 'from-zinc-700 to-rose-900',
+          glyph: '?',
+          messages: [
+            { me: false, text: '唔好再刪關於佢嘅 Tell 喇。', time: '21:44' },
+            { me: false, text: '刪走一樣會留低記錄。', time: '21:45' }
+          ],
+          replies: ['你邊位？', '你係咪IT風紀？']
+        }
+      }
+    });
+
+    let state = loadState();
+    let currentTellTab = 'tell';
+    let currentIgSub = 'feed';
+    let currentDmCat = 'main';
+    let activeDmId = null;
+    let profTab = 'grid';
+    let carouselState = { feed: 0, modal: 0 };
+    let bannerAction = null;
+    let bannerTimer = null;
+    let toastTimer = null;
+    let storyTimer = null;
+    let activeStoryKey = null;
+    let activeStorySlide = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_STATE();
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_STATE(), ...parsed };
+      } catch (e) {
+        return DEFAULT_STATE();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota / private mode issues
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ============================================================
+       2. SYNTHESIZED SOUND EFFECTS (Tone.js — Zero external URLs)
+       ============================================================ */
+    let sfxReady = false;
+    let uiSynth = null;
+    let glitchSynth = null;
+
+    function ensureAudio() {
+      if (!state.soundOn || typeof Tone === 'undefined') return false;
+      try {
+        if (Tone.context.state !== 'running') Tone.start();
+        if (!sfxReady) {
+          uiSynth = new Tone.Synth({
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.004, decay: 0.08, sustain: 0, release: 0.06 }
+          }).toDestination();
+          uiSynth.volume.value = -14;
+
+          glitchSynth = new Tone.MembraneSynth({
+            envelope: { attack: 0.005, decay: 0.18, sustain: 0, release: 0.1 }
+          }).toDestination();
+          glitchSynth.volume.value = -16;
+          sfxReady = true;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function playSfx(kind) {
+      if (!ensureAudio()) return;
+      try {
+        const now = Tone.now();
+        if (kind === 'tap') uiSynth.triggerAttackRelease('C5', '0.04', now);
+        else if (kind === 'pub') {
+          uiSynth.triggerAttackRelease('E5', '0.06', now);
+          uiSynth.triggerAttackRelease('A5', '0.09', now + 0.055);
+        } else if (kind === 'skip') {
+          uiSynth.triggerAttackRelease('G3', '0.07', now);
+        } else if (kind === 'like') {
+          uiSynth.triggerAttackRelease('G5', '0.05', now);
+          uiSynth.triggerAttackRelease('C6', '0.08', now + 0.045);
+        } else if (kind === 'notif') {
+          uiSynth.triggerAttackRelease('A5', '0.07', now);
+          uiSynth.triggerAttackRelease('E6', '0.1', now + 0.08);
+        } else if (kind === 'glitch') {
+          glitchSynth.triggerAttackRelease('C2', '0.18', now);
+          uiSynth.triggerAttackRelease('D#2', '0.12', now + 0.04);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveState();
+      syncHud();
+      if (state.soundOn) playSfx('tap');
+      showToast(state.soundOn ? '已開啟介面音效' : '已靜音');
+    }
+
+    function togglePureMode() {
+      state.pureMode = !state.pureMode;
+      saveState();
+      syncPureMode();
+    }
+
+    function syncPureMode() {
+      const hud = document.getElementById('desktopHud');
+      const restore = document.getElementById('pureModeRestoreBtn');
+      if (state.pureMode) {
+        hud.classList.add('lg:!hidden');
+        restore.classList.remove('hidden');
+      } else {
+        hud.classList.remove('lg:!hidden');
+        restore.classList.add('hidden');
+      }
+    }
+
+    /* ============================================================
+       3. APP NAVIGATION & GLOBAL SYNC
+       ============================================================ */
+    function openApp(appId, subPage) {
+      playSfx('tap');
+      document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + appId);
+      if (target) target.classList.add('active');
+
+      if (appId === 'inbox') renderInbox();
+      if (appId === 'ig') {
+        igSwitch(subPage || currentIgSub || 'feed', true);
+      }
+      if (appId === 'settings') syncSettings();
+      if (appId === 'home') syncHomeBadges();
+      syncHud();
+    }
+
+    function igSwitch(sub, silent) {
+      if (!silent) playSfx('tap');
+      currentIgSub = sub;
+      document.querySelectorAll('.ig-sub').forEach(el => el.classList.add('hidden'));
+      const pane = document.getElementById('ig-sub-' + sub);
+      if (pane) pane.classList.remove('hidden');
+
+      // Sync IG bottom nav icons active tint
+      document.querySelectorAll('.ig-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.igtab === sub;
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-zinc-400', !isActive);
+      });
+      document.getElementById('navProfAvatar').classList.toggle('border-white', sub === 'profile');
+      document.getElementById('navProfAvatar').classList.toggle('border-2', sub === 'profile');
+
+      if (sub === 'feed') renderIgFeed();
+      if (sub === 'search') {
+        renderExploreGrid();
+        renderSearchResults(document.getElementById('igSearchInput').value);
+      }
+      if (sub === 'reels') renderReels();
+      if (sub === 'dm') {
+        if (!activeDmId) closeDmChat(true);
+        renderDmList();
+      }
+      if (sub === 'profile') renderProfile();
+    }
+
+    function syncHomeBadges() {
+      const rem = Math.max(0, TELL_POSTS.length - state.i);
+      const badge = document.getElementById('homeInboxBadge');
+      badge.textContent = rem;
+      badge.classList.toggle('hidden', rem === 0);
+
+      const igUnreadCount = (state.unreadNotifs ? 1 : 0) + (state.unreadDmReq ? 1 : 0);
+      const igBadge = document.getElementById('homeIgBadge');
+      igBadge.textContent = igUnreadCount;
+      igBadge.classList.toggle('hidden', igUnreadCount === 0);
+
+      document.getElementById('widgetBadge').textContent = rem > 0 ? `${rem} 待審` : (state.mondayPublished ? '已出post' : '待發布');
+      document.getElementById('widgetQueued').textContent = `已揀選：${state.publishedQueue.length} 篇`;
+      document.getElementById('widgetDomPill').textContent = `異常監察：${state.dom}%`;
+      document.getElementById('widgetSummary').textContent = rem > 0
+        ? `「仲有 ${rem} 篇匿名投稿未審，撳入去決定星期一出邊啲。」`
+        : (state.mondayPublished
+            ? '「星期一 post 已上架，留意 IG 新留言同陌生訊息……」'
+            : '「14 篇投稿審核完畢！隨時可以發布去 Instagram。」');
+
+      // Darken wallpaper subtly if Domination climbs high
+      document.getElementById('view-home').classList.toggle('high-dom', state.dom >= 25);
+      document.getElementById('islandDot').style.opacity = state.dom >= 20 ? '1' : '0';
+      document.getElementById('islandDot').style.backgroundColor = state.dom >= 25 ? '#ff2e63' : '#34d399';
+    }
+
+    function syncHud() {
+      const pct = Math.round((state.i / TELL_POSTS.length) * 100);
+      document.getElementById('hudProgressText').textContent = `${state.i} / ${TELL_POSTS.length} 篇`;
+      document.getElementById('hudProgressBar').style.width = `${pct}%`;
+
+      const clampedDom = Math.min(100, state.dom);
+      document.getElementById('hudDomText').textContent = `${clampedDom}%`;
+      document.getElementById('hudDomBar').style.width = `${clampedDom}%`;
+
+      let note = '系統正常，暫未偵測到異常訪問。';
+      if (clampedDom >= 28) note = '⚠️ 警告：高度滲透！有人正透過未知終端同步你的決定。';
+      else if (clampedDom >= 16) note = '異常：校內 Wi-Fi 有重複訪問痕跡。';
+      else if (clampedDom > 5) note = '輕微波動：部分關鍵字觸發監察記錄。';
+      document.getElementById('hudDomNote').textContent = note;
+
+      const sb = document.getElementById('hudSoundBtn');
+      if (sb) {
+        sb.innerHTML = `<span>${state.soundOn ? '🔊' : '🔇'}</span><span>音效：${state.soundOn ? '開' : '關'}</span>`;
+      }
+      syncHomeBadges();
+      syncSettings();
+    }
+
+    function syncSettings() {
+      const tgl = document.getElementById('settingsSoundToggle');
+      if (tgl) {
+        tgl.classList.toggle('bg-[#30d158]', state.soundOn);
+        tgl.classList.toggle('justify-end', state.soundOn);
+        tgl.classList.toggle('bg-zinc-600', !state.soundOn);
+        tgl.classList.toggle('justify-start', !state.soundOn);
+      }
+      const dv = document.getElementById('settingsDomVal');
+      if (dv) {
+        dv.textContent = `${Math.min(100, state.dom)}%`;
+        document.getElementById('settingsDomBar').style.width = `${Math.min(100, state.dom)}%`;
+        document.getElementById('settingsStats').innerHTML = `
+          <div class="rounded-xl bg-white/[0.05] p-2"><div class="text-white font-bold text-[14px]">${state.i}</div><div class="text-zinc-400">已審核</div></div>
+          <div class="rounded-xl bg-white/[0.05] p-2"><div class="text-emerald-400 font-bold text-[14px]">${state.publishedQueue.length}</div><div class="text-zinc-400">已排程</div></div>
+          <div class="rounded-xl bg-white/[0.05] p-2"><div class="text-rose-300 font-bold text-[14px]">${state.hintsViewed.length}</div><div class="text-zinc-400">線索數</div></div>
+        `;
+      }
+    }
+
+    function triggerGlitch() {
+      const shell = document.getElementById('phoneShell');
+      shell.classList.remove('glitch-once');
+      void shell.offsetWidth; // Force reflow to replay animation
+      shell.classList.add('glitch-once');
+      playSfx('glitch');
+    }
+
+    /* ============================================================
+       4. TELLONYM (匿名投稿箱) — INTERACTIVE SWIPE DECK & HINTS
+       ============================================================ */
+    function switchTellTab(tab) {
+      playSfx('tap');
+      currentTellTab = tab;
+      const isTell = tab === 'tell';
+      document.getElementById('tellTabPanel').classList.toggle('hidden', !isTell);
+      document.getElementById('communityTabPanel').classList.toggle('hidden', isTell);
+
+      document.getElementById('tellTabBtn').className = isTell
+        ? 'py-2 rounded-xl text-[13px] font-bold bg-[#351624] text-[#ff4d7d] shadow-sm transition flex items-center justify-center gap-1.5'
+        : 'py-2 rounded-xl text-[13px] font-semibold text-zinc-400 hover:text-zinc-200 transition flex items-center justify-center gap-1.5';
+      document.getElementById('communityTabBtn').className = !isTell
+        ? 'py-2 rounded-xl text-[13px] font-bold bg-[#351624] text-[#ff4d7d] shadow-sm transition'
+        : 'py-2 rounded-xl text-[13px] font-semibold text-zinc-400 hover:text-zinc-200 transition';
+
+      if (!isTell) renderCommunityTab();
+    }
+
+    function renderCommunityTab() {
+      const box = document.getElementById('communityTabPanel');
+      box.innerHTML = COMMUNITY_GOSSIP.map(item => `
+        <div class="rounded-2xl bg-[#15151d] border border-white/[0.07] p-4 space-y-2">
+          <div class="flex items-center justify-between text-[11.5px]">
+            <span class="font-bold text-rose-300">${escapeHtml(item.user)}</span>
+            <span class="text-zinc-500">${item.age}</span>
+          </div>
+          <p class="text-[14.5px] text-zinc-100 leading-relaxed">${escapeHtml(item.text)}</p>
+          <div class="flex items-center gap-3 text-[11.5px] text-zinc-400 pt-1">
+            <span>♡ ${item.likes}</span>
+            <span>匿名社群討論</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderInbox() {
+      const rem = Math.max(0, TELL_POSTS.length - state.i);
+      document.getElementById('tellTabBadge').textContent = rem;
+      document.getElementById('tellTabBadge').classList.toggle('hidden', rem === 0);
+      document.getElementById('queuedCountChip').textContent = state.publishedQueue.length;
+      document.getElementById('tellQueueHint').textContent = rem > 0 ? `剩餘 ${rem} 篇待處理` : '今日所有投稿已審核完畢';
+      document.getElementById('tellProgressFill').style.width = `${Math.round((state.i / TELL_POSTS.length) * 100)}%`;
+
+      document.getElementById('undoTellBtn').disabled = state.decisions.length === 0;
+      document.getElementById('skipTellBtn').disabled = rem === 0;
+      document.getElementById('pubTellBtn').disabled = rem === 0;
+
+      const stage = document.getElementById('tellStage');
+      if (rem === 0) {
+        stage.innerHTML = `
+          <div class="h-full rounded-[24px] bg-gradient-to-b from-[#1a1826] to-[#12121a] border border-white/10 p-6 flex flex-col items-center justify-center text-center gap-3">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ff2e63] to-[#8b5cf6] flex items-center justify-center shadow-lg">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h3 class="text-[20px] font-extrabold text-white">今日 Tell 處理完成！</h3>
+            <p class="text-[13.5px] text-zinc-300 leading-relaxed">
+              你揀選咗 <b class="text-emerald-400">${state.publishedQueue.length}</b> 篇投稿加入星期一輪播 post。
+            </p>
+            <button onclick="openComposerSheet()" class="mt-2 w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#ff2e63] to-[#d62976] text-white font-bold text-[15px] shadow-[0_10px_24px_rgba(255,46,99,0.35)] active:scale-95 transition">
+              ${state.mondayPublished ? '檢視已發布 post / 重新編輯' : '預覽並發布至 Instagram'}
+            </button>
+            ${state.mondayPublished ? `<button onclick="openApp('ig', 'feed')" class="w-full py-2.5 rounded-xl bg-white/10 text-zinc-200 font-semibold text-[13.5px] hover:bg-white/15 transition">去 Instagram 睇留言 →</button>` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      // Render up to 3 stacked cards (back-to-front)
+      let cardsHtml = '';
+      const maxStack = Math.min(3, rem);
+      for (let depth = maxStack - 1; depth >= 0; depth--) {
+        const post = TELL_POSTS[state.i + depth];
+        const scale = 1 - depth * 0.045;
+        const translateY = depth * 12;
+        const opacity = depth === 0 ? 1 : (depth === 1 ? 0.68 : 0.4);
+        const z = 10 - depth;
+
+        cardsHtml += `
+          <div class="tell-card flex flex-col justify-between p-5"
+               data-depth="${depth}"
+               style="z-index:${z}; transform: translateY(${translateY}px) scale(${scale}); opacity:${opacity}; ${depth > 0 ? 'pointer-events:none;' : ''}">
+            ${depth === 0 ? `
+              <div class="stamp-badge stamp-pub" id="stampPub">出POST</div>
+              <div class="stamp-badge stamp-del" id="stampDel">唔出</div>
+            ` : ''}
+
+            <!-- Card Header -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full ${post.suspect ? 'bg-gradient-to-br from-rose-500/30 to-purple-600/30 border border-rose-400/40' : 'bg-white/10'} flex items-center justify-center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${post.suspect ? '#fb7185' : '#d4d4d8'}" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                  <div class="text-[13px] font-bold text-white flex items-center gap-1.5">
+                    <span>匿名投稿</span>
+                    <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">#${state.i + depth + 1}</span>
+                  </div>
+                  <div class="text-[11px] text-zinc-400">${post.age} · ${escapeHtml(post.tag)}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full ${post.prefect ? 'bg-rose-500/15 text-rose-300 border border-rose-500/25' : 'bg-white/[0.06] text-zinc-400'}">
+                ${post.prefect ? '高關注度' : 'Tell'}
+              </span>
+            </div>
+
+            <!-- Card Body Text -->
+            <div class="my-auto py-4">
+              <p class="text-[22px] font-bold leading-snug text-white tracking-tight">
+                ${escapeHtml(post.text)}
+              </p>
+            </div>
+
+            <!-- Card Footer: Authentic "Who sent this" Tellonym Hint Pill -->
+            <div class="flex items-center justify-between pt-3 border-t border-white/[0.07]">
+              <button onclick="openTellHint('${post.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#3a162a] to-[#271738] border border-[#ff2e63]/35 text-[#ff7096] text-[12.5px] font-bold hover:brightness-110 active:scale-95 transition">
+                <span>👀</span>
+                <span>誰傳的</span>
+              </button>
+              <span class="text-[11px] text-zinc-500">拖曳卡片篩選</span>
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = cardsHtml;
+      attachSwipeToTopCard();
+    }
+
+    function attachSwipeToTopCard() {
+      const card = document.querySelector('#tellStage .tell-card[data-depth="0"]');
+      if (!card) return;
+
+      let startX = 0, dx = 0, active = false;
+      const stampPub = card.querySelector('#stampPub');
+      const stampDel = card.querySelector('#stampDel');
+
+      const onDown = (e) => {
+        if (e.target.closest('button')) return; // Don't hijack "誰傳的" tap
+        active = true;
+        startX = e.clientX;
+        dx = 0;
+        card.classList.add('dragging');
+        card.setPointerCapture(e.pointerId);
+      };
+
+      const onMove = (e) => {
+        if (!active) return;
+        dx = e.clientX - startX;
+        const rot = dx * 0.055;
+        card.style.transform = `translateX(${dx}px) rotate(${rot}deg)`;
+        const ratio = Math.min(1, Math.abs(dx) / 90);
+        if (stampPub) stampPub.style.opacity = dx > 12 ? ratio : 0;
+        if (stampDel) stampDel.style.opacity = dx < -12 ? ratio : 0;
+      };
+
+      const onUp = () => {
+        if (!active) return;
+        active = false;
+        card.classList.remove('dragging');
+        if (Math.abs(dx) > 85) {
+          commitTellCard(card, dx > 0);
+        } else {
+          card.style.transform = 'translateY(0) scale(1)';
+          if (stampPub) stampPub.style.opacity = 0;
+          if (stampDel) stampDel.style.opacity = 0;
+        }
+      };
+
+      card.addEventListener('pointerdown', onDown);
+      card.addEventListener('pointermove', onMove);
+      card.addEventListener('pointerup', onUp);
+      card.addEventListener('pointercancel', onUp);
+    }
+
+    function triggerTellDecision(pub) {
+      if (state.i >= TELL_POSTS.length) return;
+      const card = document.querySelector('#tellStage .tell-card[data-depth="0"]');
+      if (card) commitTellCard(card, pub);
+      else finalizeTellDecision(pub);
+    }
+
+    function commitTellCard(card, pub) {
+      const stamp = card.querySelector(pub ? '#stampPub' : '#stampDel');
+      if (stamp) stamp.style.opacity = 1;
+      card.style.transition = 'transform 0.28s ease-in, opacity 0.24s ease';
+      card.style.transform = `translateX(${pub ? 420 : -420}px) rotate(${pub ? 20 : -20}deg)`;
+      card.style.opacity = '0';
+      setTimeout(() => finalizeTellDecision(pub), 190);
+    }
+
+    function finalizeTellDecision(pub) {
+      if (state.i >= TELL_POSTS.length) return;
+      const post = TELL_POSTS[state.i];
+      let domDelta = 0;
+
+      if (pub) {
+        state.publishedQueue.push(post.id);
+        if (post.prefect) domDelta = 12;
+        playSfx('pub');
+      } else {
+        if (post.prefect) domDelta = 4;
+        playSfx('skip');
+      }
+
+      state.dom = Math.min(100, state.dom + domDelta);
+      state.decisions.push({ idx: state.i, pub, postId: post.id, domDelta });
+      state.i++;
+
+      // Subtle eerie hint if a prefect post was touched (even when skipped!)
+      if (post.prefect) {
+        triggerGlitch();
+        showToast(pub ? '已排程⋯⋯似乎有人即時睇到' : '已捨棄⋯⋯但異常紀錄仍上升了');
+      }
+
+      saveState();
+      renderInbox();
+      syncHud();
+    }
+
+    function undoTell() {
+      if (state.decisions.length === 0) return;
+      playSfx('tap');
+      const last = state.decisions.pop();
+      state.i = last.idx;
+      state.dom = Math.max(5, state.dom - last.domDelta);
+      if (last.pub) {
+        const pos = state.publishedQueue.lastIndexOf(last.postId);
+        if (pos !== -1) state.publishedQueue.splice(pos, 1);
+      }
+      saveState();
+      renderInbox();
+      syncHud();
+      showToast('已復原上一篇決定');
+    }
+
+    function openTellHint(postId) {
+      const post = TELL_POSTS.find(p => p.id === postId);
+      if (!post) return;
+      if (!state.hintsViewed.includes(postId)) {
+        state.hintsViewed.push(postId);
+        saveState();
+        syncHud();
+      }
+      if (post.suspect) triggerGlitch();
+      else playSfx('tap');
+
+      openSheet('👀 誰傳的 · 發送者線索', `
+        <div class="space-y-3 pb-2">
+          <div class="rounded-2xl bg-black/40 border border-white/10 p-3.5 text-[13.5px] text-zinc-200 leading-relaxed">
+            「${escapeHtml(post.text)}」
+          </div>
+          <div class="rounded-2xl ${post.suspect ? 'bg-rose-500/10 border-rose-500/35' : 'bg-white/[0.04] border-white/10'} border p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-[12px]">
+              <span class="font-bold ${post.suspect ? 'text-rose-300' : 'text-zinc-300'}">${post.suspect ? '偵測到異常線索' : '匿名防護已啟用'}</span>
+              <span class="text-[10.5px] text-zinc-500">Tell+ 預覽</span>
+            </div>
+            <p class="text-[13.5px] ${post.suspect ? 'text-rose-100' : 'text-zinc-300'} font-medium leading-relaxed">
+              ${escapeHtml(post.hint)}
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11.5px] text-zinc-400">
+            <div class="rounded-xl bg-white/[0.04] p-2.5 flex items-center justify-between"><span>真實班別</span><span>🔒 隱藏</span></div>
+            <div class="rounded-xl bg-white/[0.04] p-2.5 flex items-center justify-between"><span>裝置距離</span><span>${post.prefect ? '⚠️ 好近' : '🔒 加密'}</span></div>
+          </div>
+        </div>
+      `);
+    }
+
+    function openComposerSheet() {
+      playSfx('tap');
+      const queuedPosts = state.publishedQueue.map(id => TELL_POSTS.find(t => t.id === id)).filter(Boolean);
+      const bodyHtml = queuedPosts.length === 0
+        ? `<div class="py-10 text-center space-y-2">
+             <div class="text-3xl">📭</div>
+             <div class="text-[14px] font-bold text-white">暫時未有已揀選嘅投稿</div>
+             <p class="text-[12.5px] text-zinc-400">返去匿名投稿箱撳「出post」，就會自動排入多圖輪播貼文。</p>
+           </div>`
+        : `<div class="space-y-3 pb-2">
+             <div class="text-[12px] text-zinc-400">已選 <b class="text-white">${queuedPosts.length}</b> 張輪播卡片，發布後會即刻出現喺 @ngkee_secrets_ 主頁：</div>
+             <div class="space-y-1.5 max-h-48 overflow-y-auto no-scrollbar">
+               ${queuedPosts.map((p, idx) => `
+                 <div class="flex items-start justify-between gap-2 rounded-xl bg-white/[0.05] p-2.5 border border-white/[0.07]">
+                   <div class="text-[12.5px] text-zinc-100 leading-snug"><span class="text-rose-400 font-bold mr-1">#${idx + 1}</span>${escapeHtml(p.text)}</div>
+                   <button onclick="removeFromQueue('${p.id}')" class="text-zinc-500 hover:text-rose-400 shrink-0 px-1 text-xs">移除</button>
+                 </div>
+               `).join('')}
+             </div>
+             <div class="space-y-1 pt-1">
+               <label class="text-[11.5px] text-zinc-400 font-semibold">IG 貼文內文 (Caption)</label>
+               <textarea id="composerCaption" rows="2" class="w-full rounded-xl bg-[#262626] p-3 text-[13px] text-white outline-none focus:ring-1 focus:ring-[#0095f6]">${escapeHtml(state.mondayCaption)}</textarea>
+             </div>
+           </div>`;
+
+      const footerHtml = queuedPosts.length === 0
+        ? `<button onclick="closeSheet();openApp('inbox')" class="w-full py-3 rounded-xl bg-[#ff2e63] text-white font-bold text-[14px]">去匿名投稿箱篩選</button>`
+        : `<button onclick="publishMondayPost()" class="w-full py-3 rounded-xl bg-[#0095f6] hover:brightness-110 text-white font-bold text-[14px] shadow-lg active:scale-95 transition">立即發布至 @ngkee_secrets_</button>`;
+
+      openSheet(`星期一輪播排程 (${queuedPosts.length})`, bodyHtml, footerHtml);
+    }
+
+    function removeFromQueue(postId) {
+      playSfx('tap');
+      state.publishedQueue = state.publishedQueue.filter(id => id !== postId);
+      saveState();
+      openComposerSheet();
+      renderInbox();
+      syncHud();
+    }
+
+    function publishMondayPost() {
+      const capEl = document.getElementById('composerCaption');
+      if (capEl) state.mondayCaption = capEl.value.trim() || state.mondayCaption;
+      closeSheet();
+
+      const overlay = document.getElementById('uploadOverlay');
+      const bar = document.getElementById('uploadBar');
+      const sub = document.getElementById('uploadSub');
+      overlay.classList.remove('hidden');
+      bar.style.width = '20%';
+      sub.textContent = '生成多圖輪播卡片中…';
+
+      setTimeout(() => {
+        bar.style.width = '68%';
+        sub.textContent = '上傳至 Instagram…';
+      }, 360);
+
+      setTimeout(() => {
+        bar.style.width = '100%';
+        sub.textContent = '發布完成！';
+        state.mondayPublished = true;
+        state.unreadNotifs = true;
+        state.unreadDmReq = true;
+        carouselState.feed = 0;
+        saveState();
+      }, 820);
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        openApp('ig', 'feed');
+        playSfx('notif');
+        showBanner('Instagram', '剛剛', '已發布星期一投稿！短短 1 分鐘已獲 193 個讚好及 3 則留言。', 'ig', () => {
+          openCommentsSheet('monday');
+        });
+
+        // Follow-up eerie DM notification
+        setTimeout(() => {
+          if (state.dom >= 17) {
+            triggerGlitch();
+            showBanner('陌生訊息 · unknown_09_it', '剛剛', '「唔好再刪關於佢嘅 Tell 喇。刪走一樣會留低記錄。」', 'dm', () => {
+              openApp('ig', 'dm');
+              openDmChat('it_unknown');
+            });
+          } else {
+            showBanner('Instagram', '剛剛', '有 1 則來自陌生帳號嘅新訊息。', 'dm', () => {
+              openApp('ig', 'dm');
+              switchDmCat('requests');
+            });
+          }
+        }, 3200);
+      }, 1150);
+    }
+
+    /* ============================================================
+       5. INSTAGRAM FEED, CAROUSEL, LIKES, COMMENTS & STORIES
+       ============================================================ */
+    function renderIgFeed() {
+      // Stories Bar
+      const storyOrder = ['secrets', 'foodie', 'school', 'watch'];
+      document.getElementById('igStoriesRow').innerHTML = storyOrder.map(key => {
+        const s = STORIES_DATA[key];
+        const ringClass = s.eerie ? 'story-ring-eerie' : 'story-ring';
+        return `
+          <button onclick="openStory('${key}')" class="flex flex-col items-center gap-1.5 shrink-0 w-[68px]">
+            <div class="${ringClass}">
+              <div class="w-[58px] h-[58px] rounded-full bg-gradient-to-br ${s.avatarBg} border-2 border-black flex items-center justify-center text-white font-black text-[20px] relative">
+                ${escapeHtml(s.glyph)}
+                ${key === 'secrets' ? `<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#0095f6] border-2 border-black text-[11px] flex items-center justify-center font-bold leading-none">+</span>` : ''}
+              </div>
+            </div>
+            <span class="text-[10.5px] text-zinc-200 truncate w-full text-center">${key === 'secrets' ? '你的限時動態' : escapeHtml(s.user)}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('igNotifDot').classList.toggle('hidden', !state.unreadNotifs);
+      document.getElementById('igDmBadge').classList.toggle('hidden', !state.unreadDmReq);
+
+      // Build Feed Posts
+      let html = '';
+
+      // 1) Monday Published Secrets Carousel Post (or prompt banner if unpublished)
+      if (state.mondayPublished && state.publishedQueue.length > 0) {
+        html += buildSecretsPostHtml(state.publishedQueue, 'feed');
+      } else {
+        html += `
+          <div class="mx-3.5 my-3 rounded-2xl bg-gradient-to-r from-[#231320] to-[#14172b] border border-white/10 p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[13px] font-bold text-white">仲未出星期一 Secrets Post</div>
+              <div class="text-[11.5px] text-zinc-400 mt-0.5">已排程 ${state.publishedQueue.length} 篇投稿，處理完即可發布。</div>
+            </div>
+            <button onclick="${state.publishedQueue.length ? 'openComposerSheet()' : "openApp('inbox')"}" class="shrink-0 px-3 py-2 rounded-xl bg-[#ff2e63] text-white text-[12px] font-bold active:scale-95 transition">
+              ${state.publishedQueue.length ? '預覽發布' : '去投稿箱'}
+            </button>
+          </div>
+        `;
+      }
+
+      // 2) Authentic Suggested Accounts Horizontal Strip
+      html += `
+        <div class="py-3.5 border-b border-white/[0.08]">
+          <div class="px-3.5 flex items-center justify-between mb-2.5">
+            <span class="text-[13.5px] font-bold text-white">為你推薦</span>
+            <button onclick="igSwitch('dm')" class="text-[12px] font-semibold text-[#0095f6]">查看全部</button>
+          </div>
+          <div class="flex gap-2.5 px-3.5 overflow-x-auto no-scrollbar">
+            ${[
+              { id: 'school_life_hk', label: 'school_life_hk', desc: '校園日常分享', g: 'from-sky-500 to-indigo-700', glyph: '校' },
+              { id: 'hk_foodie', label: 'hk_foodie', desc: '放學食乜好', g: 'from-amber-500 to-orange-700', glyph: '麵' },
+              { id: 'prefect_watch', label: 'prefect_watch', desc: '疑似風紀相關', g: 'from-rose-700 to-zinc-900', glyph: '察' }
+            ].map(acc => {
+              const isF = !!state.followed[acc.id];
+              return `
+                <div class="w-36 shrink-0 rounded-xl bg-[#121216] border border-white/[0.08] p-3 flex flex-col items-center text-center gap-1.5">
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br ${acc.g} flex items-center justify-center text-white font-black text-[22px] shadow-md">${acc.glyph}</div>
+                  <div class="text-[12.5px] font-bold text-white truncate w-full">${acc.label}</div>
+                  <div class="text-[10.5px] text-zinc-400 truncate w-full">${acc.desc}</div>
+                  <button onclick="toggleFollow('${acc.id}')" class="mt-1 w-full py-1.5 rounded-lg text-[12px] font-bold transition ${isF ? 'bg-[#262626] text-zinc-200' : 'bg-[#0095f6] text-white'}">
+                    ${isF ? '追蹤中' : '追蹤'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      // 3) Filler Campus Posts (rich authentic vector art cards)
+      html += buildFillerPostHtml({
+        key: 'foodie',
+        user: 'hk_foodie',
+        loc: '伍記中學校外小食部',
+        avatarGrad: 'from-amber-500 to-orange-700',
+        glyph: '麵',
+        caption: '經典強勢回歸！雖然魚蛋又加咗價但個咖喱汁真係無得輸 🍜',
+        time: '3 小時前',
+        bgStyle: 'background: linear-gradient(155deg,#2a140c 0%,#6c2912 52%,#170a06 100%)',
+        art: `<div class="text-center space-y-2 p-6">
+          <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-amber-500/20 border border-amber-300/30 shadow-inner">
+            <svg viewBox="0 0 100 100" class="w-16 h-16"><path d="M18 54h64c0 20-14 32-32 32S18 74 18 54z" fill="#fafaf9" stroke="#f59e0b" stroke-width="3"/><circle cx="38" cy="48" r="10" fill="#fbbf24"/><circle cx="54" cy="42" r="11" fill="#f59e0b"/><circle cx="67" cy="50" r="9" fill="#fbbf24"/><path d="M62 42L82 14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="text-[22px] font-black tracking-tight text-amber-100">經典強勢回歸</div>
+          <div class="text-[12px] text-amber-200/75 font-medium">伍記人集體回憶 · 每日 12:30 準時售罄</div>
+        </div>`
+      });
+
+      html += buildFillerPostHtml({
+        key: 'school',
+        user: 'school_life_hk',
+        loc: '香港 · 校園天台',
+        avatarGrad: 'from-sky-500 to-indigo-700',
+        glyph: '校',
+        caption: '今日放學條走廊特別空，感覺成個星期一都怪怪地。',
+        time: '6 小時前',
+        bgStyle: 'background: linear-gradient(160deg,#0f172a 0%,#312e81 48%,#4c1d4b 100%)',
+        art: `<div class="text-center space-y-2 p-6">
+          <svg viewBox="0 0 220 120" class="w-48 h-28 mx-auto opacity-90"><path d="M15 110V42h42v68M68 110V22h52v88M130 110V50h40v60M176 110V64h30v46" stroke="#a5b4fc" stroke-width="2" fill="rgba(15,23,42,0.55)"/><circle cx="176" cy="30" r="16" fill="#fda4af"/></svg>
+          <div class="text-[18px] font-bold text-indigo-100">放學後嘅 17:42</div>
+          <div class="text-[11.5px] text-indigo-200/70">你哋今朝有冇見到風紀未夠鐘就巡班房？</div>
+        </div>`
+      });
+
+      document.getElementById('igFeedPosts').innerHTML = html;
+      // Attach swipe gesture handlers for the secrets carousel in the feed
+      const trackWrap = document.getElementById('carouselWrap-feed');
+      if (trackWrap) attachCarouselSwipe(trackWrap, 'feed', state.publishedQueue.length);
+    }
+
+    function buildSecretsPostHtml(queueIds, scope) {
+      const slides = queueIds.map(id => TELL_POSTS.find(t => t.id === id)).filter(Boolean);
+      const curIdx = Math.max(0, Math.min(slides.length - 1, carouselState[scope] || 0));
+      carouselState[scope] = curIdx;
+
+      return `
+        <article class="border-b border-white/[0.08] pb-3.5 bg-black">
+          <!-- Post Header -->
+          <div class="px-3.5 py-2.5 flex items-center justify-between">
+            <button onclick="igSwitch('profile')" class="flex items-center gap-2.5">
+              <div class="story-ring !p-[1.5px]">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#191c33] to-[#3a162b] border border-black flex items-center justify-center text-white font-black text-[13px]">伍</div>
+              </div>
+              <div class="text-left leading-tight">
+                <div class="text-[13px] font-bold text-white flex items-center gap-1">
+                  <span>ngkee_secrets_</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="#0095f6"><path d="M12 2l2.39 2.42 3.39-.49.49 3.39L21 9.7l-1.5 3.1 1.5 3.1-2.73 2.38-.49 3.39-3.39-.49L12 23.6l-2.39-2.42-3.39.49-.49-3.39L3 15.9l1.5-3.1L3 9.7l2.73-2.38.49-3.39 3.39.49L12 2zm-1.1 13.7l5.3-5.3-1.4-1.4-3.9 3.9-1.9-1.9-1.4 1.4 3.3 3.3z"/></svg>
+                </div>
+                <div class="text-[10.5px] text-zinc-400">星期一投稿 · ${slides.length} 張</div>
+              </div>
+            </button>
+            <button onclick="openComposerSheet()" class="text-zinc-400 hover:text-white p-1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            </button>
+          </div>
+
+          <!-- Interactive 4:5 Carousel -->
+          <div id="carouselWrap-${scope}" class="relative aspect-[4/4.2] w-full overflow-hidden secrets-paper select-none" ondblclick="doubleTapLike('monday', this)">
+            <span id="carouselCounter-${scope}" class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-black/70 text-white text-[12px] font-semibold tracking-wide backdrop-blur-sm">${curIdx + 1}/${slides.length}</span>
+
+            <div id="carouselTrack-${scope}" class="carousel-track" style="transform: translateX(-${curIdx * 100}%)">
+              ${slides.map((p, idx) => `
+                <div class="carousel-slide flex flex-col justify-between p-6">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-zinc-400">
+                    <span class="tracking-wide uppercase">ngkee_secrets_ · #${idx + 1}</span>
+                    <span class="px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">${escapeHtml(p.tag)}</span>
+                  </div>
+                  <div class="my-auto text-[21px] font-bold leading-[1.48] text-zinc-900 tracking-tight">
+                    ${escapeHtml(p.text)}
+                  </div>
+                  <div class="flex items-center justify-between pt-3 border-t border-zinc-200/80">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${p.suspect ? 'bg-rose-100 text-rose-600' : 'bg-pink-50 text-pink-600'} text-[11px] font-bold">
+                      ${p.prefect ? '👁️ 風紀關注中' : '🔒 匿名投稿'}
+                    </span>
+                    <span class="text-[11px] text-zinc-400 font-medium">${p.age}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            ${slides.length > 1 ? `
+              <button onclick="event.stopPropagation();stepCarousel('${scope}',-1,${slides.length})" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-sm hover:bg-black/70 transition" aria-label="上一版">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button onclick="event.stopPropagation();stepCarousel('${scope}',1,${slides.length})" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-sm hover:bg-black/70 transition" aria-label="下一版">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Action Bar + Dots -->
+          <div class="px-3.5 pt-2.5 flex items-center justify-between relative">
+            <div class="flex items-center gap-4">
+              <button onclick="toggleLikeMonday()" class="active:scale-125 transition" aria-label="讚好">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="${state.mondayLiked ? '#ff3040' : 'none'}" stroke="${state.mondayLiked ? '#ff3040' : 'white'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button onclick="openCommentsSheet('monday')" class="text-white active:scale-90 transition" aria-label="留言">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </button>
+              <button onclick="copyProfileLink()" class="text-white active:scale-90 transition" aria-label="分享">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+              </button>
+            </div>
+
+            <!-- Pagination Dots centered -->
+            <div id="carouselDots-${scope}" class="flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
+              ${slides.slice(0, 14).map((_, idx) => `<span class="rounded-full transition-all duration-200 ${idx === curIdx ? 'w-1.5 h-1.5 bg-[#0095f6]' : 'w-1 h-1 bg-white/35'}"></span>`).join('')}
+            </div>
+
+            <button onclick="toggleSaveMonday()" class="text-white active:scale-90 transition" aria-label="珍藏">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="${state.mondaySaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+
+          <!-- Meta, Caption & Comments Preview -->
+          <div class="px-3.5 pt-2 text-[13px] space-y-1">
+            <div class="font-bold text-white">${(state.mondayLikes + (state.mondayLiked ? 1 : 0)).toLocaleString()} 個讚好 <span class="text-zinc-500 font-normal ml-2 text-[11.5px]">440 次分享</span></div>
+            <div class="leading-snug text-zinc-100">
+              <b class="mr-1.5">ngkee_secrets_</b>${escapeHtml(state.mondayCaption).replace(/\n/g, '<br/>')}
+            </div>
+            <button onclick="openCommentsSheet('monday')" class="text-zinc-400 text-[12.5px] block pt-0.5 hover:text-zinc-200">
+              查看全部 ${state.mondayComments.length} 則留言
+            </button>
+            <div class="text-[12px] text-zinc-200 truncate">
+              <b>${escapeHtml(state.mondayComments[0].user)}</b> ${escapeHtml(state.mondayComments[0].text)}
+            </div>
+            <div class="text-[10.5px] text-zinc-500 uppercase pt-0.5">1 分鐘前</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildFillerPostHtml(p) {
+      const liked = !!state.fillerLiked[p.key];
+      const saved = !!state.fillerSaved[p.key];
+      const count = state.fillerLikes[p.key] + (liked ? 1 : 0);
+      return `
+        <article class="border-b border-white/[0.08] pb-3.5 bg-black">
+          <div class="px-3.5 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br ${p.avatarGrad} flex items-center justify-center text-white font-black text-[13px]">${p.glyph}</div>
+              <div class="leading-tight">
+                <div class="text-[13px] font-bold text-white">${p.user}</div>
+                <div class="text-[10.5px] text-zinc-400">${p.loc}</div>
+              </div>
+            </div>
+            <button onclick="toggleFollow('${p.user}')" class="px-3 py-1 rounded-lg text-[11.5px] font-bold ${state.followed[p.user] ? 'bg-[#262626] text-zinc-300' : 'bg-[#262626] text-white'}">
+              ${state.followed[p.user] ? '追蹤中' : '追蹤'}
+            </button>
+          </div>
+          <div class="relative aspect-[4/3] w-full flex items-center justify-center overflow-hidden" style="${p.bgStyle}" ondblclick="doubleTapLike('${p.key}', this)">
+            ${p.art}
+          </div>
+          <div class="px-3.5 pt-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button onclick="toggleFillerLike('${p.key}')" class="active:scale-125 transition">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="${liked ? '#ff3040' : 'none'}" stroke="${liked ? '#ff3040' : 'white'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button onclick="showToast('呢篇貼文嘅留言功能暫停中')" class="text-white">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </button>
+              <button onclick="copyProfileLink()" class="text-white">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+              </button>
+            </div>
+            <button onclick="toggleFillerSave('${p.key}')" class="text-white">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="${saved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+          <div class="px-3.5 pt-2 text-[13px] space-y-1">
+            <div class="font-bold text-white">${count.toLocaleString()} 個讚好</div>
+            <div class="leading-snug text-zinc-100"><b class="mr-1.5">${p.user}</b>${escapeHtml(p.caption)}</div>
+            <div class="text-[10.5px] text-zinc-500">${p.time}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function stepCarousel(scope, delta, total) {
+      if (total <= 1) return;
+      playSfx('tap');
+      const next = Math.max(0, Math.min(total - 1, (carouselState[scope] || 0) + delta));
+      carouselState[scope] = next;
+      const track = document.getElementById('carouselTrack-' + scope);
+      const counter = document.getElementById('carouselCounter-' + scope);
+      const dots = document.getElementById('carouselDots-' + scope);
+      if (track) track.style.transform = `translateX(-${next * 100}%)`;
+      if (counter) counter.textContent = `${next + 1}/${total}`;
+      if (dots) {
+        [...dots.children].forEach((dot, i) => {
+          dot.className = `rounded-full transition-all duration-200 ${i === next ? 'w-1.5 h-1.5 bg-[#0095f6]' : 'w-1 h-1 bg-white/35'}`;
+        });
+      }
+    }
+
+    function attachCarouselSwipe(container, scope, total) {
+      if (total <= 1) return;
+      const track = container.querySelector('.carousel-track');
+      let startX = 0, dx = 0, down = false;
+
+      container.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        down = true;
+        startX = e.clientX;
+        dx = 0;
+        track.classList.add('dragging');
+      });
+
+      container.addEventListener('pointermove', e => {
+        if (!down) return;
+        dx = e.clientX - startX;
+        const base = -(carouselState[scope] || 0) * container.clientWidth;
+        track.style.transform = `translateX(${base + dx}px)`;
+      });
+
+      const finish = () => {
+        if (!down) return;
+        down = false;
+        track.classList.remove('dragging');
+        if (Math.abs(dx) > 48) stepCarousel(scope, dx < 0 ? 1 : -1, total);
+        else stepCarousel(scope, 0, total);
+      };
+
+      container.addEventListener('pointerup', finish);
+      container.addEventListener('pointercancel', finish);
+      container.addEventListener('pointerleave', finish);
+    }
+
+    function doubleTapLike(key, container) {
+      const heart = document.createElement('div');
+      heart.className = 'heart-burst';
+      heart.innerHTML = `<svg width="86" height="86" viewBox="0 0 24 24" fill="#ff3040"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 800);
+
+      if (key === 'monday' && !state.mondayLiked) toggleLikeMonday();
+      else if (key !== 'monday' && !state.fillerLiked[key]) toggleFillerLike(key);
+      else playSfx('like');
+    }
+
+    function toggleLikeMonday() {
+      state.mondayLiked = !state.mondayLiked;
+      playSfx(state.mondayLiked ? 'like' : 'tap');
+      saveState();
+      renderIgFeed();
+    }
+
+    function toggleSaveMonday() {
+      state.mondaySaved = !state.mondaySaved;
+      playSfx('tap');
+      saveState();
+      showToast(state.mondaySaved ? '已加入珍藏' : '已取消珍藏');
+      renderIgFeed();
+    }
+
+    function toggleFillerLike(k) {
+      state.fillerLiked[k] = !state.fillerLiked[k];
+      playSfx(state.fillerLiked[k] ? 'like' : 'tap');
+      saveState();
+      renderIgFeed();
+    }
+
+    function toggleFillerSave(k) {
+      state.fillerSaved[k] = !state.fillerSaved[k];
+      playSfx('tap');
+      saveState();
+      showToast(state.fillerSaved[k] ? '已加入珍藏' : '已取消珍藏');
+      renderIgFeed();
+    }
+
+    function toggleFollow(acc) {
+      state.followed[acc] = !state.followed[acc];
+      playSfx('tap');
+      saveState();
+      showToast(state.followed[acc] ? `已追蹤 @${acc}` : `已取消追蹤 @${acc}`);
+      if (currentIgSub === 'feed') renderIgFeed();
+      if (currentIgSub === 'dm') renderDmList();
+      if (currentIgSub === 'profile') renderProfile();
+    }
+
+    function openCommentsSheet() {
+      playSfx('tap');
+      const renderCommentsList = () => state.mondayComments.map(c => `
+        <div class="flex items-start gap-2.5 py-2.5 border-b border-white/[0.05]">
+          <div class="w-8 h-8 rounded-full bg-zinc-700 flex items-center justify-center text-[11px] font-bold text-white shrink-0 uppercase">${escapeHtml(c.user.slice(-1))}</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-[12.5px] leading-snug">
+              <b class="text-white mr-1.5">${escapeHtml(c.user)}</b>
+              <span class="text-zinc-200">${escapeHtml(c.text)}</span>
+            </div>
+            <div class="text-[10.5px] text-zinc-500 mt-1">${escapeHtml(c.time)} · 回覆</div>
+          </div>
+        </div>
+      `).join('');
+
+      openSheet(
+        `留言 (${state.mondayComments.length})`,
+        `<div id="commentsSheetList">${renderCommentsList()}</div>`,
+        `<form onsubmit="addAdminComment(event)" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#191c33] to-[#3a162b] flex items-center justify-center text-[11px] font-black text-white shrink-0">伍</div>
+          <input id="adminCommentInput" type="text" placeholder="以 ngkee_secrets_ 身份留言..." class="flex-1 h-9 rounded-full bg-[#262626] px-3.5 text-[13px] text-white placeholder-zinc-400 outline-none focus:ring-1 focus:ring-[#0095f6]"/>
+          <button type="submit" class="text-[#0095f6] font-bold text-[13px] px-2">發布</button>
+        </form>`
+      );
+    }
+
+    function addAdminComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminCommentInput');
+      const txt = input.value.trim();
+      if (!txt) return;
+      playSfx('pub');
+      state.mondayComments.push({ user: 'ngkee_secrets_', text: txt, time: '剛剛', replies: [] });
+      saveState();
+      openCommentsSheet();
+      if (currentIgSub === 'feed') renderIgFeed();
+    }
+
+    function openActivitySheet() {
+      playSfx('tap');
+      state.unreadNotifs = false;
+      saveState();
+      document.getElementById('igNotifDot').classList.add('hidden');
+      syncHomeBadges();
+      openSheet('動態通知', `
+        <div class="space-y-3 pb-2">
+          <div class="text-[11.5px] font-bold text-zinc-400">今天</div>
+          ${state.mondayPublished ? `
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 text-[12.5px] text-zinc-200">
+                <div class="w-9 h-9 rounded-full bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300 font-bold">華</div>
+                <div><b>student_a</b> 及其他 192 人讚好了你的貼文。<div class="text-[10.5px] text-zinc-500">剛剛</div></div>
+              </div>
+              <div class="w-9 h-9 rounded bg-white text-[8px] text-black p-1 font-bold leading-tight overflow-hidden">星期一</div>
+            </div>
+          ` : ''}
+          <div class="flex items-center gap-2.5 text-[12.5px] text-zinc-200">
+            <div class="w-9 h-9 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center text-amber-300 font-bold">訓</div>
+            <div><b>有 1 位相關帳號</b> 剛查看了你的限時動態。<div class="text-[10.5px] text-zinc-500">12 分鐘前</div></div>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-[12.5px] text-zinc-200">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-rose-700 to-zinc-900 flex items-center justify-center text-white font-bold">察</div>
+              <div><b>prefect_watch</b> 開始追蹤你。<div class="text-[10.5px] text-zinc-500">40 分鐘前</div></div>
+            </div>
+            <button onclick="toggleFollow('prefect_watch');openActivitySheet()" class="px-3 py-1.5 rounded-lg text-[11.5px] font-bold ${state.followed.prefect_watch ? 'bg-[#262626] text-zinc-300' : 'bg-[#0095f6] text-white'}">
+              ${state.followed.prefect_watch ? '追蹤中' : '回追'}
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    /* ============================================================
+       6. STORIES VIEWER
+       ============================================================ */
+    function openStory(key) {
+      playSfx('tap');
+      activeStoryKey = key;
+      activeStorySlide = 0;
+      document.getElementById('storyModal').classList.remove('hidden');
+      renderActiveStory();
+    }
+
+    function renderActiveStory() {
+      const s = STORIES_DATA[activeStoryKey];
+      if (!s) return closeStory();
+      const slide = s.slides[activeStorySlide];
+
+      document.getElementById('storyAvatar').className = `w-8 h-8 rounded-full bg-gradient-to-br ${s.avatarBg} flex items-center justify-center text-white font-bold text-[12px]`;
+      document.getElementById('storyAvatar').textContent = s.glyph;
+      document.getElementById('storyUser').textContent = s.user;
+      document.getElementById('storyTime').textContent = s.time;
+
+      document.getElementById('storyProgressWrap').innerHTML = s.slides.map((_, idx) => `
+        <div class="flex-1 h-[2.5px] bg-white/30 rounded-full overflow-hidden">
+          <div class="h-full bg-white ${idx < activeStorySlide ? 'w-full' : (idx === activeStorySlide ? 'story-bar-active' : 'w-0')}"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('storyContent').style.background = slide.bg;
+      document.getElementById('storyContent').innerHTML = `
+        <div class="absolute inset-0 flex">
+          <button class="flex-1" onclick="stepStory(-1)" aria-label="上一則限時動態"></button>
+          <button class="flex-1" onclick="stepStory(1)" aria-label="下一則限時動態"></button>
+        </div>
+        <div class="relative z-10 text-center space-y-3 pointer-events-none">
+          <h3 class="text-[26px] font-black text-white leading-tight drop-shadow-md">${escapeHtml(slide.headline)}</h3>
+          <p class="text-[15px] text-white/85 leading-relaxed max-w-[260px] mx-auto">${escapeHtml(slide.sub)}</p>
+        </div>
+      `;
+
+      clearTimeout(storyTimer);
+      storyTimer = setTimeout(() => stepStory(1), 5000);
+    }
+
+    function stepStory(dir) {
+      const s = STORIES_DATA[activeStoryKey];
+      if (!s) return closeStory();
+      const next = activeStorySlide + dir;
+      if (next < 0) activeStorySlide = 0;
+      else if (next >= s.slides.length) {
+        closeStory();
+        return;
+      } else {
+        activeStorySlide = next;
+      }
+      renderActiveStory();
+    }
+
+    function sendStoryReply() {
+      const input = document.getElementById('storyReplyInput');
+      if (!input.value.trim()) return;
+      input.value = '';
+      playSfx('pub');
+      showToast('已發送回覆至限時動態');
+      closeStory();
+    }
+
+    function closeStory() {
+      clearTimeout(storyTimer);
+      document.getElementById('storyModal').classList.add('hidden');
+    }
+
+    /* ============================================================
+       7. EXPLORE / SEARCH
+       ============================================================ */
+    function setSearch(term) {
+      const inp = document.getElementById('igSearchInput');
+      inp.value = term;
+      renderSearchResults(term);
+    }
+
+    function clearSearch() {
+      setSearch('');
+    }
+
+    function renderSearchResults(query) {
+      const q = (query || '').trim();
+      document.getElementById('igSearchClear').classList.toggle('hidden', !q);
+      const resBox = document.getElementById('igSearchResults');
+      const grid = document.getElementById('igExploreGrid');
+
+      if (!q) {
+        resBox.classList.add('hidden');
+        grid.classList.remove('hidden');
+        return;
+      }
+
+      const matches = SEARCH_DIRECTORY.filter(item =>
+        item.key.includes(q) || item.title.includes(q) || item.sub.includes(q)
+      );
+      const tellMatches = TELL_POSTS.filter(t => t.text.includes(q));
+
+      resBox.classList.remove('hidden');
+      grid.classList.add('hidden');
+
+      if (matches.length === 0 && tellMatches.length === 0) {
+        resBox.innerHTML = `<div class="py-12 text-center text-[13px] text-zinc-500">搵唔到「${escapeHtml(q)}」相關結果</div>`;
+        return;
+      }
+
+      resBox.innerHTML = `
+        ${matches.map(m => `
+          <div class="rounded-2xl bg-[#16161c] border border-white/[0.08] p-3 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br ${m.color} flex items-center justify-center text-white font-black text-[15px] shrink-0">${m.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <b class="text-[14px] text-white truncate">${escapeHtml(m.title)}</b>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300 shrink-0">${escapeHtml(m.badge)}</span>
+              </div>
+              <div class="text-[11.5px] text-zinc-400 truncate mt-0.5">${escapeHtml(m.sub)}</div>
+            </div>
+          </div>
+        `).join('')}
+        ${tellMatches.map(t => `
+          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.06] p-3 text-[12.5px] text-zinc-200">
+            <span class="text-rose-400 font-bold mr-1">投稿紀錄 · ${t.age}</span>${escapeHtml(t.text)}
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderExploreGrid() {
+      const tiles = [
+        { bg: 'from-amber-700 to-orange-950', label: '小食部', icon: 'M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9z', sub: '魚蛋加價' },
+        { bg: 'from-indigo-700 to-slate-950', label: 'B座走廊', icon: 'M4 20V6l8-3 8 3v14', sub: '午膳巡查' },
+        { bg: 'from-rose-800 to-zinc-950', label: 'REC ●', icon: 'M15 10l4.5-2.5v9L15 14M4 7h11v10H4z', sub: '12:41', eerie: true },
+        { bg: 'from-fuchsia-800 to-purple-950', label: '聖誕show', icon: 'M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z', sub: '回顧' },
+        { bg: 'from-teal-800 to-emerald-950', label: '失物認領', icon: 'M21 16V8l-9-5-9 5v8l9 5 9-5z', sub: '黑遮/小卡' },
+        { bg: 'from-sky-800 to-indigo-950', label: '校園廣播', icon: 'M3 11v2h4l5 4V7L7 11H3z', sub: '學生會' },
+        { bg: 'from-zinc-700 to-neutral-950', label: 'Wi-Fi Log', icon: 'M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0', sub: 'IT風紀?', eerie: true },
+        { bg: 'from-pink-700 to-rose-950', label: '表白牆', icon: 'M12 21s-7-4.5-9-9a5 5 0 0 1 9-5 5 5 0 0 1 9 5c-2 4.5-9 9-9 9z', sub: '3C 12號' },
+        { bg: 'from-violet-800 to-slate-950', label: '4B班房', icon: 'M12 2a10 10 0 1 0 10 10', sub: '隔籬聽到' }
+      ];
+      document.getElementById('igExploreGrid').innerHTML = tiles.map(t => `
+        <button onclick="setSearch('${t.eerie ? 'IT風紀' : '魚蛋'}')" class="relative aspect-square bg-gradient-to-br ${t.bg} flex flex-col items-center justify-center p-2 text-center hover:brightness-110 transition">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${t.eerie ? '#fda4af' : 'rgba(255,255,255,0.85)'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${t.icon}"/></svg>
+          <span class="text-[11px] font-bold text-white mt-1.5">${t.label}</span>
+          <span class="text-[9.5px] text-white/65">${t.sub}</span>
+        </button>
+      `).join('');
+    }
+
+    /* ============================================================
+       8. REELS VIEWER
+       ============================================================ */
+    function renderReels() {
+      const r = REELS_DATA[state.reelIdx];
+      const liked = !!state.reelsLiked[r.id];
+      document.getElementById('reelsContainer').innerHTML = `
+        <div class="w-full h-full relative flex flex-col justify-between p-4 ${r.eerie ? 'cctv-scan' : ''}" style="background:${r.bg}">
+          <div class="flex-1 flex items-center justify-center pointer-events-none">${r.art}</div>
+          <div class="flex items-end justify-between gap-3 z-10 pb-2">
+            <div class="space-y-2 max-w-[78%]">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-[12px] font-bold text-white">${escapeHtml(r.user[0].toUpperCase())}</div>
+                <span class="text-[13.5px] font-bold text-white">${escapeHtml(r.user)}</span>
+                <button onclick="showToast('已追蹤 @${escapeHtml(r.user)}')" class="px-2.5 py-0.5 rounded-md border border-white/45 text-[11px] font-semibold text-white">追蹤</button>
+              </div>
+              <p class="text-[13px] text-white/95 leading-snug">${escapeHtml(r.caption)}</p>
+              <div class="inline-flex items-center gap-1.5 text-[11px] text-white/80 bg-black/35 px-2.5 py-1 rounded-full">
+                <span>♪</span><span>${escapeHtml(r.audio)}</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-4 text-white">
+              <button onclick="toggleReelLike('${r.id}')" class="flex flex-col items-center gap-0.5 active:scale-125 transition">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="${liked ? '#ff3040' : 'none'}" stroke="${liked ? '#ff3040' : 'white'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="text-[11px] font-semibold">${(r.likes + (liked ? 1 : 0)).toLocaleString()}</span>
+              </button>
+              <button onclick="showToast('Reels 留言板已關閉')" class="flex flex-col items-center gap-0.5">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span class="text-[11px] font-semibold">${r.comments}</span>
+              </button>
+              <div class="w-8 h-8 rounded-full border-2 border-white/50 bg-gradient-to-tr from-zinc-900 to-rose-500 spin-disc flex items-center justify-center text-[10px]">♪</div>
+            </div>
+          </div>
+          <div class="text-center text-[10px] text-white/45">${state.reelIdx + 1} / ${REELS_DATA.length}</div>
+        </div>
+      `;
+      if (r.eerie) playSfx('glitch');
+    }
+
+    function stepReel(dir) {
+      playSfx('tap');
+      state.reelIdx = (state.reelIdx + dir + REELS_DATA.length) % REELS_DATA.length;
+      renderReels();
+    }
+
+    function toggleReelLike(id) {
+      state.reelsLiked[id] = !state.reelsLiked[id];
+      playSfx(state.reelsLiked[id] ? 'like' : 'tap');
+      saveState();
+      renderReels();
+    }
+
+    /* ============================================================
+       9. DIRECT MESSAGES (WITH WORKING CHAT THREADS)
+       ============================================================ */
+    function switchDmCat(cat) {
+      playSfx('tap');
+      currentDmCat = cat;
+      document.getElementById('dmCatMain').className = cat === 'main'
+        ? 'px-3.5 py-1.5 rounded-full bg-white text-black transition'
+        : 'px-3.5 py-1.5 rounded-full bg-[#1c1c1e] text-zinc-300 transition';
+      document.getElementById('dmCatReq').className = cat === 'requests'
+        ? 'px-3.5 py-1.5 rounded-full bg-white text-black transition flex items-center gap-1.5'
+        : 'px-3.5 py-1.5 rounded-full bg-[#1c1c1e] text-zinc-300 transition flex items-center gap-1.5';
+      renderDmList();
+    }
+
+    function renderDmList() {
+      // Notes Bubbles
+      const notes = [
+        { glyph: '伍', g: 'from-[#191c33] to-[#3a162b]', note: '今日inbox爆咗', name: '你的便利貼' },
+        { glyph: 'A', g: 'from-violet-500 to-fuchsia-600', note: '魚蛋又加價😩', name: 'student_a' },
+        { glyph: '?', g: 'from-zinc-700 to-rose-900', note: '喺度嗎？', name: 'unknown_09' }
+      ];
+      document.getElementById('dmNotesRow').innerHTML = notes.map(n => `
+        <div class="flex flex-col items-center gap-1 shrink-0 w-16">
+          <div class="relative pt-5">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-1 rounded-xl bg-[#262626] text-[9.5px] text-white shadow">${n.note}</div>
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${n.g} flex items-center justify-center text-white font-black text-[16px]">${n.glyph}</div>
+          </div>
+          <span class="text-[10px] text-zinc-400 truncate w-full text-center">${n.name}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('dmReqBadge').classList.toggle('hidden', !state.unreadDmReq);
+
+      const list = Object.entries(state.threads).filter(([, t]) => t.cat === currentDmCat);
+      document.getElementById('dmThreadList').innerHTML = list.map(([id, t]) => {
+        const lastMsg = t.messages[t.messages.length - 1];
+        return `
+          <button onclick="openDmChat('${id}')" class="w-full px-4 py-3 flex items-center gap-3 hover:bg-white/[0.04] transition text-left">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${t.color} flex items-center justify-center text-white font-black text-[18px] shrink-0">${t.glyph}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-[14px] ${t.unread ? 'font-extrabold text-white' : 'font-semibold text-zinc-100'} truncate">${escapeHtml(t.name)}</span>
+                <span class="text-[11px] text-zinc-500 shrink-0">${lastMsg.time}</span>
+              </div>
+              <div class="text-[12.5px] ${t.unread ? 'text-white font-semibold' : 'text-zinc-400'} truncate mt-0.5">${escapeHtml(lastMsg.text)}</div>
+            </div>
+            ${t.unread ? `<span class="w-2.5 h-2.5 rounded-full bg-[#0095f6] shrink-0"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('dmSuggestedList').innerHTML = [
+        { id: 'school_life_hk', desc: '為你推薦', g: 'from-sky-500 to-indigo-700', glyph: '校' },
+        { id: 'hk_foodie', desc: '為你推薦', g: 'from-amber-500 to-orange-700', glyph: '麵' }
+      ].map(s => `
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br ${s.g} flex items-center justify-center text-white font-bold">${s.glyph}</div>
+            <div>
+              <div class="text-[13.5px] font-bold text-white">${s.id}</div>
+              <div class="text-[11px] text-zinc-400">${s.desc}</div>
+            </div>
+          </div>
+          <button onclick="toggleFollow('${s.id}')" class="px-4 py-1.5 rounded-lg text-[12px] font-bold ${state.followed[s.id] ? 'bg-[#262626] text-zinc-300' : 'bg-[#0095f6] text-white'}">
+            ${state.followed[s.id] ? '追蹤中' : '追蹤'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openDmChat(id) {
+      playSfx('tap');
+      activeDmId = id;
+      const t = state.threads[id];
+      if (!t) return;
+      if (t.cat === 'requests') state.unreadDmReq = false;
+      t.unread = false;
+      saveState();
+      syncHomeBadges();
+
+      document.getElementById('dmListPane').classList.add('hidden');
+      document.getElementById('dmChatPane').classList.remove('hidden');
+
+      document.getElementById('dmChatAvatar').className = `w-8 h-8 rounded-full bg-gradient-to-br ${t.color} flex items-center justify-center text-white font-bold text-[12px] shrink-0`;
+      document.getElementById('dmChatAvatar').textContent = t.glyph;
+      document.getElementById('dmChatName').textContent = t.name;
+      document.getElementById('dmChatSub').textContent = t.sub;
+      renderChatMessages();
+    }
+
+    function closeDmChat(silent) {
+      if (!silent) playSfx('tap');
+      activeDmId = null;
+      document.getElementById('dmChatPane').classList.add('hidden');
+      document.getElementById('dmListPane').classList.remove('hidden');
+      renderDmList();
+    }
+
+    function renderChatMessages() {
+      const t = state.threads[activeDmId];
+      if (!t) return;
+      const box = document.getElementById('dmChatMessages');
+      box.innerHTML = t.messages.map(m => `
+        <div class="flex ${m.me ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[78%] px-3.5 py-2 rounded-2xl text-[13.5px] leading-snug ${m.me ? 'bg-gradient-to-r from-[#5851db] to-[#0095f6] text-white rounded-br-sm' : 'bg-[#262626] text-zinc-100 rounded-bl-sm'}">
+            ${escapeHtml(m.text)}
+            <div class="text-[9.5px] ${m.me ? 'text-white/65 text-right' : 'text-zinc-500'} mt-0.5">${m.time}</div>
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+
+      document.getElementById('dmQuickReplies').innerHTML = (t.replies || []).map(r => `
+        <button onclick="sendQuickReply('${escapeHtml(r)}')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/10 text-[12px] text-zinc-200 transition">${escapeHtml(r)}</button>
+      `).join('');
+    }
+
+    function sendQuickReply(txt) {
+      document.getElementById('dmChatInput').value = txt;
+      sendDmMessage(new Event('submit'));
+    }
+
+    function sendDmMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('dmChatInput');
+      const txt = input.value.trim();
+      if (!txt || !activeDmId) return;
+      const t = state.threads[activeDmId];
+      playSfx('pub');
+      t.messages.push({ me: true, text: txt, time: '剛剛' });
+      input.value = '';
+      renderChatMessages();
+      saveState();
+
+      // Scripted eerie puzzle responses
+      setTimeout(() => {
+        let reply = '收到，聽日再睇。';
+        if (activeDmId === 'it_unknown') {
+          reply = txt.includes('IT')
+            ? '以前係。總之星期二放學前，留意你主頁嘅新粉絲。'
+            : '唔緊要我邊位，記住有人已經幫你 cap 低咗成個 inbox。';
+          triggerGlitch();
+        } else if (activeDmId === 'student_a') {
+          reply = '好多人話佢企喺走廊好型…但我覺得佢成日望實我部手機。';
+        }
+        t.messages.push({ me: false, text: reply, time: '剛剛' });
+        saveState();
+        if (activeDmId) renderChatMessages();
+      }, 950);
+    }
+
+    /* ============================================================
+       10. PROFILE GRID & POST DETAIL MODAL
+       ============================================================ */
+    function switchProfTab(tab) {
+      playSfx('tap');
+      profTab = tab;
+      document.getElementById('profTabGrid').className = tab === 'grid'
+        ? 'py-2.5 flex items-center justify-center border-b-2 border-white text-white'
+        : 'py-2.5 flex items-center justify-center border-b-2 border-transparent text-zinc-500';
+      document.getElementById('profTabSaved').className = tab === 'saved'
+        ? 'py-2.5 flex items-center justify-center border-b-2 border-white text-white'
+        : 'py-2.5 flex items-center justify-center border-b-2 border-transparent text-zinc-500';
+      renderProfile();
+    }
+
+    function renderProfile() {
+      const addedPosts = state.mondayPublished ? 1 : 0;
+      const followingCount = Object.values(state.followed).filter(Boolean).length;
+      document.getElementById('profPostCount').textContent = (1238 + addedPosts).toLocaleString();
+      document.getElementById('profFollowerCount').textContent = (1034 + (state.mondayPublished ? 18 : 0)).toLocaleString();
+      document.getElementById('profFollowingCount').textContent = followingCount;
+
+      document.getElementById('profileHighlights').innerHTML = [
+        { label: '投稿須知', icon: '📌' },
+        { label: '失物認領', icon: '🔑' },
+        { label: '校規警告', icon: '⚠️' },
+        { label: 'Q&A', icon: '💬' }
+      ].map(h => `
+        <button onclick="openStory('secrets')" class="flex flex-col items-center gap-1 shrink-0 w-14">
+          <div class="w-14 h-14 rounded-full bg-[#1c1c1e] border border-white/20 flex items-center justify-center text-[20px]">${h.icon}</div>
+          <span class="text-[10.5px] text-zinc-300 truncate w-full text-center">${h.label}</span>
+        </button>
+      `).join('');
+
+      const grid = document.getElementById('profileGrid');
+      if (profTab === 'saved') {
+        if (!state.mondaySaved && !state.fillerSaved.foodie && !state.fillerSaved.school) {
+          grid.innerHTML = `<div class="col-span-3 py-14 text-center text-[12.5px] text-zinc-500">暫未珍藏任何貼文</div>`;
+          return;
+        }
+        let sHtml = '';
+        if (state.mondaySaved && state.mondayPublished) {
+          sHtml += buildProfileTile(TELL_POSTS.find(t => t.id === state.publishedQueue[0])?.text || '星期一投稿', true, 'openMondayModal()');
+        }
+        if (state.fillerSaved.foodie) {
+          sHtml += `<div class="aspect-square bg-amber-950 p-2 flex items-center justify-center text-[11px] font-bold text-amber-200 text-center">hk_foodie<br/>魚蛋</div>`;
+        }
+        if (state.fillerSaved.school) {
+          sHtml += `<div class="aspect-square bg-indigo-950 p-2 flex items-center justify-center text-[11px] font-bold text-indigo-200 text-center">school_life<br/>天台</div>`;
+        }
+        grid.innerHTML = sHtml;
+        return;
+      }
+
+      let html = '';
+      if (state.mondayPublished && state.publishedQueue.length > 0) {
+        const first = TELL_POSTS.find(t => t.id === state.publishedQueue[0]);
+        html += buildProfileTile(`星期一整理 · ${first ? first.text : ''}`, true, 'openMondayModal()', state.publishedQueue.length);
+      }
+      html += OLD_SECRETS.map(p => buildProfileTile(p.text, false, `openOldPostModal('${p.id}')`)).join('');
+      grid.innerHTML = html;
+    }
+
+    function buildProfileTile(text, isCarousel, clickHandler, slideCount) {
+      return `
+        <button onclick="${clickHandler}" class="relative aspect-square bg-[#f4f4f6] text-[#141418] p-2.5 flex flex-col justify-between text-left hover:brightness-95 transition overflow-hidden">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[8px] font-bold text-zinc-400 tracking-tighter">ngkee_</span>
+            ${isCarousel ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="#18181b" class="opacity-80"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11" fill="none" stroke="#18181b" stroke-width="2.2"/></svg>` : ''}
+          </div>
+          <div class="text-[11px] font-bold leading-tight line-clamp-4 my-auto">${escapeHtml(text)}</div>
+          <div class="text-[8px] text-rose-500 font-bold">${isCarousel ? `星期一 · ${slideCount || state.publishedQueue.length}版` : '舊投稿'}</div>
+        </button>
+      `;
+    }
+
+    function openMondayModal() {
+      playSfx('tap');
+      carouselState.modal = 0;
+      openSheet('星期一貼文詳情', buildSecretsPostHtml(state.publishedQueue, 'modal'));
+      const wrap = document.getElementById('carouselWrap-modal');
+      if (wrap) attachCarouselSwipe(wrap, 'modal', state.publishedQueue.length);
+    }
+
+    function openOldPostModal(id) {
+      const p = OLD_SECRETS.find(x => x.id === id);
+      if (!p) return;
+      playSfx('tap');
+      openSheet('過往投稿存檔', `
+        <div class="space-y-3 pb-2">
+          <div class="secrets-paper rounded-2xl aspect-square p-6 flex flex-col justify-between shadow-lg">
+            <div class="text-[11px] font-bold text-zinc-400">ngkee_secrets_ · 舊存檔 (${p.age})</div>
+            <div class="text-[24px] font-extrabold text-zinc-900 my-auto">${escapeHtml(p.text)}</div>
+            <div class="text-[11.5px] font-bold text-pink-600">#${escapeHtml(p.cat)}</div>
+          </div>
+          <div class="text-[13px] text-zinc-300 flex items-center justify-between px-1">
+            <span>♡ ${p.likes} 個讚好</span>
+            <span class="text-zinc-500">已封存</span>
+          </div>
+        </div>
+      `);
+    }
+
+    /* ============================================================
+       11. UNIVERSAL SHEETS, TOASTS, BANNERS & CLIPBOARD
+       ============================================================ */
+    function openSheet(title, bodyHtml, footerHtml) {
+      document.getElementById('sheetTitle').textContent = title;
+      document.getElementById('sheetBody').innerHTML = bodyHtml;
+      const footer = document.getElementById('sheetFooter');
+      if (footerHtml) {
+        footer.innerHTML = footerHtml;
+        footer.classList.remove('hidden');
+      } else {
+        footer.classList.add('hidden');
+      }
+      document.getElementById('sheetBackdrop').classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('sheetBackdrop').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'sheetBackdrop') closeSheet();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('miniToast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, -6px)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translate(-50%, 0)';
+      }, 2100);
+    }
+
+    function showBanner(app, time, text, iconType, onClickFn) {
+      document.getElementById('bannerApp').textContent = app;
+      document.getElementById('bannerTime').textContent = time;
+      document.getElementById('bannerText').textContent = text;
+      const iconBox = document.getElementById('bannerIcon');
+      if (iconType === 'dm') {
+        iconBox.className = 'w-10 h-10 rounded-xl bg-gradient-to-br from-zinc-800 to-rose-700 flex items-center justify-center shrink-0 text-white shadow-md';
+        iconBox.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+      } else {
+        iconBox.className = 'w-10 h-10 rounded-xl bg-ig-grad flex items-center justify-center shrink-0 text-white shadow-md';
+        iconBox.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>`;
+      }
+      bannerAction = onClickFn || null;
+      const banner = document.getElementById('iosBanner');
+      banner.classList.add('show');
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => banner.classList.remove('show'), 5200);
+    }
+
+    function handleBannerClick() {
+      document.getElementById('iosBanner').classList.remove('show');
+      if (typeof bannerAction === 'function') bannerAction();
+    }
+
+    function copyProfileLink() {
+      const txt = 'https://instagram.com/ngkee_secrets_';
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        playSfx('tap');
+        showToast('已複製 @ngkee_secrets_ 連結');
+      } catch (e) {
+        showToast('連結：@ngkee_secrets_');
+      }
+    }
+
+    function promptReset() {
+      playSfx('tap');
+      openSheet('重設星期一存檔？', `
+        <p class="text-[13.5px] text-zinc-300 leading-relaxed pb-2">
+          將會清除你目前嘅投稿篩選進度、IG 留言同異常支配度紀錄，重新由星期一 21:47 開始。
+        </p>
+      `, `
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeSheet()" class="py-2.5 rounded-xl bg-white/10 text-zinc-200 font-semibold text-[13.5px]">取消</button>
+          <button onclick="doReset()" class="py-2.5 rounded-xl bg-[#ff3b30] text-white font-bold text-[13.5px]">確認重設</button>
+        </div>
+      `);
+    }
+
+    function doReset() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = DEFAULT_STATE();
+      activeDmId = null;
+      closeSheet();
+      syncPureMode();
+      openApp('home');
+      showToast('已重設星期一存檔');
+    }
+
+    // Close modals with Escape key on desktop
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSheet();
+        closeStory();
+      }
+    });
+
+    /* ============================================================
+       12. INITIAL BOOT
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      syncPureMode();
+      syncHud();
+      renderInbox();
+      renderIgFeed();
+      renderExploreGrid();
+      renderProfile();
+    });
+  </script>
+<!-- pd-20270102-2254-u19 --></body>
+</html>
