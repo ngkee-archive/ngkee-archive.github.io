@@ -388,7 +388,11 @@
         transparent 3px
       );
     }
-  .sheet-panel{max-height:calc(100% - 8px)!important;padding-bottom:12px} #sheetFooter{padding-bottom:16px} </style>
+  .sheet-backdrop{bottom:52px!important} .sheet-panel{max-height:100%!important;padding-bottom:16px} #sheetFooter{padding-bottom:16px} /* Android style overrides */
+.ios-wallpaper{background:linear-gradient(160deg,#0b1026,#1a1033 55%,#2b0f22)!important}
+.ios-icon{border-radius:22%!important}
+input[type=checkbox]{accent-color:#8ab4f8}
+</style>
 </head>
 <body class="stage-bg">
 
@@ -964,24 +968,13 @@
               </div>
             </div>
 
-            <!-- AUTHENTIC INSTAGRAM BOTTOM NAV BAR -->
-            <nav class="h-12 bg-black border-t border-white/[0.1] flex items-center justify-around shrink-0 z-30">
-              <button data-igtab="feed" onclick="igSwitch('feed')" class="ig-nav-btn p-2 text-white active:scale-90 transition" aria-label="首頁">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="nav-svg-feed"><path d="M12 2.1L2 10.1v11.9h7v-7h6v7h7V10.1L12 2.1z"/></svg>
-              </button>
-              <button data-igtab="search" onclick="igSwitch('search')" class="ig-nav-btn p-2 text-zinc-400 active:scale-90 transition" aria-label="搜尋">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-              </button>
-              <button onclick="openComposerSheet()" class="p-2 text-zinc-200 active:scale-90 transition" aria-label="發布">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
-              </button>
-              <button data-igtab="reels" onclick="igSwitch('reels')" class="ig-nav-btn p-2 text-zinc-400 active:scale-90 transition" aria-label="Reels">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><polygon points="10,12 16,15 10,18" fill="currentColor" stroke="none"/></svg>
-              </button>
-              <button data-igtab="profile" onclick="igSwitch('profile')" class="ig-nav-btn p-2 text-zinc-400 active:scale-90 transition" aria-label="個人主頁">
-                <div id="navProfAvatar" class="w-6 h-6 rounded-full bg-gradient-to-br from-[#191c33] to-[#3a162b] border border-white/40 flex items-center justify-center text-[10px] font-black text-white">伍</div>
-              </button>
-            </nav>
+            <!-- IG NAV --><nav class="bg-black border-t border-white/[0.1] flex items-center justify-around shrink-0 z-30" style="height:64px;padding-bottom:8px">
+<button data-igtab="feed" onclick="igSwitch('feed')" class="ig-nav-btn p-2 text-white" aria-label="首頁"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
+<button data-igtab="reels" onclick="igSwitch('reels')" class="ig-nav-btn px-5 py-2 rounded-full bg-zinc-800 text-white" aria-label="Reels"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><polygon points="10,8 16,12 10,16" fill="#000"/></svg></button>
+<button data-igtab="dm" onclick="igSwitch('dm')" class="ig-nav-btn p-2 text-zinc-200" aria-label="訊息"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+<button data-igtab="search" onclick="igSwitch('search')" class="ig-nav-btn p-2 text-zinc-200" aria-label="搜尋"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+<button data-igtab="profile" onclick="igSwitch('profile')" class="ig-nav-btn p-2" aria-label="個人主頁"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-rose-500 flex items-center justify-center text-[11px] font-black text-white">伍</div></button>
+</nav>
           </section>
 
           <!-- ==================== 4. CALENDAR APP (日曆) ==================== -->
@@ -1106,8 +1099,7 @@
                 </div>
                 <div class="p-3.5 flex items-center justify-between">
                   <div>
-                    <div class="text-[14px] font-medium text-white">顯示桌面測試面板</div>
-                    <div class="text-[11px] text-zinc-400">純淨手機模式可隱藏右側 HUD</div>
+                    <div class="text-[14px] font-medium text-white"></div>
                   </div>
                   <button onclick="togglePureMode()" class="px-3 py-1 rounded-full bg-white/10 text-[12px] font-medium text-white">切換</button>
                 </div>
@@ -1116,20 +1108,7 @@
               <!-- Live Diagnostic Card -->
               <div class="rounded-2xl bg-[#1c1c1e] p-4 space-y-2.5 border border-rose-500/20">
                 <div class="flex items-center justify-between">
-                  <span class="text-[13px] font-bold text-rose-300">隱藏數值：風紀支配度</span>
-                  <span id="settingsDomVal" class="text-[15px] font-extrabold text-rose-400">5%</span>
-                </div>
-                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                  <div id="settingsDomBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-500" style="width"></div>
-                </div>
-                <div class="text-[11.5px] text-zinc-400 leading-relaxed">
-                  提示：出「毅進華」相關投稿會令數值大幅上升（+12%）；就算選擇「唔出」，亦會悄悄上升（+4%）。
-                </div>
-                <div id="settingsStats" class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center text-[11px]"></div>
-              </div>
-
-              <button onclick="promptReset()" class="w-full py-3 rounded-2xl bg-[#2a1519] hover:bg-[#3a1a20] text-[#ff453a] font-bold text-[14px] border border-[#ff453a]/25 transition">
-                重設遊戲存檔
+                  <span class="text-[13px] font-bold text-rose-300">重設遊戲存檔
               </button>
             </div>
           </section>
@@ -2999,7 +2978,7 @@
       playSfx('tap');
       openSheet('重設星期一存檔？', `
         <p class="text-[13.5px] text-zinc-300 leading-relaxed pb-2">
-          將會清除你目前嘅投稿篩選進度、IG 留言同異常紀錄紀錄，重新由星期一 21:47 開始。
+          將會清除你目前嘅投稿篩選進度、IG 留言同異常紀錄，重新由星期一 21:47 開始。
         </p>
       `, `
         <div class="grid grid-cols-2 gap-2.5">
@@ -3039,9 +3018,9 @@
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2314-g9m6 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
+<!-- pd-20270102-2321-a3f7 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
 <button style="background:none;border:0;color:#fff;font-size:20px">▢</button>
 <button onclick="if(typeof openApp==='function')openApp('home')" style="background:none;border:0;color:#fff;font-size:20px">○</button>
 <button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button></nav><script>document.addEventListener('click',e=>{const st=e.target.closest&&e.target.closest('button');if(st&&/限時動態|hk_foodie|school_life|prefect_wat/.test(st.textContent)){st.style.filter='grayscale(1)';st.style.opacity='.55'}const t=e.target;if(t.textContent.trim()==='♡'||t.textContent.trim()==='♥'){t.textContent=t.textContent.trim()==='♡'?'♥':'♡';t.style.color=t.textContent==='♥'?'#ff3040':''}
-const h=t.closest&&t.closest('div');if(h&&/投稿須知|失物認領|校規警告|Q&A/.test(h.textContent)&&h.textContent.length<30){alert(h.textContent.trim())}})</script></body>
+const h=t.closest&&t.closest('div');if(h&&/投稿須知|失物認領|校規警告|Q&A/.test(h.textContent)&&h.textContent.length<30){alert(h.textContent.trim())}})</script><script>document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('div,button');if(!el)return;if(/student_a|unknown_09_it/.test(el.textContent)&&el.textContent.length<80&&typeof openDmThread==='function')openDmThread();if(el.getAttribute&&el.getAttribute('aria-label')==='首頁'&&typeof igSwitch==='function')igSwitch('feed')})</script></body>
 </html>
