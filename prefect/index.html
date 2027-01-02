@@ -50,8 +50,8 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
-      width: 100%;
+      height;
+      width;
       overflow: hidden;
       background: #07070b;
       color: var(--ig-text);
@@ -68,12 +68,12 @@
     }
 
     /* Realistic iPhone 16 Pro Shell on desktop; full-bleed on mobile */
-    .phone-wrap{width:100vw;height:calc(100dvh - 52px)}
+    .phone-wrap{width:100vw;height:calc(100dvh - 52px);margin:0;padding:0} body{margin:0!important;padding:0!important} .phone-shell{height!important}
     .phone-shell {
       position: relative;
-      width: 100%;
+      width;
       height: 100dvh;
-      max-width: 100%;
+      max-width;
       background: #000;
       overflow: hidden;
       display: flex;
@@ -200,7 +200,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       transform: translateY(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: 82%;
+      max-height;
       display: flex;
       flex-direction: column;
     }
@@ -214,7 +214,7 @@
     .tell-card-stage {
       position: relative;
       height: 365px;
-      width: 100%;
+      width;
     }
     .tell-card {
       position: absolute;
@@ -263,8 +263,8 @@
        ============================================================ */
     .carousel-track {
       display: flex;
-      height: 100%;
-      width: 100%;
+      height;
+      width;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
@@ -273,8 +273,8 @@
     }
     .carousel-slide {
       flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
+      width;
+      height;
     }
 
     .secrets-paper {
@@ -293,8 +293,8 @@
     }
     .heart-burst {
       position: absolute;
-      left: 50%;
-      top: 50%;
+      left;
+      top;
       pointer-events: none;
       animation: heartPop 0.78s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
       filter: drop-shadow(0 10px 24px rgba(255, 48, 64, 0.45));
@@ -348,8 +348,8 @@
 
     /* Story viewer progress bar fill */
     @keyframes storyFill {
-      from { width: 0%; }
-      to { width: 100%; }
+      from { width; }
+      to { width; }
     }
     .story-bar-active {
       animation: storyFill 5s linear forwards;
@@ -388,7 +388,7 @@
         transparent 3px
       );
     }
-  </style>
+  [class*="bottom-0"]{bottom:52px!important} .sheet,.modal{padding-bottom:64px} </style>
 </head>
 <body class="stage-bg">
 
@@ -419,7 +419,7 @@
           <span id="hudProgressText" class="font-semibold text-white">0 / 14 篇</span>
         </div>
         <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-          <div id="hudProgressBar" class="h-full bg-gradient-to-r from-indigo-400 to-fuchsia-400 transition-all duration-300" style="width: 0%"></div>
+          <div id="hudProgressBar" class="h-full bg-gradient-to-r from-indigo-400 to-fuchsia-400 transition-all duration-300" style="width"></div>
         </div>
 
         <div class="pt-1 border-t border-white/10">
@@ -428,7 +428,7 @@
             <span id="hudDomText" class="font-bold text-rose-400">5%</span>
           </div>
           <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mt-1.5">
-            <div id="hudDomBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-500" style="width: 5%"></div>
+            <div id="hudDomBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-500" style="width"></div>
           </div>
           <p id="hudDomNote" class="text-[11px] text-zinc-400 mt-1.5">系統正常，暫未偵測到異常訪問。</p>
         </div>
@@ -498,7 +498,7 @@
             <!-- Battery pill SVG -->
             <div class="flex items-center gap-[1px]">
               <div class="w-[22px] h-[11px] rounded-[3.5px] border border-white/45 p-[1.5px] flex items-center">
-                <div class="h-full rounded-[1.5px] bg-white" style="width: 87%"></div>
+                <div class="h-full rounded-[1.5px] bg-white" style="width"></div>
               </div>
               <div class="w-[1.5px] h-[4px] bg-white/45 rounded-r"></div>
             </div>
@@ -723,7 +723,7 @@
                   </button>
                 </div>
                 <div class="w-full h-1 bg-white/[0.07] rounded-full overflow-hidden">
-                  <div id="tellProgressFill" class="h-full bg-gradient-to-r from-[#ff2e63] to-[#8b5cf6] transition-all duration-300" style="width: 0%"></div>
+                  <div id="tellProgressFill" class="h-full bg-gradient-to-r from-[#ff2e63] to-[#8b5cf6] transition-all duration-300" style="width"></div>
                 </div>
               </div>
             </div>
@@ -1041,11 +1041,11 @@
               <div class="space-y-2 pt-2">
                 <div class="text-[12px] font-bold text-zinc-500 uppercase tracking-wider px-1">即將到來（未解鎖）</div>
                 <div class="rounded-2xl bg-[#161618] p-3 flex items-center justify-between opacity-70">
-                  <span class="text-[13px] text-zinc-300">星期二 · 訓導室例會</span>
+                  <span class="text-[13px] text-zinc-300">星期二 · ？？？</span>
                   <span class="text-[11px] text-zinc-500">🔒 未解鎖</span>
                 </div>
                 <div class="rounded-2xl bg-[#161618] p-3 flex items-center justify-between opacity-70">
-                  <span class="text-[13px] text-zinc-300">星期四 · 後援會成立？</span>
+                  <span class="text-[13px] text-zinc-300">星期四 · ？？？</span>
                   <span class="text-[11px] text-zinc-500">🔒 未解鎖</span>
                 </div>
               </div>
@@ -1126,7 +1126,7 @@
                   <span id="settingsDomVal" class="text-[15px] font-extrabold text-rose-400">5%</span>
                 </div>
                 <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                  <div id="settingsDomBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-500" style="width: 5%"></div>
+                  <div id="settingsDomBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-500" style="width"></div>
                 </div>
                 <div class="text-[11.5px] text-zinc-400 leading-relaxed">
                   提示：出「毅進華」相關投稿會令數值大幅上升（+12%）；就算選擇「唔出」，亦會悄悄上升（+4%）。
@@ -1206,7 +1206,7 @@
             <div id="uploadSub" class="text-[12px] text-zinc-400 mt-1">生成多圖輪播卡片中…</div>
           </div>
           <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
-            <div id="uploadBar" class="h-full bg-gradient-to-r from-[#feda75] via-[#d62976] to-[#4f5bd5] transition-all duration-300" style="width: 15%"></div>
+            <div id="uploadBar" class="h-full bg-gradient-to-r from-[#feda75] via-[#d62976] to-[#4f5bd5] transition-all duration-300" style="width"></div>
           </div>
         </div>
 
@@ -3045,9 +3045,9 @@
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2305-s2w8 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
+<!-- pd-20270102-2310-z6p1 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
 <button style="background:none;border:0;color:#fff;font-size:20px">▢</button>
 <button onclick="if(typeof openApp==='function')openApp('home')" style="background:none;border:0;color:#fff;font-size:20px">○</button>
-<button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button></nav><script>document.addEventListener('click',e=>{const t=e.target;if(t.textContent.trim()==='♡'||t.textContent.trim()==='♥'){t.textContent=t.textContent.trim()==='♡'?'♥':'♡';t.style.color=t.textContent==='♥'?'#ff3040':''}
+<button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button></nav><script>document.addEventListener('click',e=>{const st=e.target.closest&&e.target.closest('button');if(st&&/限時動態|hk_foodie|school_life|prefect_wat/.test(st.textContent)){st.style.filter='grayscale(1)';st.style.opacity='.55'}const t=e.target;if(t.textContent.trim()==='♡'||t.textContent.trim()==='♥'){t.textContent=t.textContent.trim()==='♡'?'♥':'♡';t.style.color=t.textContent==='♥'?'#ff3040':''}
 const h=t.closest&&t.closest('div');if(h&&/投稿須知|失物認領|校規警告|Q&A/.test(h.textContent)&&h.textContent.length<30){alert(h.textContent.trim())}})</script></body>
 </html>
