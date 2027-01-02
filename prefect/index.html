@@ -50,8 +50,8 @@
     html, body {
       margin: 0;
       padding: 0;
-      height;
-      width;
+      height: 100%;
+      width: 100%;
       overflow: hidden;
       background: #07070b;
       color: var(--ig-text);
@@ -68,12 +68,12 @@
     }
 
     /* Realistic iPhone 16 Pro Shell on desktop; full-bleed on mobile */
-    .phone-wrap{width:100vw;height:calc(100dvh - 52px);margin:0;padding:0} body{margin:0!important;padding:0!important} .phone-shell{height!important}
+    .phone-wrap{width:100vw;height:100dvh;margin:0;padding:0;display:flex;justify-content:center}
     .phone-shell {
       position: relative;
-      width;
-      height: 100dvh;
-      max-width;
+      width: 100%;
+      height: 100%;
+      max-width: 480px;
       background: #000;
       overflow: hidden;
       display: flex;
@@ -114,7 +114,7 @@
     .ios-icon {
       width: 60px;
       height: 60px;
-      border-radius: 15px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -200,7 +200,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       transform: translateY(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height;
+      max-height: 88%;
       display: flex;
       flex-direction: column;
     }
@@ -214,7 +214,7 @@
     .tell-card-stage {
       position: relative;
       height: 365px;
-      width;
+      width: 100%;
     }
     .tell-card {
       position: absolute;
@@ -263,8 +263,8 @@
        ============================================================ */
     .carousel-track {
       display: flex;
-      height;
-      width;
+      height: 100%;
+      width: 100%;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
@@ -273,8 +273,8 @@
     }
     .carousel-slide {
       flex: 0 0 100%;
-      width;
-      height;
+      width: 100%;
+      height: 100%;
     }
 
     .secrets-paper {
@@ -316,12 +316,12 @@
     /* Subtle iOS notification banner dropping from top */
     .ios-banner {
       position: absolute;
-      top: 10px;
+      top: 44px;
       left: 12px;
       right: 12px;
       z-index: 90;
-      border-radius: 22px;
-      background: rgba(34, 34, 38, 0.9);
+      border-radius: 18px;
+      background: rgba(34, 34, 38, 0.92);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -403,71 +403,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
        ============================================================ -->
   <div class="w-full flex items-start justify-center overflow-hidden" style="height:calc(100dvh - 52px)">
 
-    <!-- DESKTOP LEFT/SIDE COMPANION HUD (Hidden on mobile & in Pure Mode) -->
-    <aside id="desktopHud" class="hidden flex-col w-72 shrink-0 rounded-3xl border border-white/10 bg-black/45 backdrop-blur-xl p-5 shadow-2xl gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 rounded-full bg-rose-500/15 border border-rose-500/30 px-3 py-1 text-[11px] font-semibold text-rose-300 mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
-          解謎原型 GUI 擬真升級版
-        </div>
-        <h1 class="text-xl font-bold tracking-tight text-white">風紀大人纏上我</h1>
-        <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-          你係 <span class="text-white font-semibold">@ngkee_secrets_</span> Admin。處理今日匿名投稿箱嘅 14 篇投稿，決定邊啲出 post、邊啲靜靜雞刪走……留意某啲人好似一路望住你。
-        </p>
-      </div>
 
-      <!-- Subtle Game Telemetry Card -->
-      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 space-y-3">
-        <div class="flex items-center justify-between text-xs">
-          <span class="text-zinc-400">目前進度</span>
-          <span id="hudProgressText" class="font-semibold text-white">0 / 14 篇</span>
-        </div>
-        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-          <div id="hudProgressBar" class="h-full bg-gradient-to-r from-indigo-400 to-fuchsia-400 transition-all duration-300" style="width"></div>
-        </div>
-
-        <div class="pt-1 border-t border-white/10">
-          <div class="flex items-center justify-between text-xs">
-            
-        </div>
-      </div>
-
-      <!-- Quick Controls -->
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <button onclick="toggleSound()" id="hudSoundBtn" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 transition font-medium">
-          <span id="hudSoundIcon">🔊</span>
-          <span>音效：開</span>
-        </button>
-        <button onclick="togglePureMode()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 transition font-medium">
-          <span>📱</span>
-          <span>純淨模式</span>
-        </button>
-      </div>
-
-      <!-- Quick Jump Shortcuts -->
-      <div class="space-y-1.5 pt-1 border-t border-white/10">
-        <div class="text-[11px] text-zinc-500 font-medium px-1">快速預覽畫面</div>
-        <div class="grid grid-cols-2 gap-1.5 text-xs">
-          <button onclick="openApp('home')" class="text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-300 transition">🏠 主畫面</button>
-          <button onclick="openApp('inbox')" class="text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-300 transition">✉️ 匿名投稿箱</button>
-          <button onclick="openApp('ig', 'feed')" class="text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-300 transition">📸 IG 動態</button>
-          <button onclick="openApp('ig', 'dm')" class="text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-zinc-300 transition">💬 IG 訊息</button>
-        </div>
-      </div>
-
-      <button onclick="promptReset()" class="w-full py-2.5 rounded-xl text-xs font-medium text-zinc-400 hover:text-rose-300 hover:bg-rose-500/10 border border-white/5 transition">
-        ↺ 重設星期一存檔
-      </button>
-
-      <div class="text-[11px] text-zinc-500 leading-relaxed">
-        操作貼士：投稿箱可<b class="text-zinc-300">左右拖曳</b>或按鍵決定；IG 貼文可<b class="text-zinc-300">雙擊讚好</b>及<b class="text-zinc-300">橫向滑動轉頁</b>；點擊底部白條隨時返主畫面。
-      </div>
-    </aside>
-
-    <!-- Floating chip to restore companion HUD when Pure Mode is active on desktop -->
-    <button id="pureModeRestoreBtn" onclick="togglePureMode()" class="hidden fixed top-4 right-4 z-50 px-3.5 py-2 rounded-full bg-black/75 border border-white/15 backdrop-blur-md text-xs text-white font-medium hover:bg-black/90 transition shadow-lg">
-      顯示測試面板
-    </button>
 
     <!-- ============================================================
          IPHONE SHELL CONTAINER
@@ -476,7 +412,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       <div id="phoneShell" class="phone-shell">
 
         <!-- iOS TOP STATUS BAR & DYNAMIC ISLAND (Always pinned on top) -->
-        <header id="iosStatusBar" class="relative z-40 h-11 px-6 flex items-center justify-between text-[13px] font-semibold text-white shrink-0 select-none pointer-events-none">
+        <header id="androidStatusBar" class="relative z-40 h-9 px-4 bg-black flex items-center justify-between text-[13px] font-semibold text-white shrink-0 select-none pointer-events-none">
           <span id="statusClock" class="tracking-tight w-14">21:47</span>
           
           <div class="flex items-center justify-end gap-1.5 w-14">
@@ -496,7 +432,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
             <!-- Battery pill SVG -->
             <div class="flex items-center gap-[1px]">
               <div class="w-[22px] h-[11px] rounded-[3.5px] border border-white/45 p-[1.5px] flex items-center">
-                <div class="h-full rounded-[1.5px] bg-white" style="width"></div>
+                <div class="h-full rounded-[1.5px] bg-white" style="width:72%"></div>
               </div>
               <div class="w-[1.5px] h-[4px] bg-white/45 rounded-r"></div>
             </div>
@@ -619,26 +555,26 @@ input[type=checkbox]{accent-color:#8ab4f8}
                   <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
                   <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
                 </div>
-                <div class="rounded-[28px] bg-white/[0.14] backdrop-blur-2xl border border-white/15 p-3 flex items-center justify-around shadow-2xl">
-                  <button onclick="openApp('inbox')" class="ios-icon !w-[54px] !h-[54px] !rounded-[14px] bg-gradient-to-br from-[#ff3b72] to-[#7c3aed]" title="匿名投稿箱">
+                <div class="p-3 flex items-center justify-around">
+                  <button onclick="openApp('inbox')" class="ios-icon !w-[54px] !h-[54px] !rounded-full bg-gradient-to-br from-[#ff3b72] to-[#7c3aed]" title="匿名投稿箱">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3v-3H6a2 2 0 0 1-2-2V6z"/>
                     </svg>
                   </button>
-                  <button onclick="openApp('ig', 'feed')" class="ios-icon !w-[54px] !h-[54px] !rounded-[14px] bg-ig-grad" title="Instagram">
+                  <button onclick="openApp('ig', 'feed')" class="ios-icon !w-[54px] !h-[54px] !rounded-full bg-ig-grad" title="Instagram">
                     <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="3" y="3" width="18" height="18" rx="5"/>
                       <circle cx="12" cy="12" r="4"/>
                       <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
                     </svg>
                   </button>
-                  <button onclick="openApp('ig', 'dm')" class="ios-icon !w-[54px] !h-[54px] !rounded-[14px] bg-gradient-to-br from-[#4f46e5] to-[#0ea5e9]" title="訊息">
+                  <button onclick="openApp('ig', 'dm')" class="ios-icon !w-[54px] !h-[54px] !rounded-full bg-gradient-to-br from-[#4f46e5] to-[#0ea5e9]" title="訊息">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M22 2L11 13"/>
                       <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
                     </svg>
                   </button>
-                  <button onclick="openApp('notes')" class="ios-icon !w-[54px] !h-[54px] !rounded-[14px] bg-[#ffcc00]" title="備忘錄">
+                  <button onclick="openApp('notes')" class="ios-icon !w-[54px] !h-[54px] !rounded-full bg-[#ffcc00]" title="備忘錄">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                       <path d="M14 2v6h6M8 13h8M8 17h5"/>
@@ -721,7 +657,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
                   </button>
                 </div>
                 <div class="w-full h-1 bg-white/[0.07] rounded-full overflow-hidden">
-                  <div id="tellProgressFill" class="h-full bg-gradient-to-r from-[#ff2e63] to-[#8b5cf6] transition-all duration-300" style="width"></div>
+                  <div id="tellProgressFill" class="h-full bg-gradient-to-r from-[#ff2e63] to-[#8b5cf6] transition-all duration-300" style="width:0%"></div>
                 </div>
               </div>
             </div>
@@ -773,7 +709,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
               <div class="px-3.5 pt-2 pb-2.5 bg-black shrink-0 border-b border-white/[0.06]">
                 <div class="relative flex items-center">
                   <svg class="absolute left-3.5 text-zinc-400 pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                  <input id="igSearchInput" type="text" placeholder="搜尋（試下：毅進華、訓導、IT風紀）" oninput="renderSearchResults(this.value)" class="w-full h-9 bg-[#262626] text-[14px] text-white placeholder-zinc-400 rounded-xl pl-10 pr-8 outline-none focus:ring-1 focus:ring-white/25" />
+                  <input id="igSearchInput" type="text" placeholder="搜尋（試下：毅進華、訓導、舊Admin）" oninput="renderSearchResults(this.value)" class="w-full h-9 bg-[#262626] text-[14px] text-white placeholder-zinc-400 rounded-xl pl-10 pr-8 outline-none focus:ring-1 focus:ring-white/25" />
                   <button id="igSearchClear" onclick="clearSearch()" class="hidden absolute right-2.5 text-zinc-400 hover:text-white p-1">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
                   </button>
@@ -783,7 +719,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
                   <button onclick="setSearch('毅進華')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">毅進華</button>
                   <button onclick="setSearch('訓導老師')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">訓導老師</button>
                   <button onclick="setSearch('後援會')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">後援會</button>
-                  <button onclick="setSearch('IT風紀')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">IT風紀</button>
+                  <button onclick="setSearch('舊Admin')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">舊Admin</button>
                   <button onclick="setSearch('魚蛋')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-white/[0.08] text-zinc-200 hover:bg-white/15 transition">魚蛋</button>
                 </div>
               </div>
@@ -968,12 +904,12 @@ input[type=checkbox]{accent-color:#8ab4f8}
               </div>
             </div>
 
-            <!-- IG NAV --><nav class="bg-black border-t border-white/[0.1] flex items-center justify-around shrink-0 z-30" style="height:64px;padding-bottom:8px">
+            <!-- IG NAV --><nav id="igBottomNav" class="bg-black border-t border-white/[0.1] flex items-center justify-around shrink-0 z-30" style="height:56px">
 <button data-igtab="feed" onclick="igSwitch('feed')" class="ig-nav-btn p-2 text-white" aria-label="首頁"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
-<button data-igtab="reels" onclick="igSwitch('reels')" class="ig-nav-btn px-5 py-2 rounded-full bg-zinc-800 text-white" aria-label="Reels"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><polygon points="10,8 16,12 10,16" fill="#000"/></svg></button>
+<button data-igtab="reels" onclick="igSwitch('reels')" class="ig-nav-btn p-2 text-zinc-200" aria-label="Reels"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><polygon points="10,8 16,12 10,16" fill="#000"/></svg></button>
 <button data-igtab="dm" onclick="igSwitch('dm')" class="ig-nav-btn p-2 text-zinc-200" aria-label="訊息"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
 <button data-igtab="search" onclick="igSwitch('search')" class="ig-nav-btn p-2 text-zinc-200" aria-label="搜尋"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
-<button data-igtab="profile" onclick="igSwitch('profile')" class="ig-nav-btn p-2" aria-label="個人主頁"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-rose-500 flex items-center justify-center text-[11px] font-black text-white">伍</div></button>
+<button data-igtab="profile" onclick="igSwitch('profile')" class="ig-nav-btn p-2" aria-label="個人主頁"><div id="navProfAvatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-rose-500 flex items-center justify-center text-[11px] font-black text-white">伍</div></button>
 </nav>
           </section>
 
@@ -1056,7 +992,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
                 <p class="text-[13px] text-zinc-300 leading-relaxed pt-1">
                   1. 唔好洩露自己真實班別。<br/>
                   2. 每晚整理 1 次 匿名投稿箱，唔好出人身攻擊。<br/>
-                  3. 聽講 <span class="text-rose-300">IT風紀</span> 之前負責校內 Wi-Fi Log，但唔知仲喺唔喺度……
+                  3. 呢份守則係上一任<span class="text-rose-300">舊Admin</span>留低俾我嘅，佢之前負責校內 Wi-Fi Log，而家唔知仲喺唔喺度……
                 </p>
               </div>
               <div class="rounded-2xl bg-[#1c1c1e] p-4 space-y-1.5 border border-white/[0.06]">
@@ -1097,27 +1033,27 @@ input[type=checkbox]{accent-color:#8ab4f8}
                     <span class="w-6 h-6 rounded-full bg-white shadow"></span>
                   </button>
                 </div>
-                <div class="p-3.5 flex items-center justify-between">
-                  <div>
-                    <div class="text-[14px] font-medium text-white"></div>
-                  </div>
-                  <button onclick="togglePureMode()" class="px-3 py-1 rounded-full bg-white/10 text-[12px] font-medium text-white">切換</button>
-                </div>
               </div>
 
-              <!-- Live Diagnostic Card -->
               <div class="rounded-2xl bg-[#1c1c1e] p-4 space-y-2.5 border border-rose-500/20">
                 <div class="flex items-center justify-between">
-                  <span class="text-[13px] font-bold text-rose-300">重設遊戲存檔
+                  <span class="text-[13px] font-bold text-rose-300">重設遊戲存檔</span>
+                  <button onclick="promptReset()" class="px-3.5 py-1.5 rounded-full bg-[#ff3b30] text-white text-[12px] font-bold">重設</button>
+                </div>
+                <p class="text-[11.5px] text-zinc-400 leading-relaxed">清除投稿篩選進度、IG 留言同異常紀錄，重新由星期一開始。</p>
+              </div>
+              <div class="text-center text-[11px] text-zinc-500 pt-1">v0.0.2-alpha · 02/01/2027<br/>更新日誌：優化 IG 介面、私訊與動態體驗</div>
             </div>
           </section>
 
         </main>
 
-        <!-- iOS HOME INDICATOR BAR (Click/tap to return to Home Screen) -->
-        <div class="h-6 bg-black/95 shrink-0 flex items-center justify-center z-40">
-          
-        </div>
+        <!-- Android three-button navigation -->
+        <nav id="androidNav" class="h-[52px] bg-black shrink-0 flex items-center justify-around z-40 border-t border-white/[0.08]" aria-label="Android 導航列">
+          <button onclick="showToast('冇其他開緊嘅程式')" class="w-16 h-full text-white/90 text-[19px]" aria-label="最近使用">▢</button>
+          <button onclick="openApp('home')" class="w-16 h-full text-white/90 text-[19px]" aria-label="主畫面">○</button>
+          <button onclick="androidBack()" class="w-16 h-full text-white/90 text-[22px]" aria-label="返回">◁</button>
+        </nav>
 
         <!-- ============================================================
              IN-PHONE MODALS & BOTTOM SHEETS
@@ -1178,7 +1114,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
             <div id="uploadSub" class="text-[12px] text-zinc-400 mt-1">生成多圖輪播卡片中…</div>
           </div>
           <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
-            <div id="uploadBar" class="h-full bg-gradient-to-r from-[#feda75] via-[#d62976] to-[#4f5bd5] transition-all duration-300" style="width"></div>
+            <div id="uploadBar" class="h-full bg-gradient-to-r from-[#feda75] via-[#d62976] to-[#4f5bd5] transition-all duration-300" style="width:0%"></div>
           </div>
         </div>
 
@@ -1207,12 +1143,12 @@ input[type=checkbox]{accent-color:#8ab4f8}
       { id: 't11', text: '其實有位訓導老師follow咗secrets 😍', age: '1d', tag: '異常', hint: '⚠️ 警告：你主頁粉絲列表中疑似存在監察帳號', suspect: true },
       { id: 't12', text: '聖誕show邊個表演最好睇', age: '3d', tag: '活動', hint: '裝置：iOS Safari' },
       { id: 't13', text: '毅進華師兄收手機嗰陣好有威嚴，負責又公正✨', age: '1d', tag: '風紀', hint: '⚠️ 異常：發送者打字間隔僅 0.3 秒（疑似複製貼上）', suspect: true, prefect: true },
-      { id: 't14', text: '有冇人知IT風紀仲存唔存在', age: '3d', tag: '謎團', hint: '⚠️ 系統記錄：此投稿曾被系統自動標記「勿轉發」', suspect: true }
+      { id: 't14', text: '有冇人知舊Admin仲存唔存在', age: '3d', tag: '謎團', hint: '⚠️ 系統記錄：此投稿曾被系統自動標記「勿轉發」', suspect: true }
     ];
 
     const COMMUNITY_GOSSIP = [
       { user: '匿名同學 · B座', age: '18m', text: '今日小息有人見到風紀隊個簿仔寫住「IG Page」，係咪要捉Admin？', likes: 27 },
-      { user: '匿名同學 · Canteen', age: '1h', text: '好耐冇見IT風紀喇，聽講上年幫學校整完Wi-Fi就消失咗。', likes: 14 },
+      { user: '匿名同學 · Canteen', age: '1h', text: '好耐冇見舊Admin喇，聽講上年幫學校整完Wi-Fi就消失咗。', likes: 14 },
       { user: '匿名同學 · 4樓', age: '3h', text: '我覺得最近啲講毅進華師兄嘅post語氣好怪，似係同一個人寫……', likes: 41 },
       { user: '匿名同學 · 地下', age: '5h', text: '魚蛋加到十二蚊粒不如去搶。', likes: 89 }
     ];
@@ -1233,7 +1169,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       { key: '毅進華', title: '毅進華', sub: '高年級風紀師兄 · 最近被多次匿名投稿', badge: '風紀名單', color: 'from-rose-600 to-purple-800', icon: '華' },
       { key: '訓導老師', title: '訓導老師', sub: '傳聞已暗中追蹤 @ngkee_secrets_', badge: '監察中', color: 'from-amber-600 to-stone-800', icon: '訓' },
       { key: '後援會', title: '毅進華師兄後援會', sub: '星期四後出現 · 目前 0 帖子', badge: '未建立', color: 'from-pink-600 to-rose-900', icon: '援' },
-      { key: 'IT風紀', title: 'IT風紀', sub: '負責校內網絡與舊版系統 · 狀態不明', badge: '機密檔案', color: 'from-cyan-700 to-slate-900', icon: 'IT' },
+      { key: '舊Admin', title: '舊Admin', sub: '負責校內網絡與舊版系統 · 狀態不明', badge: '機密檔案', color: 'from-cyan-700 to-slate-900', icon: 'IT' },
       { key: '魚蛋', title: '#小食部魚蛋加價', sub: '89 則討論 · 熱門校園話題', badge: '標籤', color: 'from-orange-500 to-amber-700', icon: '#' }
     ];
 
@@ -1333,6 +1269,21 @@ input[type=checkbox]{accent-color:#8ab4f8}
       }
     };
 
+    const HIGHLIGHTS_DATA = {
+      rules: { user: 'ngkee_secrets_', time: '精選動態', avatarBg: 'from-[#191c33] to-[#3a162b]', glyph: '伍', slides: [
+        { bg: 'linear-gradient(155deg,#181c36,#4a1d3d)', headline: '投稿須知', sub: '匿名投稿，唔好人身攻擊，唔好冒認老師或風紀隊。' },
+        { bg: 'linear-gradient(155deg,#1f1024,#111827)', headline: '出唔出由 Admin 決定', sub: '刪走嘅投稿唔會公開，但系統會留低記錄。' } ] },
+      lost: { user: 'ngkee_secrets_', time: '精選動態', avatarBg: 'from-[#191c33] to-[#3a162b]', glyph: '伍', slides: [
+        { bg: 'linear-gradient(155deg,#172554,#0f172a)', headline: '失物認領', sub: '遺失物品請去校務處登記，唔好喺投稿度留個人電話。' },
+        { bg: 'linear-gradient(155deg,#111827,#1e293b)', headline: '今週失物', sub: '小食部附近有人執到一張小卡，失主請私訊 Admin。' } ] },
+      warning: { user: 'ngkee_secrets_', time: '精選動態', avatarBg: 'from-[#191c33] to-[#3a162b]', glyph: '伍', slides: [
+        { bg: 'linear-gradient(155deg,#450a0a,#111827)', headline: '校規警告', sub: '午膳時間唔准用手機，風紀會巡查各班房。' },
+        { bg: 'linear-gradient(155deg,#1c0b12,#09090b)', headline: '保持紀律', sub: '巡查時間唔會預先公布。' } ] },
+      qa: { user: 'ngkee_secrets_', time: '精選動態', avatarBg: 'from-[#191c33] to-[#3a162b]', glyph: '伍', slides: [
+        { bg: 'linear-gradient(155deg,#312e81,#111827)', headline: 'Q&A', sub: '投稿幾耐出？每晚整理一次，睇 Admin 篩選進度。' },
+        { bg: 'linear-gradient(155deg,#111827,#312e81)', headline: '點解我嗰篇冇出？', sub: '可能涉及人身攻擊，或者……有人唔想佢出。' } ] }
+    };
+
     const DEFAULT_STATE = () => ({
       i: 0,                  // Current index in TELL_POSTS
       dom: 5,                // Hidden Prefect Domination %
@@ -1359,6 +1310,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       unreadNotifs: true,
       unreadDmReq: true,
       hintsViewed: [],
+      seenStories: {},
       threads: {
         student_a: {
           name: 'student_a',
@@ -1403,6 +1355,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
     let storyTimer = null;
     let activeStoryKey = null;
     let activeStorySlide = 0;
+    let sheetStack = [];
 
     function loadState() {
       try {
@@ -1499,17 +1452,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       syncPureMode();
     }
 
-    function syncPureMode() {
-      const hud = document.getElementById('desktopHud');
-      const restore = document.getElementById('pureModeRestoreBtn');
-      if (state.pureMode) {
-        hud.classList.add('lg:!hidden');
-        restore.classList.remove('hidden');
-      } else {
-        hud.classList.remove('lg:!hidden');
-        restore.classList.add('hidden');
-      }
-    }
+    function syncPureMode() { /* desktop test panel removed */ }
 
     /* ============================================================
        3. APP NAVIGATION & GLOBAL SYNC
@@ -1571,7 +1514,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
 
       document.getElementById('widgetBadge').textContent = rem > 0 ? `${rem} 待審` : (state.mondayPublished ? '已出post' : '待發布');
       document.getElementById('widgetQueued').textContent = `已揀選：${state.publishedQueue.length} 篇`;
-      document.getElementById('widgetDomPill').textContent = `：${state.dom}%`;
+      document.getElementById('widgetDomPill').textContent = '';
       document.getElementById('widgetSummary').textContent = rem > 0
         ? `「仲有 ${rem} 篇匿名投稿未審，撳入去決定星期一出邊啲。」`
         : (state.mondayPublished
@@ -1585,8 +1528,8 @@ input[type=checkbox]{accent-color:#8ab4f8}
 
     function syncHud() {
       const pct = Math.round((state.i / TELL_POSTS.length) * 100);
-      document.getElementById('hudProgressText').textContent = `${state.i} / ${TELL_POSTS.length} 篇`;
-      document.getElementById('hudProgressBar').style.width = `${pct}%`;
+      const hpt=document.getElementById('hudProgressText'); if(hpt) hpt.textContent = `${state.i} / ${TELL_POSTS.length} 篇`;
+      const hpb=document.getElementById('hudProgressBar'); if(hpb) hpb.style.width = `${pct}%`;
 
       const clampedDom = Math.min(100, state.dom);
       const dt=document.getElementById('hudDomText');if(dt)dt.textContent=`${clampedDom}%`;
@@ -2006,7 +1949,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       const storyOrder = ['secrets', 'foodie', 'school', 'watch'];
       document.getElementById('igStoriesRow').innerHTML = storyOrder.map(key => {
         const s = STORIES_DATA[key];
-        const ringClass = s.eerie ? 'story-ring-eerie' : 'story-ring';
+        const ringClass = (state.seenStories && state.seenStories[key]) ? 'story-ring-seen' : (s.eerie ? 'story-ring-eerie' : 'story-ring');
         return `
           <button onclick="openStory('${key}')" class="flex flex-col items-center gap-1.5 shrink-0 w-[68px]">
             <div class="${ringClass}">
@@ -2080,6 +2023,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
         avatarGrad: 'from-amber-500 to-orange-700',
         glyph: '麵',
         caption: '經典強勢回歸！雖然魚蛋又加咗價但個咖喱汁真係無得輸 🍜',
+        commentsCount: 88, sharesCount: 126,
         time: '3 小時前',
         bgStyle: 'background: linear-gradient(155deg,#2a140c 0%,#6c2912 52%,#170a06 100%)',
         art: `<div class="text-center space-y-2 p-6">
@@ -2098,6 +2042,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
         avatarGrad: 'from-sky-500 to-indigo-700',
         glyph: '校',
         caption: '今日放學條走廊特別空，感覺成個星期一都怪怪地。',
+        commentsCount: 31, sharesCount: 54,
         time: '6 小時前',
         bgStyle: 'background: linear-gradient(160deg,#0f172a 0%,#312e81 48%,#4c1d4b 100%)',
         art: `<div class="text-center space-y-2 p-6">
@@ -2140,7 +2085,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
           </div>
 
           <!-- Interactive 4:5 Carousel -->
-          <div id="carouselWrap-${scope}" class="relative aspect-[4/4.2] w-full overflow-hidden secrets-paper select-none" ondblclick="doubleTapLike('monday', this)">
+          <div id="carouselWrap-${scope}" class="relative aspect-[4/4.2] w-full overflow-hidden secrets-paper select-none" style="touch-action:pan-y" ondblclick="doubleTapLike('monday', this)">
             <span id="carouselCounter-${scope}" class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-black/70 text-white text-[12px] font-semibold tracking-wide backdrop-blur-sm">${curIdx + 1}/${slides.length}</span>
 
             <div id="carouselTrack-${scope}" class="carousel-track" style="transform: translateX(-${curIdx * 100}%)">
@@ -2176,14 +2121,14 @@ input[type=checkbox]{accent-color:#8ab4f8}
           <!-- Action Bar + Dots -->
           <div class="px-3.5 pt-2.5 flex items-center justify-between relative">
             <div class="flex items-center gap-4">
-              <button onclick="toggleLikeMonday()" class="active:scale-125 transition" aria-label="讚好">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="${state.mondayLiked ? '#ff3040' : 'none'}" stroke="${state.mondayLiked ? '#ff3040' : 'white'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <button onclick="toggleLikeMonday()" class="flex flex-col items-center gap-0.5 active:scale-125 transition" aria-label="讚好">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="${state.mondayLiked ? '#ff3040' : 'none'}" stroke="${state.mondayLiked ? '#ff3040' : 'white'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="text-[11px] font-semibold text-white">${(state.mondayLikes + (state.mondayLiked ? 1 : 0)).toLocaleString()}</span>
               </button>
-              <button onclick="openCommentsSheet('monday')" class="text-white active:scale-90 transition" aria-label="留言">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <button onclick="openCommentsSheet('monday')" class="flex flex-col items-center gap-0.5 text-white active:scale-90 transition" aria-label="留言">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="text-[11px] font-semibold">${state.mondayComments.length}</span>
               </button>
-              <button onclick="copyProfileLink()" class="text-white active:scale-90 transition" aria-label="分享">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+              <button onclick="copyProfileLink()" class="flex flex-col items-center gap-0.5 text-white active:scale-90 transition" aria-label="分享">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg><span class="text-[11px] font-semibold">440</span>
               </button>
             </div>
 
@@ -2199,7 +2144,6 @@ input[type=checkbox]{accent-color:#8ab4f8}
 
           <!-- Meta, Caption & Comments Preview -->
           <div class="px-3.5 pt-2 text-[13px] space-y-1">
-            <div class="font-bold text-white">${(state.mondayLikes + (state.mondayLiked ? 1 : 0)).toLocaleString()} 個讚好 <span class="text-zinc-500 font-normal ml-2 text-[11.5px]">440 次分享</span></div>
             <div class="leading-snug text-zinc-100">
               <b class="mr-1.5">ngkee_secrets_</b>${escapeHtml(state.mondayCaption).replace(/\n/g, '<br/>')}
             </div>
@@ -2238,14 +2182,14 @@ input[type=checkbox]{accent-color:#8ab4f8}
           </div>
           <div class="px-3.5 pt-2.5 flex items-center justify-between">
             <div class="flex items-center gap-4">
-              <button onclick="toggleFillerLike('${p.key}')" class="active:scale-125 transition">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="${liked ? '#ff3040' : 'none'}" stroke="${liked ? '#ff3040' : 'white'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <button onclick="toggleFillerLike('${p.key}')" class="flex flex-col items-center gap-0.5 active:scale-125 transition">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="${liked ? '#ff3040' : 'none'}" stroke="${liked ? '#ff3040' : 'white'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="text-[11px] font-semibold text-white">${count.toLocaleString()}</span>
               </button>
-              <button onclick="showToast('呢篇貼文嘅留言功能暫停中')" class="text-white">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <button onclick="showToast('呢篇貼文嘅留言功能暫停中')" class="flex flex-col items-center gap-0.5 text-white">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="text-[11px] font-semibold">${p.commentsCount || 0}</span>
               </button>
-              <button onclick="copyProfileLink()" class="text-white">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+              <button onclick="copyProfileLink()" class="flex flex-col items-center gap-0.5 text-white">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg><span class="text-[11px] font-semibold">${p.sharesCount || 0}</span>
               </button>
             </div>
             <button onclick="toggleFillerSave('${p.key}')" class="text-white">
@@ -2253,7 +2197,6 @@ input[type=checkbox]{accent-color:#8ab4f8}
             </button>
           </div>
           <div class="px-3.5 pt-2 text-[13px] space-y-1">
-            <div class="font-bold text-white">${count.toLocaleString()} 個讚好</div>
             <div class="leading-snug text-zinc-100"><b class="mr-1.5">${p.user}</b>${escapeHtml(p.caption)}</div>
             <div class="text-[10.5px] text-zinc-500">${p.time}</div>
           </div>
@@ -2286,6 +2229,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       container.addEventListener('pointerdown', e => {
         if (e.target.closest('button')) return;
         down = true;
+        try { container.setPointerCapture(e.pointerId); } catch (err) {}
         startX = e.clientX;
         dx = 0;
         track.classList.add('dragging');
@@ -2294,6 +2238,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       container.addEventListener('pointermove', e => {
         if (!down) return;
         dx = e.clientX - startX;
+        if (Math.abs(dx) > 8 && e.cancelable) e.preventDefault();
         const base = -(carouselState[scope] || 0) * container.clientWidth;
         track.style.transform = `translateX(${base + dx}px)`;
       });
@@ -2363,7 +2308,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       if (currentIgSub === 'profile') renderProfile();
     }
 
-    function openCommentsSheet() {
+    function openCommentsSheet(replaceCurrent) {
       playSfx('tap');
       const renderCommentsList = () => state.mondayComments.map(c => `
         <div class="flex items-start gap-2.5 py-2.5 border-b border-white/[0.05]">
@@ -2385,7 +2330,8 @@ input[type=checkbox]{accent-color:#8ab4f8}
           <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#191c33] to-[#3a162b] flex items-center justify-center text-[11px] font-black text-white shrink-0">伍</div>
           <input id="adminCommentInput" type="text" placeholder="以 ngkee_secrets_ 身份留言..." class="flex-1 h-9 rounded-full bg-[#262626] px-3.5 text-[13px] text-white placeholder-zinc-400 outline-none focus:ring-1 focus:ring-[#0095f6]"/>
           <button type="submit" class="text-[#0095f6] font-bold text-[13px] px-2">發布</button>
-        </form>`
+        </form>`,
+        !replaceCurrent
       );
     }
 
@@ -2397,7 +2343,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       playSfx('pub');
       state.mondayComments.push({ user: 'ngkee_secrets_', text: txt, time: '剛剛', replies: [] });
       saveState();
-      openCommentsSheet();
+      openCommentsSheet(true);
       if (currentIgSub === 'feed') renderIgFeed();
     }
 
@@ -2439,6 +2385,16 @@ input[type=checkbox]{accent-color:#8ab4f8}
     /* ============================================================
        6. STORIES VIEWER
        ============================================================ */
+    function getStoryData(key) {
+      if (STORIES_DATA[key]) return STORIES_DATA[key];
+      if (key && key.startsWith('hl_')) return HIGHLIGHTS_DATA[key.slice(3)];
+      return null;
+    }
+
+    function openHighlight(key) {
+      openStory('hl_' + key);
+    }
+
     function openStory(key) {
       playSfx('tap');
       activeStoryKey = key;
@@ -2448,7 +2404,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
     }
 
     function renderActiveStory() {
-      const s = STORIES_DATA[activeStoryKey];
+      const s = getStoryData(activeStoryKey);
       if (!s) return closeStory();
       const slide = s.slides[activeStorySlide];
 
@@ -2480,7 +2436,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
     }
 
     function stepStory(dir) {
-      const s = STORIES_DATA[activeStoryKey];
+      const s = getStoryData(activeStoryKey);
       if (!s) return closeStory();
       const next = activeStorySlide + dir;
       if (next < 0) activeStorySlide = 0;
@@ -2504,7 +2460,15 @@ input[type=checkbox]{accent-color:#8ab4f8}
 
     function closeStory() {
       clearTimeout(storyTimer);
+      const s = getStoryData(activeStoryKey);
+      if (s && activeStorySlide >= s.slides.length - 1) {
+        if (!state.seenStories) state.seenStories = {};
+        state.seenStories[activeStoryKey] = true;
+        saveState();
+      }
       document.getElementById('storyModal').classList.add('hidden');
+      if (currentIgSub === 'feed') renderIgFeed();
+      if (currentIgSub === 'profile') renderProfile();
     }
 
     /* ============================================================
@@ -2574,12 +2538,12 @@ input[type=checkbox]{accent-color:#8ab4f8}
         { bg: 'from-fuchsia-800 to-purple-950', label: '聖誕show', icon: 'M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z', sub: '回顧' },
         { bg: 'from-teal-800 to-emerald-950', label: '失物認領', icon: 'M21 16V8l-9-5-9 5v8l9 5 9-5z', sub: '黑遮/小卡' },
         { bg: 'from-sky-800 to-indigo-950', label: '校園廣播', icon: 'M3 11v2h4l5 4V7L7 11H3z', sub: '學生會' },
-        { bg: 'from-zinc-700 to-neutral-950', label: 'Wi-Fi Log', icon: 'M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0', sub: 'IT風紀?', eerie: true },
+        { bg: 'from-zinc-700 to-neutral-950', label: 'Wi-Fi Log', icon: 'M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0', sub: '舊Admin?', eerie: true },
         { bg: 'from-pink-700 to-rose-950', label: '表白牆', icon: 'M12 21s-7-4.5-9-9a5 5 0 0 1 9-5 5 5 0 0 1 9 5c-2 4.5-9 9-9 9z', sub: '3C 12號' },
         { bg: 'from-violet-800 to-slate-950', label: '4B班房', icon: 'M12 2a10 10 0 1 0 10 10', sub: '隔籬聽到' }
       ];
       document.getElementById('igExploreGrid').innerHTML = tiles.map(t => `
-        <button onclick="setSearch('${t.eerie ? 'IT風紀' : '魚蛋'}')" class="relative aspect-square bg-gradient-to-br ${t.bg} flex flex-col items-center justify-center p-2 text-center hover:brightness-110 transition">
+        <button onclick="setSearch('${t.eerie ? '舊Admin' : '魚蛋'}')" class="relative aspect-square bg-gradient-to-br ${t.bg} flex flex-col items-center justify-center p-2 text-center hover:brightness-110 transition">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${t.eerie ? '#fda4af' : 'rgba(255,255,255,0.85)'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${t.icon}"/></svg>
           <span class="text-[11px] font-bold text-white mt-1.5">${t.label}</span>
           <span class="text-[9.5px] text-white/65">${t.sub}</span>
@@ -2659,7 +2623,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       const notes = [
         { glyph: '伍', g: 'from-[#191c33] to-[#3a162b]', note: '今日inbox爆咗', name: '你的便利貼' },
         { glyph: 'A', g: 'from-violet-500 to-fuchsia-600', note: '魚蛋又加價😩', name: 'student_a' },
-        { glyph: '?', g: 'from-zinc-700 to-rose-900', note: '喺度嗎？', name: 'unknown_09' }
+        { glyph: '?', g: 'from-zinc-700 to-rose-900', note: '喺度嗎？', name: 'old_admin' }
       ];
       document.getElementById('dmNotesRow').innerHTML = notes.map(n => `
         <div class="flex flex-col items-center gap-1 shrink-0 w-16">
@@ -2758,6 +2722,10 @@ input[type=checkbox]{accent-color:#8ab4f8}
     }
 
     function sendQuickReply(txt) {
+      const t = state.threads[activeDmId];
+      if (!t) return;
+      if (!(t.replies || []).includes(txt)) return; // already used: do not send again
+      t.replies = t.replies.filter(r => r !== txt);
       document.getElementById('dmChatInput').value = txt;
       sendDmMessage(new Event('submit'));
     }
@@ -2778,7 +2746,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       setTimeout(() => {
         let reply = '收到，聽日再睇。';
         if (activeDmId === 'it_unknown') {
-          reply = txt.includes('IT')
+          reply = (txt.includes('Admin') || txt.includes('邊位'))
             ? '係我。Admin守則係我留低，星期二放學前留意新粉絲。'
             : '唔緊要我邊位，記住有人已經幫你 cap 低咗成個 inbox。';
           triggerGlitch();
@@ -2814,13 +2782,13 @@ input[type=checkbox]{accent-color:#8ab4f8}
       document.getElementById('profFollowingCount').textContent = followingCount;
 
       document.getElementById('profileHighlights').innerHTML = [
-        { label: '投稿須知', icon: '📌' },
-        { label: '失物認領', icon: '🔑' },
-        { label: '校規警告', icon: '⚠️' },
-        { label: 'Q&A', icon: '💬' }
+        { key: 'rules', label: '投稿須知', icon: '📌' },
+        { key: 'lost', label: '失物認領', icon: '🔑' },
+        { key: 'warning', label: '校規警告', icon: '⚠️' },
+        { key: 'qa', label: 'Q&A', icon: '💬' }
       ].map(h => `
-        <button onclick="openStory('secrets')" class="flex flex-col items-center gap-1 shrink-0 w-14">
-          <div class="w-14 h-14 rounded-full bg-[#1c1c1e] border border-white/20 flex items-center justify-center text-[20px]">${h.icon}</div>
+        <button onclick="openHighlight('${h.key}')" class="flex flex-col items-center gap-1 shrink-0 w-14">
+          <div class="w-14 h-14 rounded-full bg-[#1c1c1e] border ${state.seenStories && state.seenStories['hl_' + h.key] ? 'border-zinc-600 opacity-55' : 'border-white/35'} flex items-center justify-center text-[20px]">${h.icon}</div>
           <span class="text-[10.5px] text-zinc-300 truncate w-full text-center">${h.label}</span>
         </button>
       `).join('');
@@ -2897,7 +2865,18 @@ input[type=checkbox]{accent-color:#8ab4f8}
     /* ============================================================
        11. UNIVERSAL SHEETS, TOASTS, BANNERS & CLIPBOARD
        ============================================================ */
-    function openSheet(title, bodyHtml, footerHtml) {
+    function openSheet(title, bodyHtml, footerHtml, pushCurrent) {
+      const backdrop = document.getElementById('sheetBackdrop');
+      if (pushCurrent && backdrop.classList.contains('open')) {
+        sheetStack.push({
+          title: document.getElementById('sheetTitle').textContent,
+          body: document.getElementById('sheetBody').innerHTML,
+          footer: document.getElementById('sheetFooter').innerHTML,
+          footerHidden: document.getElementById('sheetFooter').classList.contains('hidden')
+        });
+      } else if (!pushCurrent) {
+        sheetStack = [];
+      }
       document.getElementById('sheetTitle').textContent = title;
       document.getElementById('sheetBody').innerHTML = bodyHtml;
       const footer = document.getElementById('sheetFooter');
@@ -2910,7 +2889,19 @@ input[type=checkbox]{accent-color:#8ab4f8}
       document.getElementById('sheetBackdrop').classList.add('open');
     }
 
-    function closeSheet() {
+    function closeSheet(force) {
+      if (!force && sheetStack.length) {
+        const prev = sheetStack.pop();
+        document.getElementById('sheetTitle').textContent = prev.title;
+        document.getElementById('sheetBody').innerHTML = prev.body;
+        const footer = document.getElementById('sheetFooter');
+        footer.innerHTML = prev.footer;
+        footer.classList.toggle('hidden', prev.footerHidden);
+        const wrap = document.getElementById('carouselWrap-modal');
+        if (wrap) attachCarouselSwipe(wrap, 'modal', state.publishedQueue.length);
+        return;
+      }
+      sheetStack = [];
       document.getElementById('sheetBackdrop').classList.remove('open');
     }
 
@@ -2947,6 +2938,18 @@ input[type=checkbox]{accent-color:#8ab4f8}
       banner.classList.add('show');
       clearTimeout(bannerTimer);
       bannerTimer = setTimeout(() => banner.classList.remove('show'), 5200);
+    }
+
+    function androidBack() {
+      playSfx('tap');
+      if (!document.getElementById('storyModal').classList.contains('hidden')) return closeStory();
+      if (document.getElementById('sheetBackdrop').classList.contains('open')) return closeSheet();
+      const ig = document.getElementById('view-ig');
+      if (ig && ig.classList.contains('active')) {
+        if (activeDmId) return closeDmChat();
+        if (currentIgSub !== 'feed') return igSwitch('feed');
+      }
+      openApp('home');
     }
 
     function handleBannerClick() {
@@ -2990,7 +2993,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       state = DEFAULT_STATE();
       activeDmId = null;
-      closeSheet();
+      closeSheet(true);
       syncPureMode();
       openApp('home');
       showToast('已重設星期一存檔');
@@ -3016,12 +3019,6 @@ input[type=checkbox]{accent-color:#8ab4f8}
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2338-a9b4 --></div></div></div><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
-<button style="background:none;border:0;color:#fff;font-size:20px">▢</button>
-<button onclick="if(typeof openApp==='function')openApp('home')" style="background:none;border:0;color:#fff;font-size:20px">○</button>
-<button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button></nav><script>document.addEventListener('click',e=>{const st=e.target.closest&&e.target.closest('button');if(st&&/限時動態|hk_foodie|school_life|prefect_wat/.test(st.textContent)){st.style.filter='grayscale(1)';st.style.opacity='.55'}const t=e.target;if(t.textContent.trim()==='♡'||t.textContent.trim()==='♥'){t.textContent=t.textContent.trim()==='♡'?'♥':'♡';t.style.color=t.textContent==='♥'?'#ff3040':''}
-const h=t.closest&&t.closest('div');if(h&&/投稿須知|失物認領|校規警告|Q&A/.test(h.textContent)&&h.textContent.length<30){alert(h.textContent.trim())}})</script><script>document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('div,button');if(!el)return;if(/student_a|old_admin/.test(el.textContent)&&el.textContent.length<80&&typeof openDmThread==='function')openDmThread();if(el.getAttribute&&el.getAttribute('aria-label')==='首頁'&&typeof igSwitch==='function')igSwitch('feed')})</script><script>let __dmSent=new Set();document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&/你邊位|舊Admin/.test(b.textContent)){if(__dmSent.has(b.textContent))e.stopImmediatePropagation();__dmSent.add(b.textContent)}} ,true);
-document.addEventListener('touchstart',e=>{window.__sx=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-(window.__sx||0);if(Math.abs(dx)>50&&typeof carouselMove==='function')carouselMove(dx<0?1:-1)},{passive:true});</script><script>document.addEventListener('click',e=>{const t=e.target.textContent||'';if(/投稿須知|失物認領|校規警告|Q&A/.test(t))alert(t.trim())});</script><script>const HL={'投稿須知':'匿名投稿，唔好人身攻擊，唔好簡體。','失物認領':'遺失物品去校務處登記。','校規警告':'午膳唔准用手機，風紀會巡查。','Q&A':'投稿幾耐出？睇Admin心情。'};document.addEventListener('click',e=>{for(const k in HL)if((e.target.textContent||'').includes(k)){alert(k+'\n'+HL[k]);break}});</script><div id="hlOverlay" style="display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:99999;padding:80px 24px"><button onclick="document.getElementById('hlOverlay').style.display='none'" style="float:right;font-size:28px;background:none;border:none;color:#fff">×</button><h2 id="hlTitle"></h2><p id="hlBody" style="font-size:20px;line-height:1.6"></p></div>
-<script>const HL2={'投稿須知':'匿名投稿，唔好人身攻擊。','失物認領':'遺失物品去校務處。','校規警告':'午膳唔准用手機。','Q&A':'投稿幾耐出？睇Admin。'};document.addEventListener('click',e=>{for(const k in HL2)if((e.target.textContent||'').includes(k)){document.getElementById('hlTitle').textContent=k;document.getElementById('hlBody').textContent=HL2[k];document.getElementById('hlOverlay').style.display='block';break}});</script><script>setInterval(()=>{document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('❤')&&!b.dataset.n){b.dataset.n=1;b.innerHTML+=' <span>194</span>'}})},1000);</script><script>/* final batch: numbers, comment close, android */</script></body>
+<!-- pd-20270102-2345-k7m2 -->
+</body>
 </html>
