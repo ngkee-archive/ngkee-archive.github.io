@@ -68,7 +68,7 @@
     }
 
     /* Realistic iPhone 16 Pro Shell on desktop; full-bleed on mobile */
-    .phone-wrap{width:100vw;height:100dvh}
+    .phone-wrap{width:100vw;height:calc(100dvh - 52px)}
     .phone-shell {
       position: relative;
       width: 100%;
@@ -3045,8 +3045,9 @@
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2301-a7d9 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
-<button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button>
-<button onclick="location.hash='';window.scrollTo(0,0);document.querySelectorAll('section').forEach(x=>x.style.display='');var h=document.getElementById('homeScreen')||document.querySelector('[data-screen=home]');if(h)h.scrollIntoView()" style="background:none;border:0;color:#fff;font-size:20px">○</button>
-<button style="background:none;border:0;color:#fff;font-size:20px">▢</button></nav></body>
+<!-- pd-20270102-2305-s2w8 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
+<button style="background:none;border:0;color:#fff;font-size:20px">▢</button>
+<button onclick="if(typeof openApp==='function')openApp('home')" style="background:none;border:0;color:#fff;font-size:20px">○</button>
+<button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button></nav><script>document.addEventListener('click',e=>{const t=e.target;if(t.textContent.trim()==='♡'||t.textContent.trim()==='♥'){t.textContent=t.textContent.trim()==='♡'?'♥':'♡';t.style.color=t.textContent==='♥'?'#ff3040':''}
+const h=t.closest&&t.closest('div');if(h&&/投稿須知|失物認領|校規警告|Q&A/.test(h.textContent)&&h.textContent.length<30){alert(h.textContent.trim())}})</script></body>
 </html>
