@@ -31,21 +31,20 @@
 <div class="status"><span>星期一 21:47</span><span>87%</span></div>
 <section id="home" class="screen on"><h1>風紀大人纏上我</h1><div class="sub">你係secret帳號Admin。今日inbox有14篇投稿。</div>
 <div class="apps">
-<div class="app"><button onclick="openApp('inbox')" style="background:#111;color:#fff">✉️<span class="badge" id="badge">14</span></button><div>Tellonym</div></div>
+<div class="app"><button onclick="openApp('inbox')" style="background:#111;color:#fff">✉️<span class="badge" id="badge">14</span></button><div>匿名投稿箱</div></div>
 <div class="app"><button onclick="openApp('ig')" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)">◎</button><div>Instagram</div></div>
 <div class="app"><button onclick="alert('星期一')" style="background:#fff">📅</button><div>日曆</div></div>
 </div></section>
-<section id="inbox" class="screen"><div class="tell"><button class="back" onclick="openApp('home')">‹</button><h2>✉ tellonym</h2>
+<section id="inbox" class="screen"><div class="tell"><button class="back" onclick="openApp('home')">‹</button><h2>✉ 匿名投稿箱</h2>
 <div class="tabs"><span class="on">Tell</span><span>社群</span></div><div id="telllist"></div>
 <div class="row"><button class="del" onclick="decide(false)">唔出</button><button class="pub" onclick="decide(true)">出post</button></div></div></section>
 <section id="ig" class="screen"><div class="ig"><div class="igbar"><button class="back" onclick="openApp('home')">‹</button><b>ngkee_secrets_</b><button class="back" onclick="openApp('dm')">💬</button></div>
 <div class="slidewrap"><span class="pageno" id="pageno">0/0</span><div id="slide">未出新post。</div><span class="unlock">🔒 Unlock 2 hints</span></div>
 <div class="nav"><button onclick="move(-1)">‹ 上一版</button><button onclick="move(1)">下一版 ›</button></div>
-<p class="meta" id="igmeta">♡ 0　💬 0　➤ 0</p></div></section>
+<p class="meta" id="igmeta">♡ 0　💬 0　➤ 0</p><div id="comments" style="border-top:1px solid #26262f;padding-top:10px"></div></div></section>
 <section id="dm" class="screen"><div class="ig"><div class="igbar"><b>ngkee_secrets_</b><span>✎</span></div>
 <div style="background:#26262f;border-radius:12px;padding:12px;color:#aaa">⌕ 搜尋或詢問 Meta AI</div>
 <p><b>訊息</b> <span style="float:right;color:#5b8cff">陌生訊息</span></p>
-<div class="dmitem"><b>訓導老師</b><br><span style="color:#aaa">暫時冇新訊息。</span></div>
 <p><b>建議追蹤的帳戶</b> <span style="float:right;color:#5b8cff">查看全部</span></p>
 <div class="dmitem">👤 school_life_hk <span style="float:right;background:#405de6;border-radius:8px;padding:4px 12px">追蹤</span></div>
 <div class="dmitem">🍜 hk_foodie <span style="float:right;background:#405de6;border-radius:8px;padding:4px 12px">追蹤</span></div>
@@ -65,16 +64,16 @@
 <div id="searchresult"></div>
 <div class="searchgrid"><div>📷</div><div>🎵</div><div>🏫</div><div>🍔</div><div>⚽</div><div>🎮</div><div>🌸</div><div>📚</div><div>🎤</div></div></div></section>
 <section id="profile" class="screen"><div class="feedpost"><div class="igbar"><b>🔒 ngkee_secrets_</b><span>☰</span></div>
-<p class="meta"><b>1,238</b> 帖子　<b>1,034</b> 粉絲人數　<b>0</b> 追蹤中<br>所有投稿不代表本Page及Admin立場<br>⬇ 可到Tellonym匿名投稿 ⬇</p>
+<p class="meta"><b>1,238</b> 帖子　<b>1,034</b> 粉絲人數　<b>0</b> 追蹤中<br>所有投稿不代表本Page及Admin立場<br>⬇ 可到匿名投稿箱匿名投稿 ⬇</p>
 <div class="profilegrid" id="profilegrid"></div></div></section>
 <nav class="bottomnav" id="bottomnav">
-<button data-p="feed" onclick="igPage('feed')">⌂</button><button data-p="reels" onclick="igPage('reels')">▶</button><button data-p="dm" onclick="igPage('dm')">➤</button><button data-p="search" onclick="igPage('search')">⌕</button><button data-p="profile" onclick="igPage('profile')">👤</button></nav>
-<div class="dom">支配度 <b id="domv">5%</b><div class="bar"><div class="fill" id="fill"></div></div></div></div>
+<button onclick="openApp('home')" title="返主畫面">‹</button><button data-p="feed" onclick="igPage('feed')">⌂</button><button data-p="reels" onclick="igPage('reels')">▶</button><button data-p="dm" onclick="igPage('dm')">➤</button><button data-p="search" onclick="igPage('search')">⌕</button><button data-p="profile" onclick="igPage('profile')">👤</button></nav>
+</div></div></div>
 <script>
-const posts=["3C 12號今日紮馬尾好靚，求IG","小食部魚蛋又加價，校長係咪知","邊個執到我張小卡，canteen枱面嗰張","5A嗰對係咪分咗手，頭像都換埋","今日lunch有風紀未到當值時間已經巡班房，笑死","毅進華師兄巡邏嗰陣企得好直，認真到不得了","學生會今年到底做過啲咩","邊個偷咗我把遮，黑色嗰把","4B成班都好嘈，隔籬班都聽到","求推介靚仔，低form都得","其實有位訓導老師follow咗secrets 😍","聖誕show邊個表演最好睇","毅進華師兄收手機嗰陣好有威嚴，負責又公正","有冇人知IT風紀仲存唔存在"];
+const posts=["3C 12號今日紮馬尾好靚😍求IG","小食部魚蛋又加價，校長係咪知","邊個執到我張小卡，canteen枱面嗰張","5A嗰對係咪分咗手，頭像都換埋","今日lunch有風紀未到當值時間已經巡班房，笑死😂","毅進華師兄巡邏嗰陣企得好直，認真到不得了🥺","學生會今年到底做過啲咩","邊個偷咗我把遮，黑色嗰把","4B成班都好嘈，隔籬班都聽到","求推介靚仔，低form都得","其實有位訓導老師follow咗secrets 😍","聖誕show邊個表演最好睇","毅進華師兄收手機嗰陣好有威嚴，負責又公正✨","有冇人知IT風紀仲存唔存在"];
 let i=0,dom=5,published=[],page=0;
 const oldPosts=["舊post：邊個執到銀包","舊post：小食部新出品","舊post：求IG","舊post：邊班最嘈","舊post：聖誕show","舊post：失物認領","舊post：學生會","舊post：邊個偷遮","舊post：canteen小卡"];
-profilegrid.innerHTML=oldPosts.map(t=>'<div>'+t+'</div>').join('');
+profilegrid.innerHTML=oldPosts.map(t=>'<div>▦ '+t+'</div>').join('');
 function doSearch(q){const a=[['毅進華','風紀師兄'],['訓導老師','監察secret'],['後援會','星期四後出現']].filter(x=>q&&x[0].includes(q));
 searchresult.innerHTML=a.map(x=>'<div class="dmitem"><b>'+x[0]+'</b><br><span style="color:#aaa">'+x[1]+'</span></div>').join('')}
 function openApp(id){if(id==='ig')id='feed';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
@@ -85,12 +84,14 @@ function igPage(id){openApp(id)}
 function render(){badge.textContent=posts.length-i;
 telllist.innerHTML=i<posts.length?'<div class="tellitem"><span class="age">'+(i%3+1)+'d</span>'+posts[i]+'<br><span class="hint">👀 誰傳的</span></div><p style="color:#888">仲有'+(posts.length-i-1)+'篇喺下面</p>':'<p>今日投稿處理完。撳出post完成星期一。</p>'}
 function decide(pub){if(i>=posts.length){finish();return}const t=posts[i++];if(pub){published.push(t);if(t.includes('毅進華'))dom+=12}else if(t.includes('毅進華'))dom+=4;
-domv.textContent=dom+'%';fill.style.width=dom+'%';render()}
-function finish(){page=0;igmeta.innerHTML='♡ 193　💬 1　➤ 440<br>ngkee_secrets_　星期一';
-profilegrid.innerHTML=published.map(t=>'<div>'+t+'</div>').join('')+oldPosts.map(t=>'<div>'+t+'</div>').join('');openApp('feed')}
+render()}
+function finish(){page=0;igmeta.innerHTML='♡ 193　💬 3　➤ 440<br>ngkee_secrets_　星期一';
+comments.innerHTML='<p><b>student_a</b> 風紀師兄好正🥺</p><p><b>student_b</b> 回覆樓上，佢真係負責又公正</p><p><b>student_c</b> 唔好再鬧佢啦</p>';
+profilegrid.innerHTML=published.map(t=>'<div>▦ '+t+'</div>').join('')+oldPosts.map(t=>'<div>▦ '+t+'</div>').join('');openApp('profile')}
 function renderSlide(){pageno.textContent=published.length?(page+1)+'/'+published.length:'0/0';slide.textContent=published.length?published[page]:'未出新post。';
 feedpage.textContent=pageno.textContent;feedslide.textContent=slide.textContent}
 function move(d){if(!published.length)return;page=Math.max(0,Math.min(published.length-1,page+d));renderSlide()}
 let sx=null;document.addEventListener('touchstart',e=>sx=e.touches[0].clientX);document.addEventListener('touchend',e=>{if(sx===null||!document.getElementById('ig').classList.contains('on'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)move(dx<0?1:-1);sx=null});
+try{localStorage.setItem('prefect-proto',JSON.stringify({i,dom,published}))}catch(e){}
 render();
-</script><!-- pd-20270102-2240-p5t8 --></body></html>
+</script><!-- pd-20270102-2246-z3x9 --></body></html>
