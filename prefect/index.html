@@ -1109,7 +1109,6 @@ input[type=checkbox]{accent-color:#8ab4f8}
               <div class="rounded-2xl bg-[#1c1c1e] p-4 space-y-2.5 border border-rose-500/20">
                 <div class="flex items-center justify-between">
                   <span class="text-[13px] font-bold text-rose-300">重設遊戲存檔
-              </button>
             </div>
           </section>
 
@@ -1543,8 +1542,8 @@ input[type=checkbox]{accent-color:#8ab4f8}
         btn.classList.toggle('text-white', isActive);
         btn.classList.toggle('text-zinc-400', !isActive);
       });
-      document.getElementById('navProfAvatar').classList.toggle('border-white', sub === 'profile');
-      document.getElementById('navProfAvatar').classList.toggle('border-2', sub === 'profile');
+      document.getElementById('navProfAvatar')?.classList.toggle('border-white', sub === 'profile');
+      document.getElementById('navProfAvatar')?.classList.toggle('border-2', sub === 'profile');
 
       if (sub === 'feed') renderIgFeed();
       if (sub === 'search') {
@@ -1581,8 +1580,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
 
       // Darken wallpaper subtly if Domination climbs high
       document.getElementById('view-home').classList.toggle('high-dom', state.dom >= 25);
-      document.getElementById('islandDot').style.opacity = state.dom >= 20 ? '1' : '0';
-      document.getElementById('islandDot').style.backgroundColor = state.dom >= 25 ? '#ff2e63' : '#34d399';
+      const idot=document.getElementById('islandDot');if(idot){idot.style.opacity=state.dom>=20?'1':'0';idot.style.backgroundColor=state.dom>=25?'#ff2e63':'#34d399'}
     }
 
     function syncHud() {
@@ -1591,14 +1589,14 @@ input[type=checkbox]{accent-color:#8ab4f8}
       document.getElementById('hudProgressBar').style.width = `${pct}%`;
 
       const clampedDom = Math.min(100, state.dom);
-      document.getElementById('hudDomText').textContent = `${clampedDom}%`;
-      document.getElementById('hudDomBar').style.width = `${clampedDom}%`;
+      const dt=document.getElementById('hudDomText');if(dt)dt.textContent=`${clampedDom}%`;
+      const db=document.getElementById('hudDomBar');if(db)db.style.width=`${clampedDom}%`;
 
       let note = '系統正常，暫未偵測到異常訪問。';
       if (clampedDom >= 28) note = '⚠️ 警告：高度滲透！有人正透過未知終端同步你的決定。';
       else if (clampedDom >= 16) note = '異常：校內 Wi-Fi 有重複訪問痕跡。';
       else if (clampedDom > 5) note = '輕微波動：部分關鍵字觸發監察記錄。';
-      document.getElementById('hudDomNote').textContent = note;
+      const dn=document.getElementById('hudDomNote');if(dn)dn.textContent=note;
 
       const sb = document.getElementById('hudSoundBtn');
       if (sb) {
@@ -1619,8 +1617,8 @@ input[type=checkbox]{accent-color:#8ab4f8}
       const dv = document.getElementById('settingsDomVal');
       if (dv) {
         dv.textContent = `${Math.min(100, state.dom)}%`;
-        document.getElementById('settingsDomBar').style.width = `${Math.min(100, state.dom)}%`;
-        document.getElementById('settingsStats').innerHTML = `
+        const sdb=document.getElementById('settingsDomBar');if(sdb)sdb.style.width = `${Math.min(100, state.dom)}%`;
+        const sst=document.getElementById('settingsStats');if(sst)sst.innerHTML = `
           <div class="rounded-xl bg-white/[0.05] p-2"><div class="text-white font-bold text-[14px]">${state.i}</div><div class="text-zinc-400">已審核</div></div>
           <div class="rounded-xl bg-white/[0.05] p-2"><div class="text-emerald-400 font-bold text-[14px]">${state.publishedQueue.length}</div><div class="text-zinc-400">已排程</div></div>
           <div class="rounded-xl bg-white/[0.05] p-2"><div class="text-rose-300 font-bold text-[14px]">${state.hintsViewed.length}</div><div class="text-zinc-400">線索數</div></div>
@@ -3018,7 +3016,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2321-a3f7 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
+<!-- pd-20270102-2325-t6h1 --></div></div></div><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
 <button style="background:none;border:0;color:#fff;font-size:20px">▢</button>
 <button onclick="if(typeof openApp==='function')openApp('home')" style="background:none;border:0;color:#fff;font-size:20px">○</button>
 <button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button></nav><script>document.addEventListener('click',e=>{const st=e.target.closest&&e.target.closest('button');if(st&&/限時動態|hk_foodie|school_life|prefect_wat/.test(st.textContent)){st.style.filter='grayscale(1)';st.style.opacity='.55'}const t=e.target;if(t.textContent.trim()==='♡'||t.textContent.trim()==='♥'){t.textContent=t.textContent.trim()==='♡'?'♥':'♡';t.style.color=t.textContent==='♥'?'#ff3040':''}
