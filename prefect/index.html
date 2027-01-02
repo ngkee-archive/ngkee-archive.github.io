@@ -388,7 +388,7 @@
         transparent 3px
       );
     }
-  [class*="bottom-0"]{bottom:52px!important} .sheet,.modal{padding-bottom:64px} </style>
+  .sheet-panel{max-height:calc(100% - 8px)!important;padding-bottom:12px} #sheetFooter{padding-bottom:16px} </style>
 </head>
 <body class="stage-bg">
 
@@ -397,10 +397,10 @@
        Desktop: Centered iPhone Shell + Sleek Companion HUD Panel
        Mobile: Full-screen Phone Shell + Compact Floating Gear Drawer
        ============================================================ -->
-  <div class="w-full h-[100dvh] flex items-center justify-center gap-8 px-0 sm:px-6 overflow-hidden">
+  <div class="w-full flex items-start justify-center overflow-hidden" style="height:calc(100dvh - 52px)">
 
     <!-- DESKTOP LEFT/SIDE COMPANION HUD (Hidden on mobile & in Pure Mode) -->
-    <aside id="desktopHud" class="hidden lg:flex flex-col w-72 shrink-0 rounded-3xl border border-white/10 bg-black/45 backdrop-blur-xl p-5 shadow-2xl gap-4">
+    <aside id="desktopHud" class="hidden flex-col w-72 shrink-0 rounded-3xl border border-white/10 bg-black/45 backdrop-blur-xl p-5 shadow-2xl gap-4">
       <div>
         <div class="inline-flex items-center gap-2 rounded-full bg-rose-500/15 border border-rose-500/30 px-3 py-1 text-[11px] font-semibold text-rose-300 mb-3">
           <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
@@ -408,7 +408,7 @@
         </div>
         <h1 class="text-xl font-bold tracking-tight text-white">風紀大人纏上我</h1>
         <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-          你係 <span class="text-white font-semibold">@ngkee_secrets_</span> Admin。處理今日匿名投稿箱嘅 14 篇 Tell，決定邊啲出 post、邊啲靜靜雞刪走……留意某啲人好似一路望住你。
+          你係 <span class="text-white font-semibold">@ngkee_secrets_</span> Admin。處理今日匿名投稿箱嘅 14 篇投稿，決定邊啲出 post、邊啲靜靜雞刪走……留意某啲人好似一路望住你。
         </p>
       </div>
 
@@ -424,13 +424,7 @@
 
         <div class="pt-1 border-t border-white/10">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-rose-300 font-medium">異常支配度</span>
-            <span id="hudDomText" class="font-bold text-rose-400">5%</span>
-          </div>
-          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mt-1.5">
-            <div id="hudDomBar" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-500" style="width"></div>
-          </div>
-          <p id="hudDomNote" class="text-[11px] text-zinc-400 mt-1.5">系統正常，暫未偵測到異常訪問。</p>
+            
         </div>
       </div>
 
@@ -677,7 +671,7 @@
             <div class="px-4 pt-3 pb-2 shrink-0">
               <div class="grid grid-cols-2 p-1 rounded-2xl bg-[#16161e] border border-white/[0.06]">
                 <button id="tellTabBtn" onclick="switchTellTab('tell')" class="py-2 rounded-xl text-[13px] font-bold bg-[#351624] text-[#ff4d7d] shadow-sm transition flex items-center justify-center gap-1.5">
-                  <span>Tell</span>
+                  <span>投稿</span>
                   <span id="tellTabBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-[#ff2e63] text-white leading-none">14</span>
                 </button>
                 <button id="communityTabBtn" onclick="switchTellTab('community')" class="py-2 rounded-xl text-[13px] font-semibold text-zinc-400 hover:text-zinc-200 transition">
@@ -686,7 +680,7 @@
               </div>
             </div>
 
-            <!-- Tab A: Interactive Tell Swipe Deck -->
+            <!-- Tab A: Interactive 投稿 Swipe Deck -->
             <div id="tellTabPanel" class="flex-1 flex flex-col justify-between px-4 pb-5 pt-2 overflow-hidden">
               <!-- Thin Progress Track -->
               <div class="flex items-center justify-between text-[11px] text-zinc-400 mb-2">
@@ -1144,7 +1138,7 @@
 
         <!-- iOS HOME INDICATOR BAR (Click/tap to return to Home Screen) -->
         <div class="h-6 bg-black/95 shrink-0 flex items-center justify-center z-40">
-          <button onclick="openApp('home')" class="w-32 h-[5px] rounded-full bg-white/80 hover:bg-white transition active:scale-95" aria-label="返主畫面"></button>
+          
         </div>
 
         <!-- ============================================================
@@ -1327,7 +1321,7 @@
         avatarBg: 'from-[#191c33] to-[#3a162b]',
         glyph: '伍',
         slides: [
-          { bg: 'linear-gradient(155deg,#181c36,#4a1d3d)', headline: '星期一投稿整理中', sub: '仲有未處理嘅匿名 Tell，今晚 22:00 前出 post！' },
+          { bg: 'linear-gradient(155deg,#181c36,#4a1d3d)', headline: '星期一投稿整理中', sub: '仲有未處理嘅匿名 投稿，今晚 22:00 前出 post！' },
           { bg: 'linear-gradient(155deg,#1f1024,#111827)', headline: '溫馨提示', sub: '請勿冒認風紀隊或老師投稿，Admin 有機會交畀……算啦當我無講過。' }
         ]
       },
@@ -1410,7 +1404,7 @@
           color: 'from-zinc-700 to-rose-900',
           glyph: '?',
           messages: [
-            { me: false, text: '唔好再刪關於佢嘅 Tell 喇。', time: '21:44' },
+            { me: false, text: '唔好再刪關於佢嘅 投稿 喇。', time: '21:44' },
             { me: false, text: '刪走一樣會留低記錄。', time: '21:45' }
           ],
           replies: ['你邊位？', '你係咪IT風紀？']
@@ -1719,7 +1713,7 @@
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#ff2e63] to-[#8b5cf6] flex items-center justify-center shadow-lg">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
             </div>
-            <h3 class="text-[20px] font-extrabold text-white">今日 Tell 處理完成！</h3>
+            <h3 class="text-[20px] font-extrabold text-white">今日投稿處理完成！</h3>
             <p class="text-[13.5px] text-zinc-300 leading-relaxed">
               你揀選咗 <b class="text-emerald-400">${state.publishedQueue.length}</b> 篇投稿加入星期一輪播 post。
             </p>
@@ -2013,7 +2007,7 @@
         setTimeout(() => {
           if (state.dom >= 17) {
             triggerGlitch();
-            showBanner('陌生訊息 · unknown_09_it', '剛剛', '「唔好再刪關於佢嘅 Tell 喇。刪走一樣會留低記錄。」', 'dm', () => {
+            showBanner('陌生訊息 · unknown_09_it', '剛剛', '「唔好再刪關於佢嘅 投稿 喇。刪走一樣會留低記錄。」', 'dm', () => {
               openApp('ig', 'dm');
               openDmChat('it_unknown');
             });
@@ -3005,7 +2999,7 @@
       playSfx('tap');
       openSheet('重設星期一存檔？', `
         <p class="text-[13.5px] text-zinc-300 leading-relaxed pb-2">
-          將會清除你目前嘅投稿篩選進度、IG 留言同異常支配度紀錄，重新由星期一 21:47 開始。
+          將會清除你目前嘅投稿篩選進度、IG 留言同異常紀錄紀錄，重新由星期一 21:47 開始。
         </p>
       `, `
         <div class="grid grid-cols-2 gap-2.5">
@@ -3045,7 +3039,7 @@
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2310-z6p1 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
+<!-- pd-20270102-2314-g9m6 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
 <button style="background:none;border:0;color:#fff;font-size:20px">▢</button>
 <button onclick="if(typeof openApp==='function')openApp('home')" style="background:none;border:0;color:#fff;font-size:20px">○</button>
 <button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button></nav><script>document.addEventListener('click',e=>{const st=e.target.closest&&e.target.closest('button');if(st&&/限時動態|hk_foodie|school_life|prefect_wat/.test(st.textContent)){st.style.filter='grayscale(1)';st.style.opacity='.55'}const t=e.target;if(t.textContent.trim()==='♡'||t.textContent.trim()==='♥'){t.textContent=t.textContent.trim()==='♡'?'♥':'♡';t.style.color=t.textContent==='♥'?'#ff3040':''}
