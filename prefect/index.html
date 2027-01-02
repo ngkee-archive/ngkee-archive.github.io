@@ -79,45 +79,7 @@
       flex-direction: column;
     }
 
-    @media (min-width: 900px) {
-      .phone-shell {
-        width: 402px;
-        height: min(852px, calc(100dvh - 36px));
-        border-radius: 52px;
-        border: 10px solid #1a1a22;
-        box-shadow:
-          0 0 0 1px rgba(255, 255, 255, 0.14),
-          0 28px 80px rgba(0, 0, 0, 0.78),
-          inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);
-      }
-      /* Subtle hardware side buttons purely decorative */
-      .phone-wrap {
-        position: relative;
-      }
-      .phone-wrap::before {
-        content: "";
-        position: absolute;
-        left: -2.5px;
-        top: 18%;
-        width: 3px;
-        height: 36px;
-        border-radius: 3px 0 0 3px;
-        background: #2b2b36;
-        box-shadow: 0 58px 0 #2b2b36, 0 108px 0 #2b2b36;
-        z-index: 2;
-      }
-      .phone-wrap::after {
-        content: "";
-        position: absolute;
-        right: -2.5px;
-        top: 25%;
-        width: 3px;
-        height: 68px;
-        border-radius: 0 3px 3px 0;
-        background: #2b2b36;
-        z-index: 2;
-      }
-    }
+    
 
     /* Hide scrollbars inside phone while keeping scrolling buttery smooth */
     .no-scrollbar {
@@ -3084,5 +3046,8 @@
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2256-w2f7 --></body>
+<!-- pd-20270102-2259-n3b5 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
+<button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button>
+<button onclick="location.hash='';window.scrollTo(0,0);document.querySelectorAll('section').forEach(x=>x.style.display='');var h=document.getElementById('homeScreen')||document.querySelector('[data-screen=home]');if(h)h.scrollIntoView()" style="background:none;border:0;color:#fff;font-size:20px">○</button>
+<button style="background:none;border:0;color:#fff;font-size:20px">▢</button></nav></body>
 </html>
