@@ -19,7 +19,7 @@
   <style>
     /* ============================================================
        DESIGN TOKENS & GLOBAL RESET
-       Tailored for an authentic iOS / Tellonym / Instagram Dark UI
+       Tailored for an authentic iOS / 匿名投稿箱 / Instagram Dark UI
        ============================================================ */
     :root {
       --ig-bg: #000000;
@@ -68,6 +68,7 @@
     }
 
     /* Realistic iPhone 16 Pro Shell on desktop; full-bleed on mobile */
+    .phone-wrap{width:100vw;height:100dvh}
     .phone-shell {
       position: relative;
       width: 100%;
@@ -389,7 +390,7 @@
     }
   </style>
 </head>
-<body class="stage-bg flex items-center justify-center">
+<body class="stage-bg">
 
   <!-- ============================================================
        MAIN RESPONSIVE STAGE
@@ -479,9 +480,7 @@
         <!-- iOS TOP STATUS BAR & DYNAMIC ISLAND (Always pinned on top) -->
         <header id="iosStatusBar" class="relative z-40 h-11 px-6 flex items-center justify-between text-[13px] font-semibold text-white shrink-0 select-none pointer-events-none">
           <span id="statusClock" class="tracking-tight w-14">21:47</span>
-          <div class="dynamic-island flex items-center justify-end pr-2.5">
-            <span id="islandDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400/80 opacity-0 transition-opacity duration-500"></span>
-          </div>
+          
           <div class="flex items-center justify-end gap-1.5 w-14">
             <!-- Cellular signal bars SVG -->
             <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true">
@@ -549,13 +548,13 @@
                   </p>
                   <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/10 text-[10.5px] text-white/60">
                     <span id="widgetQueued">已揀選：0 篇</span>
-                    <span id="widgetDomPill" class="text-rose-200/90 font-medium">異常監察：5%</span>
+                    <span id="widgetDomPill" class="text-rose-200/90 font-medium"></span>
                   </div>
                 </button>
 
                 <!-- App Grid (4 columns, authentic iOS spacing) -->
                 <div class="grid grid-cols-4 gap-x-3 gap-y-5 pt-2 text-center">
-                  <!-- Tellonym / 匿名投稿箱 -->
+                  <!-- 匿名投稿箱 / 匿名投稿箱 -->
                   <button onclick="openApp('inbox')" class="flex flex-col items-center gap-1.5 group">
                     <div class="ios-icon bg-gradient-to-br from-[#ff3b72] via-[#e01e5a] to-[#5e17eb]">
                       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -665,7 +664,7 @@
                     <h2 class="text-[18px] font-extrabold tracking-tight text-white">匿名投稿箱</h2>
                     <span class="w-2 h-2 rounded-full bg-[#ff2e63]"></span>
                   </div>
-                  <div class="text-[10.5px] text-zinc-400">tellonym.me/ngkee_secrets_</div>
+                  <div class="text-[10.5px] text-zinc-400">匿名投稿箱.me/ngkee_secrets_</div>
                 </div>
               </div>
               <button onclick="openComposerSheet()" id="inboxPublishTopBtn" class="px-3 py-1.5 rounded-full text-[12px] font-bold bg-[#ff2e63]/20 text-[#ff658d] border border-[#ff2e63]/35 hover:bg-[#ff2e63]/30 transition flex items-center gap-1.5">
@@ -700,7 +699,7 @@
               <!-- Stacked Cards Area -->
               <div id="tellStage" class="tell-card-stage my-auto"></div>
 
-              <!-- Tellonym Action Buttons Row -->
+              <!-- 匿名投稿箱 Action Buttons Row -->
               <div class="pt-4 space-y-2.5 shrink-0">
                 <div class="flex items-center justify-center gap-4">
                   <!-- Undo Button -->
@@ -943,7 +942,7 @@
                   <div class="text-zinc-200">風紀大人唔好再查IP啦 🙏</div>
                   <button onclick="openApp('inbox')" class="text-[#78b7ff] font-medium inline-flex items-center gap-1 pt-0.5 hover:underline">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                    <span>tellonym.me/ngkee_secrets_</span>
+                    <span>匿名投稿箱.me/ngkee_secrets_</span>
                   </button>
                 </div>
 
@@ -1069,7 +1068,7 @@
                 <div class="text-[11px] text-[#ffcc00]">今日 09:12</div>
                 <p class="text-[13px] text-zinc-300 leading-relaxed pt-1">
                   1. 唔好洩露自己真實班別。<br/>
-                  2. 每晚整理 1 次 Tellonym，唔好出人身攻擊。<br/>
+                  2. 每晚整理 1 次 匿名投稿箱，唔好出人身攻擊。<br/>
                   3. 聽講 <span class="text-rose-300">IT風紀</span> 之前負責校內 Wi-Fi Log，但唔知仲喺唔喺度……
                 </p>
               </div>
@@ -1600,7 +1599,7 @@
 
       document.getElementById('widgetBadge').textContent = rem > 0 ? `${rem} 待審` : (state.mondayPublished ? '已出post' : '待發布');
       document.getElementById('widgetQueued').textContent = `已揀選：${state.publishedQueue.length} 篇`;
-      document.getElementById('widgetDomPill').textContent = `異常監察：${state.dom}%`;
+      document.getElementById('widgetDomPill').textContent = `：${state.dom}%`;
       document.getElementById('widgetSummary').textContent = rem > 0
         ? `「仲有 ${rem} 篇匿名投稿未審，撳入去決定星期一出邊啲。」`
         : (state.mondayPublished
@@ -1778,7 +1777,7 @@
               </p>
             </div>
 
-            <!-- Card Footer: Authentic "Who sent this" Tellonym Hint Pill -->
+            <!-- Card Footer: Authentic "Who sent this" 匿名投稿箱 Hint Pill -->
             <div class="flex items-center justify-between pt-3 border-t border-white/[0.07]">
               <button onclick="openTellHint('${post.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#3a162a] to-[#271738] border border-[#ff2e63]/35 text-[#ff7096] text-[12.5px] font-bold hover:brightness-110 active:scale-95 transition">
                 <span>👀</span>
@@ -3046,7 +3045,7 @@
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2259-n3b5 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
+<!-- pd-20270102-2301-a7d9 --><nav id="androidNav" style="position:fixed;left:0;right:0;bottom:0;height:52px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:9999;border-top:1px solid #222">
 <button onclick="history.back()" style="background:none;border:0;color:#fff;font-size:22px">◁</button>
 <button onclick="location.hash='';window.scrollTo(0,0);document.querySelectorAll('section').forEach(x=>x.style.display='');var h=document.getElementById('homeScreen')||document.querySelector('[data-screen=home]');if(h)h.scrollIntoView()" style="background:none;border:0;color:#fff;font-size:20px">○</button>
 <button style="background:none;border:0;color:#fff;font-size:20px">▢</button></nav></body>
