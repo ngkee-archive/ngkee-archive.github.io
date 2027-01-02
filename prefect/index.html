@@ -388,11 +388,10 @@
         transparent 3px
       );
     }
-  .sheet-backdrop{bottom:52px!important} .sheet-panel{max-height:100%!important;padding-bottom:16px} #sheetFooter{padding-bottom:16px} /* Android style overrides */
+  .sheet-panel{padding-bottom:16px} #sheetFooter{padding-bottom:16px}
 .ios-wallpaper{background:linear-gradient(160deg,#0b1026,#1a1033 55%,#2b0f22)!important}
-.ios-icon{border-radius:22%!important}
 input[type=checkbox]{accent-color:#8ab4f8}
-.ig-bottom-nav{bottom:52px!important;margin-bottom:0!important}body{margin:0!important;padding:0!important} .phone-wrap{margin:0!important}</style>
+body{margin:0!important;padding:0!important} .phone-wrap{margin:0!important}</style>
 </head>
 <body class="stage-bg">
 
@@ -401,7 +400,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
        Desktop: Centered iPhone Shell + Sleek Companion HUD Panel
        Mobile: Full-screen Phone Shell + Compact Floating Gear Drawer
        ============================================================ -->
-  <div class="w-full flex items-start justify-center overflow-hidden" style="height:calc(100dvh - 52px)">
+  <div class="w-full flex items-start justify-center overflow-hidden" style="height:100dvh">
 
 
 
@@ -482,7 +481,6 @@ input[type=checkbox]{accent-color:#8ab4f8}
                   </p>
                   <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/10 text-[10.5px] text-white/60">
                     <span id="widgetQueued">已揀選：0 篇</span>
-                    <span id="widgetDomPill" class="text-rose-200/90 font-medium"></span>
                   </div>
                 </button>
 
@@ -603,7 +601,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
               </div>
               <button onclick="openComposerSheet()" id="inboxPublishTopBtn" class="px-3 py-1.5 rounded-full text-[12px] font-bold bg-[#ff2e63]/20 text-[#ff658d] border border-[#ff2e63]/35 hover:bg-[#ff2e63]/30 transition flex items-center gap-1.5">
                 <span>排程</span>
-                <span id="queuedCountChip" class="bg-[#ff2e63] text-white text-[10px] px-1.5 py-0.2 rounded-full min-w-[18px] text-center">0</span>
+                <span id="queuedCountChip" class="bg-[#ff2e63] text-white text-[10px] px-1.5 py-px rounded-full min-w-[18px] text-center">0</span>
               </button>
             </div>
 
@@ -645,13 +643,13 @@ input[type=checkbox]{accent-color:#8ab4f8}
                   </button>
 
                   <!-- Skip / Reject Button -->
-                  <button onclick="triggerTellDecision(false)" id="skipTellBtn" class="flex-1 h-13 py-3.5 rounded-2xl bg-[#1f1f29] hover:bg-[#2a2229] border border-white/10 text-zinc-100 font-bold text-[15px] flex items-center justify-center gap-2 active:scale-95 transition">
+                  <button onclick="triggerTellDecision(false)" id="skipTellBtn" class="flex-1 py-3.5 rounded-2xl bg-[#1f1f29] hover:bg-[#2a2229] border border-white/10 text-zinc-100 font-bold text-[15px] flex items-center justify-center gap-2 active:scale-95 transition">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2.6" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
                     <span>唔出</span>
                   </button>
 
                   <!-- Publish / Queue Button -->
-                  <button onclick="triggerTellDecision(true)" id="pubTellBtn" class="flex-1 h-13 py-3.5 rounded-2xl bg-gradient-to-r from-[#12b76a] to-[#0d9e59] hover:brightness-110 text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(18,183,106,0.32)] active:scale-95 transition">
+                  <button onclick="triggerTellDecision(true)" id="pubTellBtn" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-[#12b76a] to-[#0d9e59] hover:brightness-110 text-white font-bold text-[15px] flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(18,183,106,0.32)] active:scale-95 transition">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                     <span>出post</span>
                   </button>
@@ -1042,7 +1040,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
                 </div>
                 <p class="text-[11.5px] text-zinc-400 leading-relaxed">清除投稿篩選進度、IG 留言同異常紀錄，重新由星期一開始。</p>
               </div>
-              <div class="text-center text-[11px] text-zinc-500 pt-1">v0.0.2-alpha · 02/01/2027<br/>更新日誌：優化 IG 介面、私訊與動態體驗</div>
+              <div class="text-center text-[11px] text-zinc-500 pt-1">v0.0.4-alpha · 02/01/2027<br/>更新日誌：修復底部導航、投稿篩選與 IG 互動體驗</div>
             </div>
           </section>
 
@@ -1102,7 +1100,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
         </div>
 
         <!-- Subtle In-Phone Mini Toast -->
-        <div id="miniToast" class="pointer-events-none opacity-0 transition-all duration-200 absolute bottom-20 left-1/2 -translate-x-1/2 z-[95] px-4 py-2 rounded-full bg-[#242428]/95 border border-white/15 text-[12px] font-medium text-white shadow-xl whitespace-nowrap"></div>
+        <div id="miniToast" class="pointer-events-none opacity-0 transition-all duration-200 absolute bottom-[124px] left-1/2 -translate-x-1/2 z-[95] px-4 py-2 rounded-full bg-[#242428]/95 border border-white/15 text-[12px] font-medium text-white shadow-xl whitespace-nowrap"></div>
 
         <!-- Post Publish Loading Overlay -->
         <div id="uploadOverlay" class="hidden absolute inset-0 z-[85] bg-black/80 backdrop-blur-md flex flex-col items-center justify-center gap-4 px-8 text-center">
@@ -1170,7 +1168,15 @@ input[type=checkbox]{accent-color:#8ab4f8}
       { key: '訓導老師', title: '訓導老師', sub: '傳聞已暗中追蹤 @ngkee_secrets_', badge: '監察中', color: 'from-amber-600 to-stone-800', icon: '訓' },
       { key: '後援會', title: '毅進華師兄後援會', sub: '星期四後出現 · 目前 0 帖子', badge: '未建立', color: 'from-pink-600 to-rose-900', icon: '援' },
       { key: '舊Admin', title: '舊Admin', sub: '負責校內網絡與舊版系統 · 狀態不明', badge: '機密檔案', color: 'from-cyan-700 to-slate-900', icon: 'IT' },
-      { key: '魚蛋', title: '#小食部魚蛋加價', sub: '89 則討論 · 熱門校園話題', badge: '標籤', color: 'from-orange-500 to-amber-700', icon: '#' }
+      { key: '魚蛋', title: '#小食部魚蛋加價', sub: '89 則討論 · 熱門校園話題', badge: '標籤', color: 'from-orange-500 to-amber-700', icon: '#' },
+      { key: 'B座走廊', title: 'B座走廊', sub: '午膳巡查熱點 · 風紀最近成日出現', badge: '地點', color: 'from-indigo-700 to-slate-900', icon: 'B' },
+      { key: 'REC', title: 'REC 12:41', sub: '不明錄影截圖 · 來源待查', badge: '異常', color: 'from-rose-800 to-zinc-950', icon: '●' },
+      { key: '聖誕show', title: '聖誕 show 回顧', sub: '上月活動相片與討論', badge: '活動', color: 'from-fuchsia-800 to-purple-950', icon: '★' },
+      { key: '失物認領', title: '失物認領', sub: '黑遮、小卡等失物登記', badge: '校務', color: 'from-teal-800 to-emerald-950', icon: '失' },
+      { key: '校園廣播', title: '校園廣播', sub: '學生會公告與午間廣播', badge: '學生會', color: 'from-sky-800 to-indigo-950', icon: '播' },
+      { key: 'Wi-Fi Log', title: 'Wi-Fi Log', sub: '舊Admin? · 校內網絡記錄', badge: '異常', color: 'from-zinc-700 to-neutral-950', icon: 'Wi' },
+      { key: '表白牆', title: '表白牆', sub: '3C 12號相關投稿', badge: '標籤', color: 'from-pink-700 to-rose-950', icon: '♡' },
+      { key: '4B班房', title: '4B 班房', sub: '隔籬聽到嘅聲音 · 未證實', badge: '傳聞', color: 'from-violet-800 to-slate-950', icon: '4B' }
     ];
 
     const REELS_DATA = [
@@ -1181,6 +1187,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
         caption: '全校最搶手咖喱魚蛋！加咗兩蚊但依然要排隊… #香港中學 #小食部',
         likes: 2431,
         comments: 88,
+        shares: 64,
         bg: 'linear-gradient(155deg, #2d160c 0%, #682814 48%, #120806 100%)',
         eerie: false,
         art: `<svg viewBox="0 0 220 220" class="w-48 h-48 drop-shadow-2xl">
@@ -1199,6 +1206,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
         caption: '天台望落去成個屋邨都着哂燈，又係星期一夜晚。',
         likes: 912,
         comments: 31,
+        shares: 64,
         bg: 'linear-gradient(160deg, #1b2848 0%, #5b2e5e 54%, #1e1326 100%)',
         eerie: false,
         art: `<svg viewBox="0 0 220 220" class="w-52 h-52 drop-shadow-2xl">
@@ -1215,6 +1223,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
         caption: '12:41 午膳時間 · B座3樓走廊。有人未夠鐘已經企喺班房門口。',
         likes: 44,
         comments: 19,
+        shares: 64,
         bg: 'linear-gradient(180deg, #0b110d 0%, #161f19 52%, #070a08 100%)',
         eerie: true,
         art: `<svg viewBox="0 0 220 220" class="w-56 h-56 opacity-85">
@@ -1304,9 +1313,11 @@ input[type=checkbox]{accent-color:#8ab4f8}
       fillerSaved: { foodie: false, school: false },
       followed: { school_life_hk: false, hk_foodie: false, prefect_watch: false },
       reelsLiked: {},
+      reelsShared: {},
+      mondayShares: 440,
+      fillerShares: { foodie: 126, school: 54 },
       reelIdx: 0,
       soundOn: true,
-      pureMode: false,
       unreadNotifs: true,
       unreadDmReq: true,
       hintsViewed: [],
@@ -1356,6 +1367,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
     let activeStoryKey = null;
     let activeStorySlide = 0;
     let sheetStack = [];
+    let tellCommitting = false;
 
     function loadState() {
       try {
@@ -1446,11 +1458,6 @@ input[type=checkbox]{accent-color:#8ab4f8}
       showToast(state.soundOn ? '已開啟介面音效' : '已靜音');
     }
 
-    function togglePureMode() {
-      state.pureMode = !state.pureMode;
-      saveState();
-      syncPureMode();
-    }
 
     function syncPureMode() { /* desktop test panel removed */ }
 
@@ -1514,7 +1521,6 @@ input[type=checkbox]{accent-color:#8ab4f8}
 
       document.getElementById('widgetBadge').textContent = rem > 0 ? `${rem} 待審` : (state.mondayPublished ? '已出post' : '待發布');
       document.getElementById('widgetQueued').textContent = `已揀選：${state.publishedQueue.length} 篇`;
-      document.getElementById('widgetDomPill').textContent = '';
       document.getElementById('widgetSummary').textContent = rem > 0
         ? `「仲有 ${rem} 篇匿名投稿未審，撳入去決定星期一出邊啲。」`
         : (state.mondayPublished
@@ -1622,7 +1628,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
       document.getElementById('tellQueueHint').textContent = rem > 0 ? `剩餘 ${rem} 篇待處理` : '今日所有投稿已審核完畢';
       document.getElementById('tellProgressFill').style.width = `${Math.round((state.i / TELL_POSTS.length) * 100)}%`;
 
-      document.getElementById('undoTellBtn').disabled = state.decisions.length === 0;
+      document.getElementById('undoTellBtn').disabled = state.decisions.length === 0 || state.mondayPublished;
       document.getElementById('skipTellBtn').disabled = rem === 0;
       document.getElementById('pubTellBtn').disabled = rem === 0;
 
@@ -1680,7 +1686,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
                 </div>
               </div>
               <span class="text-[11px] font-medium px-2.5 py-1 rounded-full ${post.prefect ? 'bg-rose-500/15 text-rose-300 border border-rose-500/25' : 'bg-white/[0.06] text-zinc-400'}">
-                ${post.prefect ? '高關注度' : 'Tell'}
+                ${post.prefect ? '高關注度' : '匿名投稿'}
               </span>
             </div>
 
@@ -1754,13 +1760,15 @@ input[type=checkbox]{accent-color:#8ab4f8}
     }
 
     function triggerTellDecision(pub) {
-      if (state.i >= TELL_POSTS.length) return;
+      if (tellCommitting || state.i >= TELL_POSTS.length) return;
       const card = document.querySelector('#tellStage .tell-card[data-depth="0"]');
       if (card) commitTellCard(card, pub);
       else finalizeTellDecision(pub);
     }
 
     function commitTellCard(card, pub) {
+      if (tellCommitting) return;
+      tellCommitting = true;
       const stamp = card.querySelector(pub ? '#stampPub' : '#stampDel');
       if (stamp) stamp.style.opacity = 1;
       card.style.transition = 'transform 0.28s ease-in, opacity 0.24s ease';
@@ -1770,6 +1778,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
     }
 
     function finalizeTellDecision(pub) {
+      tellCommitting = false;
       if (state.i >= TELL_POSTS.length) return;
       const post = TELL_POSTS[state.i];
       let domDelta = 0;
@@ -1799,7 +1808,10 @@ input[type=checkbox]{accent-color:#8ab4f8}
     }
 
     function undoTell() {
-      if (state.decisions.length === 0) return;
+      if (tellCommitting || state.mondayPublished || state.decisions.length === 0) {
+        if (state.mondayPublished) showToast('已發布嘅 post 唔可以復原決定');
+        return;
+      }
       playSfx('tap');
       const last = state.decisions.pop();
       state.i = last.idx;
@@ -1833,7 +1845,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
           <div class="rounded-2xl ${post.suspect ? 'bg-rose-500/10 border-rose-500/35' : 'bg-white/[0.04] border-white/10'} border p-3.5 space-y-2">
             <div class="flex items-center justify-between text-[12px]">
               <span class="font-bold ${post.suspect ? 'text-rose-300' : 'text-zinc-300'}">${post.suspect ? '偵測到異常線索' : '匿名防護已啟用'}</span>
-              <span class="text-[10.5px] text-zinc-500">Tell+ 預覽</span>
+              <span class="text-[10.5px] text-zinc-500">匿名投稿箱預覽</span>
             </div>
             <p class="text-[13.5px] ${post.suspect ? 'text-rose-100' : 'text-zinc-300'} font-medium leading-relaxed">
               ${escapeHtml(post.hint)}
@@ -1862,7 +1874,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
                ${queuedPosts.map((p, idx) => `
                  <div class="flex items-start justify-between gap-2 rounded-xl bg-white/[0.05] p-2.5 border border-white/[0.07]">
                    <div class="text-[12.5px] text-zinc-100 leading-snug"><span class="text-rose-400 font-bold mr-1">#${idx + 1}</span>${escapeHtml(p.text)}</div>
-                   <button onclick="removeFromQueue('${p.id}')" class="text-zinc-500 hover:text-rose-400 shrink-0 px-1 text-xs">移除</button>
+                   ${state.mondayPublished ? '<span class="text-zinc-600 shrink-0 px-1 text-xs">已發布</span>' : `<button onclick="removeFromQueue('${p.id}')" class="text-zinc-500 hover:text-rose-400 shrink-0 px-1 text-xs">移除</button>`}
                  </div>
                `).join('')}
              </div>
@@ -1874,12 +1886,15 @@ input[type=checkbox]{accent-color:#8ab4f8}
 
       const footerHtml = queuedPosts.length === 0
         ? `<button onclick="closeSheet();openApp('inbox')" class="w-full py-3 rounded-xl bg-[#ff2e63] text-white font-bold text-[14px]">去匿名投稿箱篩選</button>`
-        : `<button onclick="publishMondayPost()" class="w-full py-3 rounded-xl bg-[#0095f6] hover:brightness-110 text-white font-bold text-[14px] shadow-lg active:scale-95 transition">立即發布至 @ngkee_secrets_</button>`;
+        : state.mondayPublished
+          ? `<button onclick="closeSheet(true);openApp('ig','feed')" class="w-full py-3 rounded-xl bg-[#0095f6] text-white font-bold text-[14px]">已發布，去 Instagram 睇 post</button>`
+          : `<button onclick="publishMondayPost()" class="w-full py-3 rounded-xl bg-[#0095f6] hover:brightness-110 text-white font-bold text-[14px] shadow-lg active:scale-95 transition">立即發布至 @ngkee_secrets_</button>`;
 
       openSheet(`星期一輪播排程 (${queuedPosts.length})`, bodyHtml, footerHtml);
     }
 
     function removeFromQueue(postId) {
+      if (state.mondayPublished) { showToast('已發布嘅 post 唔可以移除投稿'); return; }
       playSfx('tap');
       state.publishedQueue = state.publishedQueue.filter(id => id !== postId);
       saveState();
@@ -2127,8 +2142,8 @@ input[type=checkbox]{accent-color:#8ab4f8}
               <button onclick="openCommentsSheet('monday')" class="flex flex-col items-center gap-0.5 text-white active:scale-90 transition" aria-label="留言">
                 <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="text-[11px] font-semibold">${state.mondayComments.length}</span>
               </button>
-              <button onclick="copyProfileLink()" class="flex flex-col items-center gap-0.5 text-white active:scale-90 transition" aria-label="分享">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg><span class="text-[11px] font-semibold">440</span>
+              <button onclick="shareMondayPost()" class="flex flex-col items-center gap-0.5 text-white active:scale-90 transition" aria-label="分享">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg><span class="text-[11px] font-semibold">${(state.mondayShares || 440).toLocaleString()}</span>
               </button>
             </div>
 
@@ -2151,7 +2166,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
               查看全部 ${state.mondayComments.length} 則留言
             </button>
             <div class="text-[12px] text-zinc-200 truncate">
-              <b>${escapeHtml(state.mondayComments[0].user)}</b> ${escapeHtml(state.mondayComments[0].text)}
+              ${state.mondayComments[0] ? `<b>${escapeHtml(state.mondayComments[0].user)}</b> ${escapeHtml(state.mondayComments[0].text)}` : ''}
             </div>
             <div class="text-[10.5px] text-zinc-500 uppercase pt-0.5">1 分鐘前</div>
           </div>
@@ -2188,8 +2203,8 @@ input[type=checkbox]{accent-color:#8ab4f8}
               <button onclick="showToast('呢篇貼文嘅留言功能暫停中')" class="flex flex-col items-center gap-0.5 text-white">
                 <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="text-[11px] font-semibold">${p.commentsCount || 0}</span>
               </button>
-              <button onclick="copyProfileLink()" class="flex flex-col items-center gap-0.5 text-white">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg><span class="text-[11px] font-semibold">${p.sharesCount || 0}</span>
+              <button onclick="shareFillerPost('${p.key}')" class="flex flex-col items-center gap-0.5 text-white">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg><span class="text-[11px] font-semibold">${((state.fillerShares && state.fillerShares[p.key]) || p.sharesCount || 0).toLocaleString()}</span>
               </button>
             </div>
             <button onclick="toggleFillerSave('${p.key}')" class="text-white">
@@ -2511,7 +2526,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
 
       resBox.innerHTML = `
         ${matches.map(m => `
-          <div class="rounded-2xl bg-[#16161c] border border-white/[0.08] p-3 flex items-center gap-3">
+          <button onclick="openSearchResult('${escapeHtml(m.key)}')" class="w-full text-left rounded-2xl bg-[#16161c] border border-white/[0.08] p-3 flex items-center gap-3 active:bg-white/[0.06] transition">
             <div class="w-11 h-11 rounded-full bg-gradient-to-br ${m.color} flex items-center justify-center text-white font-black text-[15px] shrink-0">${m.icon}</div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2">
@@ -2520,14 +2535,45 @@ input[type=checkbox]{accent-color:#8ab4f8}
               </div>
               <div class="text-[11.5px] text-zinc-400 truncate mt-0.5">${escapeHtml(m.sub)}</div>
             </div>
-          </div>
+          </button>
         `).join('')}
         ${tellMatches.map(t => `
-          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.06] p-3 text-[12.5px] text-zinc-200">
+          <button onclick="openSearchPost('${t.id}')" class="w-full text-left rounded-2xl bg-white/[0.04] border border-white/[0.06] p-3 text-[12.5px] text-zinc-200 active:bg-white/[0.08] transition">
             <span class="text-rose-400 font-bold mr-1">投稿紀錄 · ${t.age}</span>${escapeHtml(t.text)}
-          </div>
+          </button>
         `).join('')}
       `;
+    }
+
+    function openSearchResult(key) {
+      const m = SEARCH_DIRECTORY.find(x => x.key === key);
+      if (!m) return;
+      playSfx('tap');
+      const action = key === '舊Admin'
+        ? `<button onclick="closeSheet(true);openApp('ig','dm');switchDmCat('requests');openDmChat('it_unknown')" class="w-full py-3 rounded-xl bg-[#0095f6] text-white font-bold text-[14px]">查看陌生訊息</button>`
+        : `<button onclick="closeSheet(true);igSwitch('feed')" class="w-full py-3 rounded-xl bg-white/10 text-zinc-100 font-bold text-[14px]">返去動態</button>`;
+      openSheet(m.title, `
+        <div class="space-y-3 pb-2">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-full bg-gradient-to-br ${m.color} flex items-center justify-center text-white font-black text-[18px]">${escapeHtml(m.icon)}</div>
+            <div>
+              <div class="text-[16px] font-bold text-white">${escapeHtml(m.title)}</div>
+              <div class="text-[12px] text-zinc-400">${escapeHtml(m.sub)}</div>
+              <span class="inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-zinc-300">${escapeHtml(m.badge)}</span>
+            </div>
+          </div>
+        </div>`, action);
+    }
+
+    function openSearchPost(id) {
+      const t = TELL_POSTS.find(x => x.id === id);
+      if (!t) return;
+      playSfx('tap');
+      openSheet('投稿紀錄', `
+        <div class="space-y-3 pb-2">
+          <div class="rounded-2xl bg-white text-zinc-900 p-5 text-[19px] font-bold leading-relaxed">${escapeHtml(t.text)}</div>
+          <div class="text-[12px] text-zinc-400">${escapeHtml(t.age)} · ${escapeHtml(t.tag)}</div>
+        </div>`);
     }
 
     function renderExploreGrid() {
@@ -2543,7 +2589,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
         { bg: 'from-violet-800 to-slate-950', label: '4B班房', icon: 'M12 2a10 10 0 1 0 10 10', sub: '隔籬聽到' }
       ];
       document.getElementById('igExploreGrid').innerHTML = tiles.map(t => `
-        <button onclick="setSearch('${t.eerie ? '舊Admin' : '魚蛋'}')" class="relative aspect-square bg-gradient-to-br ${t.bg} flex flex-col items-center justify-center p-2 text-center hover:brightness-110 transition">
+        <button onclick="setSearch('${t.label === '小食部' ? '魚蛋' : t.label}')" class="relative aspect-square bg-gradient-to-br ${t.bg} flex flex-col items-center justify-center p-2 text-center hover:brightness-110 transition">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${t.eerie ? '#fda4af' : 'rgba(255,255,255,0.85)'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${t.icon}"/></svg>
           <span class="text-[11px] font-bold text-white mt-1.5">${t.label}</span>
           <span class="text-[9.5px] text-white/65">${t.sub}</span>
@@ -2565,7 +2611,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
               <div class="flex items-center gap-2">
                 <div class="w-8 h-8 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-[12px] font-bold text-white">${escapeHtml(r.user[0].toUpperCase())}</div>
                 <span class="text-[13.5px] font-bold text-white">${escapeHtml(r.user)}</span>
-                <button onclick="showToast('已追蹤 @${escapeHtml(r.user)}')" class="px-2.5 py-0.5 rounded-md border border-white/45 text-[11px] font-semibold text-white">追蹤</button>
+                <button onclick="toggleFollow('${r.user}');renderReels()" class="px-2.5 py-0.5 rounded-md border border-white/45 text-[11px] font-semibold text-white">${state.followed[r.user] ? '追蹤中' : '追蹤'}</button>
               </div>
               <p class="text-[13px] text-white/95 leading-snug">${escapeHtml(r.caption)}</p>
               <div class="inline-flex items-center gap-1.5 text-[11px] text-white/80 bg-black/35 px-2.5 py-1 rounded-full">
@@ -2577,9 +2623,13 @@ input[type=checkbox]{accent-color:#8ab4f8}
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="${liked ? '#ff3040' : 'none'}" stroke="${liked ? '#ff3040' : 'white'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
                 <span class="text-[11px] font-semibold">${(r.likes + (liked ? 1 : 0)).toLocaleString()}</span>
               </button>
-              <button onclick="showToast('Reels 留言板已關閉')" class="flex flex-col items-center gap-0.5">
+              <button onclick="openReelComments('${r.id}')" class="flex flex-col items-center gap-0.5">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                 <span class="text-[11px] font-semibold">${r.comments}</span>
+              </button>
+              <button onclick="shareReel('${r.id}')" class="flex flex-col items-center gap-0.5 active:scale-90 transition" aria-label="分享">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                <span class="text-[11px] font-semibold">${((r.shares || 0) + (state.reelsShared[r.id] ? 1 : 0)).toLocaleString()}</span>
               </button>
               <div class="w-8 h-8 rounded-full border-2 border-white/50 bg-gradient-to-tr from-zinc-900 to-rose-500 spin-disc flex items-center justify-center text-[10px]">♪</div>
             </div>
@@ -2594,6 +2644,28 @@ input[type=checkbox]{accent-color:#8ab4f8}
       playSfx('tap');
       state.reelIdx = (state.reelIdx + dir + REELS_DATA.length) % REELS_DATA.length;
       renderReels();
+    }
+
+    function shareReel(id) {
+      if (!state.reelsShared[id]) { state.reelsShared[id] = true; saveState(); }
+      copyTextLink('https://ngkee-archive.github.io/prefect/', '已複製 Reels 連結');
+      renderReels();
+    }
+
+    function openReelComments(id) {
+      const r = REELS_DATA.find(x => x.id === id);
+      if (!r) return;
+      playSfx('tap');
+      const canned = [
+        { user: 'student_a', text: '呢條片我今日喺走廊都見到類似嘅嘢…' },
+        { user: 'student_b', text: '風紀師兄幾時巡到嚟我哋班房呀' },
+        { user: 'student_c', text: '唔好再傳啦，Admin 會刪㗎' }
+      ];
+      openSheet(`留言 (${r.comments})`, canned.map(c => `
+        <div class="flex items-start gap-2.5 py-2.5 border-b border-white/[0.05]">
+          <div class="w-8 h-8 rounded-full bg-zinc-700 flex items-center justify-center text-[11px] font-bold text-white shrink-0 uppercase">${escapeHtml(c.user.slice(-1))}</div>
+          <div class="text-[12.5px] leading-snug"><b class="text-white mr-1.5">${escapeHtml(c.user)}</b><span class="text-zinc-200">${escapeHtml(c.text)}</span></div>
+        </div>`).join(''));
     }
 
     function toggleReelLike(id) {
@@ -2716,9 +2788,15 @@ input[type=checkbox]{accent-color:#8ab4f8}
       `).join('');
       box.scrollTop = box.scrollHeight;
 
-      document.getElementById('dmQuickReplies').innerHTML = (t.replies || []).map(r => `
-        <button onclick="sendQuickReply('${escapeHtml(r)}')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/10 text-[12px] text-zinc-200 transition">${escapeHtml(r)}</button>
+      document.getElementById('dmQuickReplies').innerHTML = (t.replies || []).map((r, idx) => `
+        <button onclick="sendQuickReplyIdx(${idx})" class="shrink-0 px-3 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/10 text-[12px] text-zinc-200 transition">${escapeHtml(r)}</button>
       `).join('');
+    }
+
+    function sendQuickReplyIdx(idx) {
+      const t = state.threads[activeDmId];
+      if (!t || !(t.replies || [])[idx]) return;
+      sendQuickReply(t.replies[idx]);
     }
 
     function sendQuickReply(txt) {
@@ -2736,6 +2814,8 @@ input[type=checkbox]{accent-color:#8ab4f8}
       const txt = input.value.trim();
       if (!txt || !activeDmId) return;
       const t = state.threads[activeDmId];
+      const lastMine = [...t.messages].reverse().find(m => m.me);
+      if (lastMine && lastMine.text === txt) { showToast('呢句已經傳送過，唔好重複'); return; }
       playSfx('pub');
       t.messages.push({ me: true, text: txt, time: '剛剛' });
       input.value = '';
@@ -2775,7 +2855,7 @@ input[type=checkbox]{accent-color:#8ab4f8}
     }
 
     function renderProfile() {
-      const addedPosts = state.mondayPublished ? 1 : 0;
+      const addedPosts = (state.mondayPublished && state.publishedQueue.length > 0) ? 1 : 0;
       const followingCount = Object.values(state.followed).filter(Boolean).length;
       document.getElementById('profPostCount').textContent = (1238 + addedPosts).toLocaleString();
       document.getElementById('profFollowerCount').textContent = (1034 + (state.mondayPublished ? 18 : 0)).toLocaleString();
@@ -2957,6 +3037,38 @@ input[type=checkbox]{accent-color:#8ab4f8}
       if (typeof bannerAction === 'function') bannerAction();
     }
 
+    function copyTextLink(txt, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        playSfx('tap');
+        showToast(msg);
+      } catch (e) {
+        showToast('連結：' + txt);
+      }
+    }
+
+    function shareMondayPost() {
+      state.mondayShares = (state.mondayShares || 440) + 1;
+      saveState();
+      copyTextLink('https://ngkee-archive.github.io/prefect/', '已複製貼文連結');
+      renderIgFeed();
+    }
+
+    function shareFillerPost(key) {
+      if (!state.fillerShares) state.fillerShares = { foodie: 126, school: 54 };
+      state.fillerShares[key] = (state.fillerShares[key] || 0) + 1;
+      saveState();
+      copyTextLink('https://ngkee-archive.github.io/prefect/', '已複製貼文連結');
+      renderIgFeed();
+    }
+
     function copyProfileLink() {
       const txt = 'https://instagram.com/ngkee_secrets_';
       try {
@@ -3019,6 +3131,6 @@ input[type=checkbox]{accent-color:#8ab4f8}
       renderProfile();
     });
   </script>
-<!-- pd-20270102-2345-k7m2 -->
+<!-- pd-20270102-2352-c8d1 -->
 </body>
 </html>
